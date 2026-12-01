@@ -123,11 +123,6 @@
    "kind": "list",
    "items": [
     {
-     "id": "feat-01",
-     "title": "Win without using the Battery (never empty the Robot deck)",
-     "source": "custom"
-    },
-    {
      "id": "feat-02",
      "title": "Win without ever losing a Failsafe token",
      "source": "custom"
@@ -161,57 +156,29 @@
      "id": "feat-08",
      "title": "Win without discarding any Support token",
      "source": "custom"
-    },
-    {
-     "id": "feat-09",
-     "title": "Win with all five expansions and no Support tokens",
-     "source": "custom"
-    }
-   ]
-  },
-  {
-   "id": "streaks",
-   "title": "Long Haul",
-   "blurb": "Back-to-back wins. A loss resets the streak.",
-   "kind": "list",
-   "items": [
-    {
-     "id": "streak-01",
-     "title": "Win 3 games in a row",
-     "source": "custom"
-    },
-    {
-     "id": "streak-02",
-     "title": "Win 3 games in a row, removing a Support token after each win",
-     "source": "custom"
-    },
-    {
-     "id": "streak-03",
-     "title": "Win 3 games in a row with no Support tokens",
-     "source": "custom"
     }
    ]
   }
  ],
  "trail": [
   {
-   "at": 6,
+   "at": 5,
    "name": "Level I"
   },
   {
-   "at": 11,
+   "at": 9,
    "name": "Level II"
   },
   {
-   "at": 17,
+   "at": 14,
    "name": "Level III"
   },
   {
-   "at": 22,
+   "at": 18,
    "name": "Level IV"
   },
   {
-   "at": 28,
+   "at": 23,
    "name": "Level V"
   }
  ]
