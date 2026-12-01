@@ -1,16 +1,16 @@
-/* Destinies theme. Palette from the rulebook: aged parchment, deep red ribbons, gold trim,
-   smoky storm-grey cover art. The done stamp is a red wax seal with a checkmark. */
+/* Destinies theme. Palette from the box art: midnight slate sky, ember-orange fire, dark iron frame,
+   cream-and-gold title. The done stamp is an ember seal with a checkmark. */
 :root {
-  --paper: #f3e8cd;
-  --paper-deep: #d9c59b;
-  --parch: #fbf3dd;
-  --ink: #3a2a1c;
-  --ink-soft: #6b5640;
-  --red: #8c1d1d;
-  --red-deep: #5f1212;
-  --gold: #c8962e;
-  --gold-light: #e6c066;
-  --smoke: #6d7a80;
+  --paper: #121a24;
+  --paper-deep: #34465a;
+  --parch: #1c2733;
+  --ink: #f3e3c3;
+  --ink-soft: #b4a78f;
+  --red: #c4531c;
+  --red-deep: #7a2410;
+  --gold: #d9a441;
+  --gold-light: #f0c46a;
+  --smoke: #5f7385;
   --radius: 6px;
 }
 * { box-sizing: border-box; }
@@ -18,17 +18,17 @@ body { margin: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 1.12rem
 
 /* Cover art, blurred and washed to parchment */
 body::before { content: ''; position: fixed; inset: -24px; z-index: -2; background: url('box.jpg') center / cover no-repeat; filter: blur(10px) saturate(.9); }
-body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(243, 232, 205, .8); }
+body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(14, 21, 30, .84); }
 
 .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
 
 /* ---------- Top bar + modal theming ---------- */
 .topbar { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; }
-.topbar #account { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.back { color: var(--red); text-decoration: none; font-weight: 600; }
+.topbar #account { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); }
+.back { color: var(--gold-light); text-decoration: none; font-weight: 600; }
 .back:hover { text-decoration: underline; }
 .topbar .btn { background: var(--red); }
-.topbar .btn.ghost { background: transparent; color: var(--red); }
+.topbar .btn.ghost { background: transparent; color: var(--gold-light); }
 .auth-dialog, .bgc-modal {
   --surface: var(--parch); --accent: var(--red); --done: var(--red-deep);
   --head-bg: var(--red); --head-ink: #fbf3dd; --line: var(--paper-deep);
@@ -36,7 +36,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: r
 }
 .bgc-modal { border: 4px double var(--gold); }
 .m-title { font-weight: 700; letter-spacing: .04em; }
-.m-card { background: #fffaf0; border: 2px solid var(--paper-deep); border-radius: 6px; padding: 14px 16px; }
+.m-card { background: #243140; border: 2px solid var(--paper-deep); border-radius: 6px; padding: 14px 16px; }
 .m-card p, .m-inline p { margin: 0; }
 .auth-dialog h2 { font-family: 'Cinzel', serif; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--red-deep); color: #fbf3dd; padding: 10px 18px; border-radius: 6px; font-weight: 600; opacity: 0; pointer-events: none; z-index: 1000; max-width: 90vw; }
@@ -46,8 +46,8 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: r
 .hero { padding: 20px 0 22px; text-align: center; }
 .hero h1 {
   font: 900 clamp(2.6rem, 11vw, 6.4rem)/1.05 'Cinzel Decorative', serif; letter-spacing: .04em; margin: 0;
-  color: #fbf3dd; -webkit-text-stroke: 5px var(--red-deep); paint-order: stroke fill;
-  text-shadow: 0 4px 0 var(--gold);
+  color: #f3e3c3; -webkit-text-stroke: 5px #0c1118; paint-order: stroke fill;
+  text-shadow: 0 0 22px rgba(224, 120, 42, .55), 0 4px 0 var(--gold);
 }
 .hero .sub {
   display: inline-block; margin-top: 14px; padding: 6px 28px; background: var(--red); color: #fbf3dd;
@@ -57,14 +57,14 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: r
 
 /* ---------- Parchment panels ---------- */
 .trail-card, .paper {
-  position: relative; background: rgba(251, 243, 221, .97);
+  position: relative; background: rgba(24, 33, 45, .96);
   border: 3px double var(--gold); border-radius: var(--radius);
-  box-shadow: inset 0 0 0 5px rgba(140, 29, 29, .08);
+  box-shadow: inset 0 0 0 5px rgba(217, 164, 65, .08);
 }
 .trail-card { margin: 14px auto 44px; padding: 24px 34px 72px; }
 .trail-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
-.trail-head h2 { margin: 0; font: 700 1.5rem 'Cinzel', serif; letter-spacing: .06em; color: var(--red); text-transform: uppercase; }
-.trail-count { font: 700 1.8rem 'Cinzel', serif; color: var(--red-deep); }
+.trail-head h2 { margin: 0; font: 700 1.5rem 'Cinzel', serif; letter-spacing: .06em; color: var(--gold-light); text-transform: uppercase; }
+.trail-count { font: 700 1.8rem 'Cinzel', serif; color: var(--gold-light); }
 .trail-count small { font: 400 1.05rem 'EB Garamond', serif; color: var(--ink-soft); }
 
 .track { position: relative; height: 16px; border-radius: 8px; background: var(--paper-deep); margin: 0 18px; box-shadow: inset 0 0 0 2px var(--gold); }
@@ -76,7 +76,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: r
 }
 .stop.on .hex { background: var(--red); border-color: var(--gold); color: #fbf3dd; }
 .stop .lbl { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 .72rem 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-.stop.on .lbl { color: var(--red); }
+.stop.on .lbl { color: var(--gold-light); }
 .stop:last-child .lbl { left: auto; right: -14px; transform: none; }
 
 /* ---------- Sections: a red ribbon sign on each parchment ---------- */
@@ -92,22 +92,22 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: r
 
 /* ---------- Scenario cards ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-.card { position: relative; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; user-select: none; background: #fffaf0; border: 2px solid var(--gold); border-radius: 6px; transition: border-color .2s, background .2s; }
+.card { position: relative; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; user-select: none; background: #243140; border: 2px solid var(--gold); border-radius: 6px; transition: border-color .2s, background .2s; }
 .card:focus-visible, .row:focus-visible { outline: 3px solid var(--smoke); outline-offset: 2px; }
-.card-head { padding: 10px 16px; background: var(--red-deep); color: #fbf3dd; font: 700 1.05rem 'Cinzel', serif; letter-spacing: .04em; border-bottom: 3px solid var(--gold); }
+.card-head { padding: 10px 16px; background: #0f1620; color: #fbf3dd; font: 700 1.05rem 'Cinzel', serif; letter-spacing: .04em; border-bottom: 3px solid var(--gold); }
 .card-body { padding: 14px 16px 18px; flex: 1; min-height: 120px; }
 .card-body p { margin: 0; line-height: 1.35; padding-right: 66px; }
-.card.done { background: #faedc9; border-color: var(--red); }
+.card.done { background: #3a2a22; border-color: var(--red); }
 
 /* ---------- Rows ---------- */
 .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px 18px; }
-.row { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 10px 16px; cursor: pointer; user-select: none; background: #fffaf0; border: 2px solid var(--gold); border-radius: 6px; transition: border-color .2s, background .2s; }
-.row .num { font: 700 1rem 'Cinzel', serif; color: var(--red); width: 26px; flex: none; text-align: center; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 10px 16px; cursor: pointer; user-select: none; background: #243140; border: 2px solid var(--gold); border-radius: 6px; transition: border-color .2s, background .2s; }
+.row .num { font: 700 1rem 'Cinzel', serif; color: var(--gold); width: 26px; flex: none; text-align: center; }
 .row .txt { flex: 1; line-height: 1.3; font-weight: 600; }
-.row.done { background: #faedc9; border-color: var(--red); }
+.row.done { background: #3a2a22; border-color: var(--red); }
 
 /* ---------- Done stamp: a red wax seal with a gold ring and a checkmark ---------- */
-.status { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b83030, var(--red) 55%, var(--red-deep)); box-shadow: 0 0 0 3px var(--gold-light), 0 2px 5px rgba(0,0,0,.3); transform: rotate(-8deg); pointer-events: none; }
+.status { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f08a3a, var(--red) 55%, var(--red-deep)); box-shadow: 0 0 0 3px var(--gold-light), 0 2px 5px rgba(0,0,0,.5); transform: rotate(-8deg); pointer-events: none; }
 .status::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; border: 2px dashed rgba(251, 243, 221, .55); }
 .status::after {
   content: ''; position: absolute; inset: 22%; background: #fbf3dd;
