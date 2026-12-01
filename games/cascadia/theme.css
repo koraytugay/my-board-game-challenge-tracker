@@ -1,6 +1,6 @@
 /* Cascadia. Palette from the box art (sky, lake, forest, elk, red tundra) and the rulebook
    (parchment, wooden signs, green badges). Signature: parchment panels with an inner rim, tilted wooden signs,
-   hex stamp. Background: a sky-to-forest gradient. */
+   hex stamp. Background: a crop of the box art (mountains, lake, elk). */
 :root {
   --sky: #3f86d1; --sky-deep: #1f4f86; --lake: #2c7d95; --forest: #2f5d3a; --forest-deep: #1f3f28;
   --elk: #8a5a3a; --wood: #5b3a22; --wood-light: #7a5230; --berry: #c8402e;
@@ -17,8 +17,9 @@
   --row-bg: #fffdf8; --row-border: #ded6c4; --done-bg: #e9f7ef; --done-border: #1f7a5c; --modal-bg: #f3efe6;
   --track-bg: #d7cfbb; --track-fill: linear-gradient(90deg, var(--river) 0 16%, var(--wetland) 16% 32%, var(--forest-h) 32% 48%, var(--mountain) 48% 64%, var(--prairie) 64% 80%, var(--berry) 80% 100%);
   --stop-off: #b8ae96;
-  --bg-color: linear-gradient(180deg, #3f86d1 0%, #2c7d95 45%, #2f5d3a 80%, #1f3f28 100%) fixed;
+  --bg-color: #2c5d7a; --bg-blur: 0px; --bg-wash: rgba(12, 32, 50, .28); --bg-pos: center bottom;
 }
+body::before { background-image: url('bg.jpg'); inset: 0; }
 body { font-family: 'Lora', Georgia, serif; }
 .bgc-modal { border-color: #2f5d3a; }
 .m-card { gap: 10px; display: flex; flex-direction: column; border-radius: 12px; }
