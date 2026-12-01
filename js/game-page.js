@@ -31,6 +31,7 @@ window.GamePage = { async init(cfg) {
 
   function row(item, i) {
     const r = el('div', 'row');
+    if (cfg.row) { r.innerHTML = cfg.row(item, i) + '<span class="status" hidden></span>'; return r; }
     r.innerHTML = `<span class="num">${i + 1}</span><span class="txt">${esc(item.title)}</span><span class="status" hidden></span>`;
     return r;
   }
