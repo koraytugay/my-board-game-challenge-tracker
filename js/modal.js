@@ -1,6 +1,7 @@
 // Challenge detail dialog, shared by all game pages. Styled with CSS variables from the game's theme.
-// BGCModal.open({ title, kicker, detailHTML, entry, onChange }) where entry is {date, note} or undefined (not done)
-// and onChange(entry | null) is called whenever the user changes something.
+// BGCModal.open({ title, kicker, detailHTML, entry, signedIn, onChange })
+//   entry: { done, date, note } or undefined; onChange(entry | null) is called on every change (null = nothing recorded).
+// Signed-out visitors get a read-only view with a sign-in button.
 (function () {
   const dlg = document.createElement("dialog");
   dlg.className = "bgc-modal";
@@ -9,53 +10,59 @@
       <button type="button" class="m-close" aria-label="Close">×</button></div>
     <div class="m-body">
       <div class="m-detail"></div>
-      <button type="button" class="m-toggle"></button>
       <div class="m-extra">
         <label>Date completed<input type="date" class="m-date"></label>
         <label>Notes<textarea class="m-note" rows="4" placeholder="How did it go? Anything to remember…"></textarea></label>
-        <p class="m-saved" aria-live="polite"></p>
       </div>
-      <p class="m-hint">Mark it as done to add a date and notes.</p>
-      <p class="m-where"></p>
+      <button type="button" class="m-toggle"></button>
+      <p class="m-saved" aria-live="polite"></p>
+      <div class="m-where"></div>
     </div>`;
   document.body.appendChild(dlg);
   const $ = (s) => dlg.querySelector(s);
-  let cur = null, timer = null;
+  let cur = null, timer = null, dirty = false;
 
   function paint() {
-    const done = !!cur.entry;
-    const ro = !cur.signedIn;
+    const ro = !cur.signedIn, done = !!(cur.entry && cur.entry.done);
+    $(".m-extra").hidden = ro;
     $(".m-toggle").hidden = ro;
-    $(".m-hint").textContent = ro ? "" : "Mark it as done to add a date and notes.";
-    $(".m-toggle").textContent = done ? "✓ Done" : "Mark as done";
+    $(".m-toggle").textContent = done ? "✓ Done (click to undo)" : "Mark as done";
     $(".m-toggle").classList.toggle("on", done);
     $(".m-toggle").setAttribute("aria-pressed", done);
-    $(".m-extra").hidden = !done;
-    $(".m-hint").hidden = done || ro;
-    if (done) { $(".m-date").value = cur.entry.date || ""; $(".m-note").value = cur.entry.note || ""; }
+    if (!ro) { $(".m-date").value = (cur.entry && cur.entry.date) || ""; $(".m-note").value = (cur.entry && cur.entry.note) || ""; }
+  }
+
+  // Read the fields into an entry; null when there is nothing worth keeping.
+  function collect(done) {
+    const e = { done, date: $(".m-date").value, note: $(".m-note").value };
+    return e.done || e.date || e.note.trim() ? e : null;
   }
   function emit(entry) {
-    cur.entry = entry; cur.onChange(entry);
+    dirty = false; cur.entry = entry || undefined; cur.onChange(entry);
     $(".m-saved").textContent = "Saved";
   }
   function flush() {
     if (timer) { clearTimeout(timer); timer = null; }
-    if (cur && cur.entry) emit({ date: $(".m-date").value || BGCStore.today(), note: $(".m-note").value });
+    if (cur && cur.signedIn && dirty) emit(collect(!!(cur.entry && cur.entry.done)));
   }
 
   $(".m-toggle").onclick = () => {
-    if (cur.entry) { emit(null); } else { emit({ date: BGCStore.today(), note: "" }); }
+    if (timer) { clearTimeout(timer); timer = null; }
+    const becoming = !(cur.entry && cur.entry.done);
+    if (becoming && !$(".m-date").value) $(".m-date").value = BGCStore.today();
+    emit(collect(becoming));
     paint();
   };
-  $(".m-date").onchange = flush;
-  $(".m-note").oninput = () => { $(".m-saved").textContent = ""; clearTimeout(timer); timer = setTimeout(flush, 700); };
-  $(".m-note").onblur = flush;
+  $(".m-date").onchange = () => { dirty = true; flush(); };
+  $(".m-note").oninput = () => { dirty = true; $(".m-saved").textContent = ""; clearTimeout(timer); timer = setTimeout(flush, 700); };
+  $(".m-note").onblur = () => { if (cur) flush(); };
   $(".m-close").onclick = () => dlg.close();
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { flush(); cur = null; });
+  dlg.addEventListener("close", () => { if (cur) flush(); cur = null; });
 
   window.BGCModal = {
     open(opts) {
+      dirty = false;
       cur = { entry: opts.entry, onChange: opts.onChange, signedIn: !!opts.signedIn };
       $(".m-kicker").textContent = opts.kicker || "";
       $(".m-title").textContent = opts.title;
@@ -67,7 +74,7 @@
         b.type = "button"; b.className = "btn"; b.textContent = "Sign in to track your progress";
         b.onclick = () => { dlg.close(); openAuth("in"); };
         $(".m-where").appendChild(b);
-      } else $(".m-where").textContent = "Saved to your account.";
+      }
       paint();
       dlg.showModal();
     },

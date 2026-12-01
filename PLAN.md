@@ -175,5 +175,5 @@ Items for the owner to double-check in the decoded scenarios: scenarios 8 and 15
 ## 12. Build log
 
 - **Done:** home page, shared CSS (`css/site.css`, `css/components.css`), auth dialog, `js/backend.js` (only Supabase access), `js/store.js` (account storage; signed out is read-only), `js/modal.js` (challenge modal), real Cascadia page (`games/cascadia/index.html` + `page.js` + `challenges.json`).
-- **SQL to run in Supabase, in order:** `supabase/setup.sql`, then `supabase/002_details.sql` (adds `completed_on`, `note`, and an update policy).
+- **SQL to run in Supabase, in order:** `supabase/setup.sql`, then `supabase/002_details.sql` (adds `completed_on`, `note`, and an update policy), then `supabase/003_done_flag.sql` (adds a `done` flag so date and notes can be filled in before marking done).
 - **Not done yet:** photos; the ROVE page is still the old demo; `data/games.json` totals are typed by hand.

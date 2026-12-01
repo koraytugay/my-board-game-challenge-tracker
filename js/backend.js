@@ -36,7 +36,7 @@
     },
     // Map game_slug -> Set(challenge_id) for the signed-in user (used for home page counts).
     async completions() {
-      const { data, error } = await sb.from("bgc_completions").select("game_slug, challenge_id");
+      const { data, error } = await sb.from("bgc_completions").select("game_slug, challenge_id").eq("done", true);
       if (error) throw error;
       const map = new Map();
       (data || []).forEach((r) => {
@@ -48,13 +48,13 @@
     // Map challenge_id -> { date, note } for one game.
     async entries(gameSlug) {
       const { data, error } = await sb.from("bgc_completions")
-        .select("challenge_id, completed_on, note").eq("game_slug", gameSlug);
+        .select("challenge_id, done, completed_on, note").eq("game_slug", gameSlug);
       if (error) throw error;
-      return new Map((data || []).map((r) => [r.challenge_id, { date: r.completed_on, note: r.note }]));
+      return new Map((data || []).map((r) => [r.challenge_id, { done: r.done, date: r.completed_on || "", note: r.note }]));
     },
     async saveEntry(gameSlug, challengeId, entry) {
       const { error } = await sb.from("bgc_completions").upsert(
-        { game_slug: gameSlug, challenge_id: challengeId, completed_on: entry.date, note: entry.note || "" },
+        { game_slug: gameSlug, challenge_id: challengeId, done: !!entry.done, completed_on: entry.date || null, note: entry.note || "" },
         { onConflict: "user_id,game_slug,challenge_id" });
       if (error) throw error;
     },

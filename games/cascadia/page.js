@@ -9,7 +9,8 @@
   const counted = new Set(DATA.groups.filter(g => g.counts !== false).flatMap(g => g.items.map(i => i.id)));
   const total = counted.size;
   const byId = new Map();
-  let entries = new Map();   // id -> { date, note }
+  let entries = new Map();   // id -> { done, date, note }
+  const isDone = id => !!(entries.get(id) && entries.get(id).done);
   let user = null;
 
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
@@ -78,7 +79,11 @@
   function bind(node, group, item, i) {
     node.dataset.id = item.id; node.tabIndex = 0; node.setAttribute('role', 'button'); node.setAttribute('aria-haspopup', 'dialog');
     byId.set(item.id, item);
-    const toggle = () => user ? persist(item.id, entries.has(item.id) ? null : { date: BGCStore.today(), note: '' }) : openAuth('in');
+    const toggle = () => {
+      if (!user) return openAuth('in');
+      const cur = entries.get(item.id) || { date: '', note: '' };
+      persist(item.id, cur.done ? { ...cur, done: false } : { done: true, date: cur.date || BGCStore.today(), note: cur.note });
+    };
     node.addEventListener('click', e => { if (e.target.closest('.box')) { toggle(); } else openItem(group, item, i); });
     node.addEventListener('keydown', e => { if (e.target === node && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); openItem(group, item, i); } });
   }
@@ -101,16 +106,16 @@
 
   function sync() {
     document.querySelectorAll('[data-id]').forEach(n => {
-      const on = entries.has(n.dataset.id);
+      const on = isDone(n.dataset.id);
       n.classList.toggle('done', on);
       const b = n.querySelector('.box'); if (b) b.setAttribute('aria-pressed', on);
       const lab = n.querySelector('.lab'); if (lab) lab.textContent = on ? 'Passed!' : 'Not yet';
     });
     DATA.groups.forEach(g => {
-      const k = g.items.filter(i => entries.has(i.id)).length;
+      const k = g.items.filter(i => isDone(i.id)).length;
       document.querySelector(`[data-cnt="${g.id}"]`).textContent = `${k} / ${g.items.length}`;
     });
-    const n = [...entries.keys()].filter(id => counted.has(id)).length;
+    const n = [...entries.keys()].filter(id => isDone(id) && counted.has(id)).length;
     document.getElementById('doneCount').textContent = n;
     const fill = document.getElementById('fill');
     fill.style.width = (n / 50 * 100) + '%';
