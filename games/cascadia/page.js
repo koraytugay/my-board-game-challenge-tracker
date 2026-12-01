@@ -16,11 +16,6 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  function fmtDate(iso) {
-    const [y, m, d] = iso.split('-').map(Number);
-    return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-  }
-
   function toast(msg) {
     const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 4000);
@@ -109,8 +104,7 @@
       n.classList.toggle('done', on);
       n.setAttribute('aria-label', n.querySelector('.txt, .card-head').textContent.trim() + (on ? ' (done)' : ''));
       const st = n.querySelector('.status');
-      const e = entries.get(n.dataset.id);
-      st.innerHTML = on ? '✓ Done' + (e.date ? ` <small>${fmtDate(e.date)}</small>` : '') : '';
+      st.textContent = on ? 'Done!' : '';
     });
     DATA.groups.forEach(g => {
       const k = g.items.filter(i => isDone(i.id)).length;
