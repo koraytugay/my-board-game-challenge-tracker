@@ -36,32 +36,32 @@
    "kind": "list",
    "items": [
     {
-     "id": "exp-01",
+     "id": "exp-babybots",
      "title": "Win with the Babybots expansion",
      "source": "official"
     },
     {
-     "id": "exp-02",
+     "id": "exp-gigantobots",
      "title": "Win with the Gigantobots expansion",
      "source": "official"
     },
     {
-     "id": "exp-03",
+     "id": "exp-microbots",
      "title": "Win with the Microbots expansion",
      "source": "official"
     },
     {
-     "id": "exp-04",
+     "id": "exp-multibots",
      "title": "Win with the Multibots expansion",
      "source": "official"
     },
     {
-     "id": "exp-05",
+     "id": "exp-devious-cog",
      "title": "Win with the Devious Cog expansion",
      "source": "official"
     },
     {
-     "id": "exp-06",
+     "id": "exp-all-five",
      "title": "Win with all five expansions at once",
      "source": "official"
     }
@@ -74,22 +74,22 @@
    "kind": "list",
    "items": [
     {
-     "id": "duo-01",
+     "id": "duo-win",
      "title": "Win a two-player cooperative game",
      "source": "official"
     },
     {
-     "id": "duo-02",
+     "id": "duo-with-expansion",
      "title": "Win a two-player game with an expansion",
      "source": "custom"
     },
     {
-     "id": "duo-03",
+     "id": "duo-two-or-fewer-tokens",
      "title": "Win a two-player game with 2 or fewer Support tokens",
      "source": "custom"
     },
     {
-     "id": "duo-04",
+     "id": "duo-no-tokens",
      "title": "Win a two-player game with no Support tokens",
      "source": "custom"
     }
@@ -102,32 +102,32 @@
    "kind": "list",
    "items": [
     {
-     "id": "feat-02",
+     "id": "feat-no-failsafe-loss",
      "title": "Win without ever losing a Failsafe token",
      "source": "custom"
     },
     {
-     "id": "feat-03",
+     "id": "feat-cog-level-5",
      "title": "Win with at least one Devious Cog at level V",
      "source": "custom"
     },
     {
-     "id": "feat-04",
+     "id": "feat-two-cogs-level-5",
      "title": "Win with two Devious Cogs at level V",
      "source": "custom"
     },
     {
-     "id": "feat-05",
+     "id": "feat-all-abilities",
      "title": "Win after triggering all five Robot abilities at least once",
      "source": "custom"
     },
     {
-     "id": "feat-06",
+     "id": "feat-repair-3-in-a-turn",
      "title": "Repair 3 Machines in a single turn",
      "source": "custom"
     },
     {
-     "id": "feat-08",
+     "id": "feat-no-support-discard",
      "title": "Win without discarding any Support token",
      "source": "custom"
     }
