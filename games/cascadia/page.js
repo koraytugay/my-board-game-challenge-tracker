@@ -29,7 +29,7 @@
     return '';
   }
 
-  const boxBtn = '<button type="button" class="box" aria-label="Toggle done">✓</button>';
+  const boxBtn = '<span class="box" aria-hidden="true">✓</span>';
 
   function scenarioDetail(item) {
     const strip = [...item.cards].map((l, i) => `<div class="wl">${icon(WILDLIFE[i])}${l}</div>`).join('');
@@ -79,12 +79,7 @@
   function bind(node, group, item, i) {
     node.dataset.id = item.id; node.tabIndex = 0; node.setAttribute('role', 'button'); node.setAttribute('aria-haspopup', 'dialog');
     byId.set(item.id, item);
-    const toggle = () => {
-      if (!user) return openAuth('in');
-      const cur = entries.get(item.id) || { date: '', note: '' };
-      persist(item.id, cur.done ? { ...cur, done: false } : { done: true, date: cur.date || BGCStore.today(), note: cur.note });
-    };
-    node.addEventListener('click', e => { if (e.target.closest('.box')) { toggle(); } else openItem(group, item, i); });
+    node.addEventListener('click', () => openItem(group, item, i));
     node.addEventListener('keydown', e => { if (e.target === node && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); openItem(group, item, i); } });
   }
 
@@ -108,7 +103,7 @@
     document.querySelectorAll('[data-id]').forEach(n => {
       const on = isDone(n.dataset.id);
       n.classList.toggle('done', on);
-      const b = n.querySelector('.box'); if (b) b.setAttribute('aria-pressed', on);
+      n.setAttribute('aria-label', n.querySelector('.txt, .card-head').textContent.trim() + (on ? ' (done)' : ''));
       const lab = n.querySelector('.lab'); if (lab) lab.textContent = on ? 'Passed!' : 'Not yet';
     });
     DATA.groups.forEach(g => {

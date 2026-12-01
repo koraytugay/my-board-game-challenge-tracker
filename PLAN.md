@@ -38,7 +38,7 @@ A **playful, colorful website** where the owner (Koray) tracks **challenges for 
 | Game list | **Hand-curated** `data/games.json` |
 | Challenge state | Done / not done only |
 | Anonymous visitors | **Read-only** (final decision 2026-12-01). They can browse everything and open challenge modals to read details, but cannot tick, add dates or notes; ticking prompts "Sign in to track your progress". Nothing is stored in the browser, so there is no localStorage code |
-| Challenge detail | Clicking a challenge opens a **modal** in the game's theme: details, Done toggle, date completed, notes. A small checkbox on each row/card also ticks quickly. Photos planned as a second step (Supabase Storage, private bucket, resized in the browser) |
+| Challenge detail | Clicking a challenge opens a **modal** in the game's theme: details, Done toggle, date completed, notes. Done can only be set inside the modal (the checkbox on each row/card is just an indicator). Photos planned as a second step (Supabase Storage, private bucket, resized in the browser) |
 | Home page progress | From the account; signed out shows a sign-in prompt |
 | First game | **Cascadia** |
 
