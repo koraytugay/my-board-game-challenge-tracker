@@ -52,27 +52,27 @@
    "items": [
     {
      "id": "play-solo-explorer",
-     "title": "Win a scenario in solo Explorer mode",
+     "title": "Fulfil your Destiny in solo Explorer mode",
      "source": "official"
     },
     {
      "id": "play-solo-challenger",
-     "title": "Win a scenario in solo Challenger mode",
+     "title": "Fulfil your Destiny in solo Challenger mode",
      "source": "official"
     },
     {
      "id": "play-solo-challenger-first-try",
-     "title": "Win Challenger mode without losing and replaying the scenario",
+     "title": "Fulfil your Destiny in Challenger mode without losing and replaying the scenario",
      "source": "custom"
     },
     {
      "id": "play-two-players",
-     "title": "Win a scenario as a two-player game",
+     "title": "Play a scenario with two players and fulfil your Destiny first",
      "source": "custom"
     },
     {
      "id": "play-three-players",
-     "title": "Win a scenario as a three-player game",
+     "title": "Play a scenario with three players and fulfil your Destiny first",
      "source": "custom"
     },
     {
@@ -90,22 +90,22 @@
    "items": [
     {
      "id": "hero-soldier",
-     "title": "Win as the Soldier",
+     "title": "Fulfil your Destiny as the Soldier",
      "source": "custom"
     },
     {
      "id": "hero-nun",
-     "title": "Win as the Nun",
+     "title": "Fulfil your Destiny as the Nun",
      "source": "custom"
     },
     {
      "id": "hero-woodsman",
-     "title": "Win as the Woodsman",
+     "title": "Fulfil your Destiny as the Woodsman",
      "source": "custom"
     },
     {
      "id": "hero-win-three-different",
-     "title": "Win with three different heroes",
+     "title": "Fulfil your Destiny with three different heroes",
      "source": "custom"
     }
    ]
@@ -123,22 +123,22 @@
     },
     {
      "id": "destiny-no-switch",
-     "title": "Win without ever switching paths",
+     "title": "Fulfil your Destiny without ever switching paths",
      "source": "custom"
     },
     {
      "id": "destiny-switch-paths",
-     "title": "Win after switching paths at least once",
+     "title": "Fulfil your Destiny after switching paths at least once",
      "source": "custom"
     },
     {
      "id": "destiny-first-finale",
-     "title": "Be the first to start your Finale and win",
+     "title": "Be the first to start your Finale and fulfil your Destiny",
      "source": "custom"
     },
     {
      "id": "destiny-comeback",
-     "title": "Win even though another player started their Finale before you",
+     "title": "Fulfil your Destiny first even though another player started their Finale before you",
      "source": "official"
     }
    ]
