@@ -159,7 +159,7 @@ Files:
 - `index.html`: page markup and the rendering/toggle script.
 - `theme.css`: the Cascadia theme. Palette variables are at the top (sky, lake, forest, elk, berry, parchment, wood, badge green, plus wildlife and habitat colors). This is the model for the per-game theme layer.
 - `challenges.js`: all 50 official achievements from the rulebook, as JS (so it works from disk). In the real build, move to `challenges.json` with stable ids.
-- `box.jpg` (box art), `board.webp` (owner's photo of his board, used as a polaroid).
+- `box.jpg` (box art).
 
 What it demonstrates (reuse the ideas):
 - Box art as a fixed full-bleed background under a gradient; wide light letter-spaced title (Josefin Sans) and a serif body (Lora) like the box and rulebook.

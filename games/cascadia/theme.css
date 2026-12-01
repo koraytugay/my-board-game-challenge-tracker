@@ -296,14 +296,9 @@ button.box { padding: 0; cursor: pointer; font-family: inherit; }
 
 footer { color: #dfe8f1; text-align: center; padding: 6px 0 40px; font-size: .85rem; opacity: .85; }
 
-/* Polaroid of the owner's own board, tucked into the hero */
-.polaroid {
   position: absolute; right: 0; top: 20px; width: 150px; background: #fff; padding: 8px 8px 22px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, .4); transform: rotate(5deg);
 }
-.polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; }
-.polaroid span { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; color: #5a4d3b; font: .72rem 'Josefin Sans', sans-serif; letter-spacing: .08em; }
-@media (max-width: 820px) { .polaroid { display: none; } }
 
 @media (max-width: 560px) {
   .paper { padding: 28px 18px 30px; }
