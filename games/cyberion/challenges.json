@@ -1,0 +1,218 @@
+{
+ "groups": [
+  {
+   "id": "tokens",
+   "title": "Support Tokens",
+   "blurb": "The rulebook's difficulty dial: start with fewer Support tokens after each win. Win a solo game at each setting.",
+   "kind": "cards",
+   "items": [
+    {
+     "id": "sup-5",
+     "title": "5 Support Tokens",
+     "tokens": 5,
+     "blurb": "Win a solo game starting with 5 Support tokens. The gentlest setting.",
+     "source": "official"
+    },
+    {
+     "id": "sup-4",
+     "title": "4 Support Tokens",
+     "tokens": 4,
+     "blurb": "Win starting with 4 Support tokens.",
+     "source": "official"
+    },
+    {
+     "id": "sup-3",
+     "title": "3 Support Tokens",
+     "tokens": 3,
+     "blurb": "Win starting with 3 Support tokens.",
+     "source": "official"
+    },
+    {
+     "id": "sup-2",
+     "title": "2 Support Tokens",
+     "tokens": 2,
+     "blurb": "Win starting with 2 Support tokens.",
+     "source": "official"
+    },
+    {
+     "id": "sup-1",
+     "title": "1 Support Token",
+     "tokens": 1,
+     "blurb": "Win starting with 1 Support token, like your very first game.",
+     "source": "official"
+    },
+    {
+     "id": "sup-0",
+     "title": "No Support Tokens",
+     "tokens": 0,
+     "blurb": "Win with no Support tokens at all. Just you and the Robots.",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "exp",
+   "title": "Expansions",
+   "blurb": "All expansions can be played alone or combined any way you like.",
+   "kind": "list",
+   "items": [
+    {
+     "id": "exp-01",
+     "title": "Win with the Babybots expansion",
+     "source": "official"
+    },
+    {
+     "id": "exp-02",
+     "title": "Win with the Gigantobots expansion",
+     "source": "official"
+    },
+    {
+     "id": "exp-03",
+     "title": "Win with the Microbots expansion",
+     "source": "official"
+    },
+    {
+     "id": "exp-04",
+     "title": "Win with the Multibots expansion (and the stage III Machines)",
+     "source": "official"
+    },
+    {
+     "id": "exp-05",
+     "title": "Win with the Devious Cog expansion (Interference tokens)",
+     "source": "official"
+    },
+    {
+     "id": "exp-06",
+     "title": "Win with all five expansions at once",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "duo",
+   "title": "Two Players",
+   "blurb": "Cooperative play: you share the Platform, Flash, Stock and Reserve, and start with 3 Support tokens.",
+   "kind": "list",
+   "items": [
+    {
+     "id": "duo-01",
+     "title": "Win a two-player cooperative game",
+     "source": "official"
+    },
+    {
+     "id": "duo-02",
+     "title": "Win a two-player game with an expansion",
+     "source": "custom"
+    },
+    {
+     "id": "duo-03",
+     "title": "Win a two-player game with 2 or fewer Support tokens",
+     "source": "custom"
+    },
+    {
+     "id": "duo-04",
+     "title": "Win a two-player game with no Support tokens",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Factory Feats",
+   "blurb": "Clever repairs within a single game. Solo unless stated.",
+   "kind": "list",
+   "items": [
+    {
+     "id": "feat-01",
+     "title": "Win without using the Battery (never empty the Robot deck)",
+     "source": "custom"
+    },
+    {
+     "id": "feat-02",
+     "title": "Win without ever losing a Failsafe token",
+     "source": "custom"
+    },
+    {
+     "id": "feat-03",
+     "title": "Win with at least one Devious Cog at level V",
+     "source": "custom"
+    },
+    {
+     "id": "feat-04",
+     "title": "Win with two Devious Cogs at level V",
+     "source": "custom"
+    },
+    {
+     "id": "feat-05",
+     "title": "Win after triggering all five Robot abilities at least once",
+     "source": "custom"
+    },
+    {
+     "id": "feat-06",
+     "title": "Repair 3 Machines in a single turn",
+     "source": "custom"
+    },
+    {
+     "id": "feat-07",
+     "title": "Win without triggering any Commandbot ability",
+     "source": "custom"
+    },
+    {
+     "id": "feat-08",
+     "title": "Win without discarding any Support token",
+     "source": "custom"
+    },
+    {
+     "id": "feat-09",
+     "title": "Win with all five expansions and no Support tokens",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "streaks",
+   "title": "Long Haul",
+   "blurb": "Back-to-back wins. A loss resets the streak.",
+   "kind": "list",
+   "items": [
+    {
+     "id": "streak-01",
+     "title": "Win 3 games in a row",
+     "source": "custom"
+    },
+    {
+     "id": "streak-02",
+     "title": "Win 3 games in a row, removing a Support token after each win",
+     "source": "custom"
+    },
+    {
+     "id": "streak-03",
+     "title": "Win 3 games in a row with no Support tokens",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 6,
+   "name": "Level I"
+  },
+  {
+   "at": 11,
+   "name": "Level II"
+  },
+  {
+   "at": 17,
+   "name": "Level III"
+  },
+  {
+   "at": 22,
+   "name": "Level IV"
+  },
+  {
+   "at": 28,
+   "name": "Level V"
+  }
+ ]
+}

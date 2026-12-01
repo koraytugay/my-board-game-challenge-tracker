@@ -37,5 +37,18 @@
       "#8e3fa8",
       "#d81b78"
     ]
+  },
+  {
+    "slug": "cyberion",
+    "name": "Cyberion",
+    "blurb": "Repair the factory before the Devious Cog wins.",
+    "box": "games/cyberion/box.jpg",
+    "total": 28,
+    "colors": [
+      "#c0541d",
+      "#6b2629",
+      "#f0b429",
+      "#8a4a7e"
+    ]
   }
 ]
