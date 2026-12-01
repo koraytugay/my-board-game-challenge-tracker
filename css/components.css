@@ -37,5 +37,7 @@
 .m-extra input, .m-extra textarea { font: 400 1rem var(--font-body, inherit); padding: 9px 12px; border: 2px solid var(--line, #d9d2ea); border-radius: 10px; background: #fff; color: inherit; }
 .m-extra input[type=date] { align-self: flex-start; }
 .m-extra textarea { resize: vertical; }
-.m-saved { margin: 0; min-height: 1.1em; font-size: .85rem; color: var(--done, #43c59e); font-weight: 700; }
+.m-foot { display: flex; align-items: center; gap: 14px; }
+.m-foot[hidden], .m-where:empty { display: none; }
+.m-saved { font-size: .85rem; color: var(--done, #43c59e); font-weight: 700; }
 .m-hint, .m-where { margin: 0; font-size: .85rem; opacity: .7; }

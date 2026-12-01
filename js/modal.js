@@ -14,8 +14,7 @@
         <label>Date completed<input type="date" class="m-date"></label>
         <label>Notes<textarea class="m-note" rows="4" placeholder="How did it go? Anything to remember…"></textarea></label>
       </div>
-      <button type="button" class="m-toggle"></button>
-      <p class="m-saved" aria-live="polite"></p>
+      <div class="m-foot"><button type="button" class="m-toggle"></button><span class="m-saved" aria-live="polite"></span></div>
       <div class="m-where"></div>
     </div>`;
   document.body.appendChild(dlg);
@@ -25,7 +24,7 @@
   function paint() {
     const ro = !cur.signedIn, done = !!(cur.entry && cur.entry.done);
     $(".m-extra").hidden = ro;
-    $(".m-toggle").hidden = ro;
+    $(".m-foot").hidden = ro;
     $(".m-toggle").textContent = done ? "✓ Done (click to undo)" : "Mark as done";
     $(".m-toggle").classList.toggle("on", done);
     $(".m-toggle").setAttribute("aria-pressed", done);
