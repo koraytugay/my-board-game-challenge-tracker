@@ -127,11 +127,6 @@
      "source": "custom"
     },
     {
-     "id": "feat-07",
-     "title": "Win without triggering any Commandbot ability",
-     "source": "custom"
-    },
-    {
      "id": "feat-08",
      "title": "Win without discarding any Support token",
      "source": "custom"
@@ -149,15 +144,15 @@
    "name": "Level II"
   },
   {
-   "at": 12,
+   "at": 11,
    "name": "Level III"
   },
   {
-   "at": 16,
+   "at": 15,
    "name": "Level IV"
   },
   {
-   "at": 20,
+   "at": 19,
    "name": "Level V"
   }
  ]

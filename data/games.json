@@ -43,7 +43,7 @@
     "name": "Cyberion",
     "blurb": "Repair the factory before the Devious Cog wins.",
     "box": "games/cyberion/box.jpg",
-    "total": 20,
+    "total": 19,
     "colors": [
       "#c0541d",
       "#6b2629",
