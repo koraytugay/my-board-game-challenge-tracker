@@ -35,7 +35,6 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -182,10 +181,9 @@ body::after {
   overflow: hidden;
   cursor: pointer;
   user-select: none;
-  transition: transform .15s, box-shadow .15s, border-color .2s;
+  transition: border-color .2s;
   display: flex; flex-direction: column;
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(60, 40, 10, .18); }
 .card:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 
 .card-head {
@@ -266,9 +264,8 @@ body::after {
   display: flex; align-items: center; gap: 12px;
   background: #fffdf8; border: 2px solid var(--paper-edge); border-radius: 10px;
   padding: 11px 14px; cursor: pointer; user-select: none;
-  transition: transform .12s, border-color .2s, background .2s;
+  transition: border-color .2s, background .2s;
 }
-.row:hover { transform: translateX(3px); }
 .row:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .row .num { font: 700 .85rem 'Josefin Sans', sans-serif; color: var(--wood-light); width: 24px; flex: none; }
 .row .txt { flex: 1; line-height: 1.3; }

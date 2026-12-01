@@ -138,9 +138,8 @@ body {
   background: #fff; border: 3px solid var(--panel-edge); border-radius: 14px;
   overflow: hidden; cursor: pointer; user-select: none;
   display: flex; flex-direction: column;
-  transition: transform .15s, box-shadow .15s, border-color .2s;
+  transition: border-color .2s;
 }
-.card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(62, 46, 71, .2); }
 .card:focus-visible { outline: 3px solid var(--coil); outline-offset: 2px; }
 
 .card-art {
@@ -200,9 +199,8 @@ body {
   display: flex; align-items: center; gap: 12px;
   background: #fff; border: 2px solid var(--panel-edge); border-radius: 10px;
   padding: 11px 14px; cursor: pointer; user-select: none;
-  transition: transform .12s, border-color .2s, background .2s;
+  transition: border-color .2s, background .2s;
 }
-.row:hover { transform: translateX(3px); }
 .row:focus-visible { outline: 3px solid var(--coil); outline-offset: 2px; }
 .row .num { font: 400 .95rem 'Righteous', sans-serif; color: var(--dune); width: 20px; flex: none; }
 .row .txt { flex: 1; line-height: 1.3; }
