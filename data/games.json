@@ -5,7 +5,12 @@
     "blurb": "Build the Pacific Northwest, one hex at a time.",
     "box": "games/cascadia/box.jpg",
     "total": 50,
-    "colors": ["#3f86d1", "#2f5d3a", "#8a5a3a", "#c8402e"]
+    "colors": [
+      "#3f86d1",
+      "#2f5d3a",
+      "#8a5a3a",
+      "#c8402e"
+    ]
   },
   {
     "slug": "rove",
@@ -13,6 +18,24 @@
     "blurb": "Drive a tiny rover across a dusty planet.",
     "box": "games/rove/box.jpg",
     "total": 21,
-    "colors": ["#a5677d", "#55415f", "#eab497", "#3eacc0"]
+    "colors": [
+      "#a5677d",
+      "#55415f",
+      "#eab497",
+      "#3eacc0"
+    ]
+  },
+  {
+    "slug": "calico",
+    "name": "Calico",
+    "blurb": "Stitch the coziest quilt and charm the cats.",
+    "box": "games/calico/box.jpg",
+    "total": 30,
+    "colors": [
+      "#e8a03a",
+      "#3bb8c4",
+      "#8e3fa8",
+      "#d81b78"
+    ]
   }
 ]

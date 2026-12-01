@@ -1,0 +1,424 @@
+{
+ "groups": [
+  {
+   "id": "scn",
+   "title": "Scenarios",
+   "blurb": "Playable solo or multiplayer. Pass every objective to earn it. Solo: start at 1 and work up to 10.",
+   "kind": "scenario",
+   "items": [
+    {
+     "id": "scn-01",
+     "title": "Scenario 1",
+     "score": 58,
+     "goals": [
+      "≠",
+      "AA-BB-CC",
+      "AAA-BBB"
+     ],
+     "cats": [
+      "Millie",
+      "Tibbit",
+      "Coconut"
+     ],
+     "objectives": [
+      {
+       "text": "Gain a Rainbow Button",
+       "icon": "🌈"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-02",
+     "title": "Scenario 2",
+     "score": 59,
+     "goals": [
+      "≠",
+      "AAA-BBB",
+      "AAA-BB-C"
+     ],
+     "cats": [
+      "Callie",
+      "Tibbit",
+      "Coconut"
+     ],
+     "objectives": [
+      {
+       "text": "Gain 5 cats",
+       "icon": "🐱"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-03",
+     "title": "Scenario 3",
+     "score": 60,
+     "goals": [
+      "≠",
+      "AA-BB-CC",
+      "AA-BB-C-D"
+     ],
+     "cats": [
+      "Millie",
+      "Rumi",
+      "Coconut"
+     ],
+     "objectives": [
+      {
+       "text": "Complete 2 Design Goal Tiles",
+       "icon": "🧩"
+      },
+      {
+       "text": "Gain one of each cat",
+       "icon": "🐱"
+      },
+      {
+       "text": "Gain a Rainbow Button",
+       "icon": "🌈"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-04",
+     "title": "Scenario 4",
+     "score": 61,
+     "goals": [
+      "≠",
+      "AAA-BB-C",
+      "AA-BB-C-D"
+     ],
+     "cats": [
+      "Millie",
+      "Tibbit",
+      "Tecolote"
+     ],
+     "objectives": [
+      {
+       "text": "Complete 3 Design Goal Tiles",
+       "icon": "🧩"
+      },
+      {
+       "text": "Gain 3 of the same button",
+       "icon": "🔘"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-05",
+     "title": "Scenario 5",
+     "score": 62,
+     "goals": [
+      "≠",
+      "AAAA-BB",
+      "AA-BB-C-D"
+     ],
+     "cats": [
+      "Callie",
+      "Coconut",
+      "Cira"
+     ],
+     "objectives": [
+      {
+       "text": "Complete 3 Design Goal Tiles",
+       "icon": "🧩"
+      },
+      {
+       "text": "Gain 3 of the same cat",
+       "icon": "🐱"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-06",
+     "title": "Scenario 6",
+     "score": 63,
+     "goals": [
+      "AAAA-BB",
+      "AAA-BBB",
+      "AA-BB-CC"
+     ],
+     "cats": [
+      "Tibbit",
+      "Tecolote",
+      "Almond"
+     ],
+     "objectives": [
+      {
+       "text": "Complete a Design Goal Tile using colors and patterns",
+       "icon": "🎨"
+      },
+      {
+       "text": "Gain a Rainbow Button",
+       "icon": "🌈"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-07",
+     "title": "Scenario 7",
+     "score": 64,
+     "goals": [
+      "AAAA-BB",
+      "AAA-BBB",
+      "AAA-BB-C"
+     ],
+     "cats": [
+      "Rumi",
+      "Coconut",
+      "Gwenivere"
+     ],
+     "objectives": [
+      {
+       "text": "Complete a Design Goal Tile using colors and patterns",
+       "icon": "🎨"
+      },
+      {
+       "text": "Gain 5 cats",
+       "icon": "🐱"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-08",
+     "title": "Scenario 8",
+     "score": 66,
+     "goals": [
+      "AAAA-BB",
+      "AAA-BB-C",
+      "AA-BB-CC"
+     ],
+     "cats": [
+      "Millie",
+      "Almond",
+      "Leo"
+     ],
+     "objectives": [
+      {
+       "text": "Complete a Design Goal Tile using colors and patterns",
+       "icon": "🎨"
+      },
+      {
+       "text": "Gain one of each cat",
+       "icon": "🐱"
+      },
+      {
+       "text": "Gain a Rainbow Button",
+       "icon": "🌈"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-09",
+     "title": "Scenario 9",
+     "score": 68,
+     "goals": [
+      "AAAA-BB",
+      "AA-BB-CC",
+      "AA-BB-C-D"
+     ],
+     "cats": [
+      "Callie",
+      "Cira",
+      "Leo"
+     ],
+     "objectives": [
+      {
+       "text": "Complete 2 Design Goal Tiles using colors and patterns",
+       "icon": "🎨"
+      },
+      {
+       "text": "Gain one of each cat",
+       "icon": "🐱"
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-10",
+     "title": "Scenario 10",
+     "score": 72,
+     "goals": [
+      "AAA-BBB",
+      "AAA-BB-C",
+      "AA-BB-C-D"
+     ],
+     "cats": [
+      "Tibbit",
+      "Tecolote",
+      "Gwenivere"
+     ],
+     "objectives": [
+      {
+       "text": "Complete 2 Design Goal Tiles using colors and patterns",
+       "icon": "🎨"
+      },
+      {
+       "text": "Gain one of each cat",
+       "icon": "🐱"
+      },
+      {
+       "text": "Gain a Rainbow Button",
+       "icon": "🌈"
+      }
+     ],
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "normal",
+   "title": "Normal Game",
+   "blurb": "Play a normal multiplayer game. If you win and the goal is met, you earn it (max one per game).",
+   "kind": "list",
+   "items": [
+    {
+     "id": "normal-01",
+     "title": "Score 60+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-02",
+     "title": "Score 65+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-03",
+     "title": "Score 70+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-04",
+     "title": "Score 75+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-05",
+     "title": "Score 80+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-06",
+     "title": "Score 85+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-07",
+     "title": "Collect no buttons",
+     "source": "official"
+    },
+    {
+     "id": "normal-08",
+     "title": "Collect no cats",
+     "source": "official"
+    },
+    {
+     "id": "normal-09",
+     "title": "Complete no design goals",
+     "source": "official"
+    },
+    {
+     "id": "normal-10",
+     "title": "Gain a Rainbow Button",
+     "source": "official"
+    },
+    {
+     "id": "normal-11",
+     "title": "Gain one of each cat",
+     "source": "official"
+    },
+    {
+     "id": "normal-12",
+     "title": "Complete 3 design goals",
+     "source": "official"
+    },
+    {
+     "id": "normal-13",
+     "title": "Collect 9+ buttons",
+     "source": "official"
+    },
+    {
+     "id": "normal-14",
+     "title": "Complete 2 design goals using colors and patterns",
+     "source": "official"
+    },
+    {
+     "id": "normal-15",
+     "title": "Collect 2 of each cat",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "title": "Rule Restrictions",
+   "blurb": "Play a multiplayer game with one restriction. Win it to earn that restriction.",
+   "kind": "list",
+   "items": [
+    {
+     "id": "rule-01",
+     "title": "Patch Tiles may only be placed next to previously placed Patch Tiles",
+     "source": "official"
+    },
+    {
+     "id": "rule-02",
+     "title": "Design Goal Tiles are worth 0 points unless they are completed with color and pattern",
+     "source": "official"
+    },
+    {
+     "id": "rule-03",
+     "title": "Play without a hand of tiles: each player starts with no Patch Tiles and, on their turn, takes 1 tile from the market and places it",
+     "source": "official"
+    },
+    {
+     "id": "rule-04",
+     "title": "All Patch Tiles must be placed adjacent to a tile of the same color (borders may be used)",
+     "source": "official"
+    },
+    {
+     "id": "rule-05",
+     "title": "All Patch Tiles must be placed adjacent to a tile of the same pattern (borders may be used)",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 5,
+   "name": "Budding Quilter",
+   "color": "orange"
+  },
+  {
+   "at": 10,
+   "name": "Weekend Warrior",
+   "color": "teal"
+  },
+  {
+   "at": 15,
+   "name": "Impressive Skills",
+   "color": "green"
+  },
+  {
+   "at": 20,
+   "name": "Semi-pro",
+   "color": "pink"
+  },
+  {
+   "at": 25,
+   "name": "Craft Honed",
+   "color": "purple"
+  },
+  {
+   "at": 30,
+   "name": "Calico Quilt Master!",
+   "color": "navy"
+  }
+ ]
+}
