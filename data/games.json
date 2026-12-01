@@ -76,5 +76,18 @@
       "#f08a3c",
       "#e0509a"
     ]
+  },
+  {
+    "slug": "welcome-to",
+    "name": "Welcome To...",
+    "blurb": "Flip, draw and build the nicest street in town.",
+    "box": "games/welcome-to/box.jpg",
+    "total": 13,
+    "colors": [
+      "#2f8f8d",
+      "#b8282a",
+      "#e8b04a",
+      "#243b5e"
+    ]
   }
 ]

@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "name": "Welcome To...",
+  "title": "Welcome To...",
+  "subtitle": "★ Best Architect Challenges ★",
+  "progressTitle": "Your city",
+  "unit": "achievements",
+  "footer": "Game modes, end conditions and advanced City Plans from the Welcome To... rulebook (Blue Cocker Games / Deep Water Games; designed by Benoit Turpin)."
+ },
+ "groups": [
+  {
+   "id": "ways",
+   "title": "Ways to Play",
+   "kind": "list",
+   "blurb": "The rulebook has a basic game and two variants that can be combined. Win by finishing with the most points.",
+   "items": [
+    {
+     "id": "win-basic-game",
+     "title": "Win a basic game",
+     "source": "official"
+    },
+    {
+     "id": "win-advanced-variant",
+     "title": "Win a game with the advanced variant (extra City Plans and the roundabout)",
+     "source": "official"
+    },
+    {
+     "id": "win-expert-rules",
+     "title": "Win a game with the expert rules",
+     "source": "official"
+    },
+    {
+     "id": "win-advanced-and-expert",
+     "title": "Win a game with the advanced variant and the expert rules together",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "endings",
+   "title": "Ending the Game",
+   "kind": "list",
+   "blurb": "A game ends when one architect gets there first. These are two of the three ways it ends.",
+   "items": [
+    {
+     "id": "end-all-three-city-plans",
+     "title": "End the game by achieving all three City Plans",
+     "source": "official"
+    },
+    {
+     "id": "end-all-houses-built",
+     "title": "End the game by building every house on your streets",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "title": "Advanced City Plans",
+   "kind": "list",
+   "blurb": "The seven extra City Plans from the advanced variant. Fulfil each one at least once.",
+   "items": [
+    {
+     "id": "plan-all-houses-on-street",
+     "title": "City Plan: build every house on the required street",
+     "source": "official"
+    },
+    {
+     "id": "plan-first-and-last-houses",
+     "title": "City Plan: build the first and last house of each street",
+     "source": "official"
+    },
+    {
+     "id": "plan-parks-and-pools-on-street",
+     "title": "City Plan: build all the parks and all the pools on the required street",
+     "source": "official"
+    },
+    {
+     "id": "plan-seven-temps",
+     "title": "City Plan: hire 7 temps",
+     "source": "official"
+    },
+    {
+     "id": "plan-parks-or-pools-two-streets",
+     "title": "City Plan: build all the parks or all the pools on two streets",
+     "source": "official"
+    },
+    {
+     "id": "plan-parks-pools-roundabout",
+     "title": "City Plan: build all the parks, all the pools and a roundabout on the same street",
+     "source": "official"
+    },
+    {
+     "id": "plan-five-bis-on-street",
+     "title": "City Plan: build 5 duplicate (bis) houses on the same street",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Intern"
+  },
+  {
+   "at": 5,
+   "name": "Surveyor"
+  },
+  {
+   "at": 8,
+   "name": "Foreman"
+  },
+  {
+   "at": 10,
+   "name": "Architect"
+  },
+  {
+   "at": 13,
+   "name": "Best Architect"
+  }
+ ]
+}
