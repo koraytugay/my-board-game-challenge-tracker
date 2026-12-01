@@ -16,6 +16,11 @@
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  function fmtDate(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
   function toast(msg) {
     const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 4000);
@@ -29,8 +34,7 @@
     return '';
   }
 
-  const boxBtn = '<span class="box" aria-hidden="true">✓</span>';
-
+  
   function scenarioDetail(item) {
     const strip = [...item.cards].map((l, i) => `<div class="wl">${icon(WILDLIFE[i])}${l}</div>`).join('');
     const objs = item.objectives.length
@@ -44,14 +48,14 @@
     c.innerHTML = `
       <div class="card-head">${esc(item.title)}<span class="score-badge" title="Score at least ${item.score} points">${item.score}</span></div>
       <div class="card-body">${scenarioDetail(item).replace('class="m-card"', 'class="m-inline"')}
-        <div class="done-stamp">${boxBtn}<span class="lab"></span></div>
+        <span class="status"></span>
       </div>`;
     return c;
   }
 
   function row(item, i) {
     const r = el('div', 'row');
-    r.innerHTML = `<span class="num">${i + 1}</span><span class="txt">${esc(item.title)}</span>${boxBtn}`;
+    r.innerHTML = `<span class="num">${i + 1}</span><span class="txt">${esc(item.title)}</span><span class="status"></span><span class="chev" aria-hidden="true">›</span>`;
     return r;
   }
 
@@ -104,7 +108,9 @@
       const on = isDone(n.dataset.id);
       n.classList.toggle('done', on);
       n.setAttribute('aria-label', n.querySelector('.txt, .card-head').textContent.trim() + (on ? ' (done)' : ''));
-      const lab = n.querySelector('.lab'); if (lab) lab.textContent = on ? 'Passed!' : 'Not yet';
+      const st = n.querySelector('.status');
+      const e = entries.get(n.dataset.id);
+      st.innerHTML = on ? '✓ Done' + (e.date ? ` <small>${fmtDate(e.date)}</small>` : '') : '';
     });
     DATA.groups.forEach(g => {
       const k = g.items.filter(i => isDone(i.id)).length;
