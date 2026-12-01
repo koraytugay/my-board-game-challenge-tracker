@@ -530,32 +530,32 @@
   {
    "at": 8,
    "name": "River Study",
-   "habitat": "river"
+   "color": "river"
   },
   {
    "at": 16,
    "name": "Wetland Study",
-   "habitat": "wetland"
+   "color": "wetland"
   },
   {
    "at": 24,
    "name": "Forest Study",
-   "habitat": "forest"
+   "color": "forest"
   },
   {
    "at": 32,
    "name": "Mountain Study",
-   "habitat": "mountain"
+   "color": "mountain"
   },
   {
    "at": 40,
    "name": "Prairie Study",
-   "habitat": "prairie"
+   "color": "prairie"
   },
   {
    "at": 50,
    "name": "Cascadian Biologist",
-   "habitat": "bio"
+   "color": "bio"
   }
  ]
 }
