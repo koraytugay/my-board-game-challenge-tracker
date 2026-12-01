@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "cascadia",
+    "name": "Cascadia",
+    "blurb": "Build the Pacific Northwest, one hex at a time.",
+    "box": "games/cascadia/box.jpg",
+    "total": 50,
+    "colors": ["#3f86d1", "#2f5d3a", "#8a5a3a", "#c8402e"]
+  },
+  {
+    "slug": "rove",
+    "name": "ROVE",
+    "blurb": "Drive a tiny rover across a dusty planet.",
+    "box": "games/rove/box.jpg",
+    "total": 21,
+    "colors": ["#a5677d", "#55415f", "#eab497", "#3eacc0"]
+  }
+]
