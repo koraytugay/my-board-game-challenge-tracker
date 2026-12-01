@@ -1,6 +1,6 @@
 /* Cascadia. Palette from the box art (sky, lake, forest, elk, red tundra) and the rulebook
    (parchment, wooden signs, green badges). Signature: parchment panels with an inner rim, tilted wooden signs,
-   hex stamp. Background: a crop of the box art (mountains, lake, elk). */
+   hex stamp. Background: a hex-tile pattern in the habitat colours. */
 :root {
   --sky: #3f86d1; --sky-deep: #1f4f86; --lake: #2c7d95; --forest: #2f5d3a; --forest-deep: #1f3f28;
   --elk: #8a5a3a; --wood: #5b3a22; --wood-light: #7a5230; --berry: #c8402e;
@@ -17,9 +17,10 @@
   --row-bg: #fffdf8; --row-border: #ded6c4; --done-bg: #e9f7ef; --done-border: #1f7a5c; --modal-bg: #f3efe6;
   --track-bg: #d7cfbb; --track-fill: linear-gradient(90deg, var(--river) 0 16%, var(--wetland) 16% 32%, var(--forest-h) 32% 48%, var(--mountain) 48% 64%, var(--prairie) 64% 80%, var(--berry) 80% 100%);
   --stop-off: #b8ae96;
-  --bg-color: #2c5d7a; --bg-blur: 0px; --bg-wash: rgba(12, 32, 50, .28); --bg-pos: center bottom;
+  --bg-color: #2c5d7a; --bg-blur: 0px; --bg-wash: rgba(18, 30, 24, .30);
 }
-body::before { background-image: url('bg.jpg'); inset: 0; }
+/* Hex tiles in the five habitat colours (the earlier art-crop version is games/cascadia/bg.jpg) */
+body::before { background-image: url('hexes.svg'); background-size: auto; background-repeat: repeat; background-position: center top; inset: 0; }
 body { font-family: 'Lora', Georgia, serif; }
 .bgc-modal { border-color: #2f5d3a; }
 .m-card { gap: 10px; display: flex; flex-direction: column; border-radius: 12px; }
@@ -29,8 +30,8 @@ body { font-family: 'Lora', Georgia, serif; }
 
 .hero h1 {
   font: 300 clamp(2.6rem, 10vw, 6.2rem) 'Josefin Sans', sans-serif; letter-spacing: .22em; padding-left: .22em;
-  background: linear-gradient(180deg, #ffffff 30%, #b9c7ea 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  text-shadow: 0 6px 30px rgba(10, 30, 70, .35);
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(8, 24, 18, .7), 0 0 4px rgba(8, 24, 18, .5);
 }
 .hero .sub { display: inline-block; background: var(--wood); color: #fff; padding: 8px 20px 8px 24px; letter-spacing: .35em; border-radius: 4px 10px 4px 12px; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); transform: rotate(-1.2deg); }
 .trail-head h2 { font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wood); }
