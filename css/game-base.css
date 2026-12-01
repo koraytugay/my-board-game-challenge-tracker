@@ -62,13 +62,18 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: v
 .trail-count { font: 400 1.8rem var(--font-head); color: var(--accent); }
 .trail-count small { font: 600 1rem var(--font-body); color: var(--ink-soft); }
 .track { position: relative; height: 16px; border-radius: 99px; background: var(--track-bg, #ddd); margin: 0 18px; }
-.track-fill { height: 100%; width: 0; border-radius: 99px; transition: width .5s; background: var(--track-fill, var(--accent)); }
+.track-fill { height: 100%; width: 0; border-radius: 99px; transition: width .5s; background: var(--track-fill, var(--accent)); background-repeat: no-repeat; }
 .stop { position: absolute; top: 50%; transform: translate(-50%, -50%); text-align: center; }
 .stop .hex { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font: 700 .95rem var(--font-head); color: var(--stop-ink, #fff); background: var(--stop-off, #999); border: 3px solid var(--track-bg, #ddd); }
 .stop.on .hex { background: var(--stop-on, var(--accent)); }
 .stop .lbl { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 .72rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 .stop.on .lbl { color: var(--ink); }
 .stop:last-child .lbl { left: auto; right: -14px; transform: none; }
+
+/* Cover art sits in the progress card's header row, next to the title */
+.trail-top { display: flex; align-items: center; gap: 26px; margin-bottom: 26px; }
+.trail-top .trail-head { flex: 1; margin-bottom: 0; }
+.trail-card .cover { display: block; flex: none; height: 124px; width: auto; border-radius: 6px; box-shadow: 0 8px 20px rgba(0, 0, 0, .32); }
 
 /* Rows: number, text, stamp */
 .rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px 18px; }
@@ -96,6 +101,8 @@ footer { color: var(--ink-soft); text-align: center; padding: 6px 0 40px; font-s
 @media (max-width: 560px) {
   .paper { padding: 36px 16px 26px; }
   .trail-card { padding: 20px 14px 72px; }
+  .trail-top { gap: 16px; }
+  .trail-card .cover { height: 92px; }
   .stop .lbl { font-size: .58rem; top: 38px; }
   .stop .hex { width: 32px; height: 32px; font-size: .8rem; }
 }

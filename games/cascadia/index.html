@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/game-base.css">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -21,10 +22,13 @@
       <div class="sub">Achievement Trail</div>
     </header>
 
-    <section class="trail-card" aria-label="Progress">
-      <div class="trail-head">
+    <section class="trail-card has-cover" aria-label="Progress">
+      <div class="trail-top">
+        <img class="cover" src="box.jpg" alt="Cascadia box art">
+        <div class="trail-head">
         <h2>Your hike</h2>
         <div class="trail-count"><span id="doneCount">0</span> <small>/ <span id="totalCount">50</span> achievements</small></div>
+        </div>
       </div>
       <div class="track"><div class="track-fill" id="fill"></div><div id="stops"></div></div>
     </section>
