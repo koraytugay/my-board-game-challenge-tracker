@@ -7,27 +7,6 @@
    "kind": "cards",
    "items": [
     {
-     "id": "sup-5",
-     "title": "5 Support Tokens",
-     "tokens": 5,
-     "blurb": "Win a solo game starting with 5 Support tokens. The gentlest setting.",
-     "source": "official"
-    },
-    {
-     "id": "sup-4",
-     "title": "4 Support Tokens",
-     "tokens": 4,
-     "blurb": "Win starting with 4 Support tokens.",
-     "source": "official"
-    },
-    {
-     "id": "sup-3",
-     "title": "3 Support Tokens",
-     "tokens": 3,
-     "blurb": "Win starting with 3 Support tokens.",
-     "source": "official"
-    },
-    {
      "id": "sup-2",
      "title": "2 Support Tokens",
      "tokens": 2,
@@ -162,23 +141,23 @@
  ],
  "trail": [
   {
-   "at": 5,
+   "at": 4,
    "name": "Level I"
   },
   {
-   "at": 9,
+   "at": 8,
    "name": "Level II"
   },
   {
-   "at": 14,
+   "at": 12,
    "name": "Level III"
   },
   {
-   "at": 18,
+   "at": 16,
    "name": "Level IV"
   },
   {
-   "at": 23,
+   "at": 20,
    "name": "Level V"
   }
  ]
