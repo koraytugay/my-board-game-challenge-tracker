@@ -16,8 +16,11 @@ window.GamePage = { async init(cfg) {
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 4000);
   }
 
-  function card(item) {
+  const isCards = g => g.kind === 'scenario' || g.kind === 'cards';
+
+  function card(item, i) {
     const c = el('div', 'card');
+    if (cfg.card) { c.innerHTML = cfg.card(item, i) + '<span class="status" hidden></span>'; return c; }
     c.innerHTML = `
       <div class="card-head">${esc(item.title)}${cfg.badge ? cfg.badge(item) : ''}</div>
       <div class="card-body"><div class="m-inline">${cfg.detail(item)}</div>
@@ -46,7 +49,7 @@ window.GamePage = { async init(cfg) {
     BGCModal.open({
       kicker: group.title,
       title: item.title,
-      detailHTML: group.kind === 'scenario' ? `<div class="m-card">${cfg.detail(item)}</div>` : '',
+      detailHTML: isCards(group) ? `<div class="m-card">${cfg.detail(item)}</div>` : '',
       entry: entries.get(item.id),
       signedIn: !!user,
       onChange: e => persist(item.id, e),
@@ -64,23 +67,24 @@ window.GamePage = { async init(cfg) {
   DATA.groups.forEach(g => {
     const sec = el('section', 'paper');
     sec.innerHTML = `<div class="sign">${esc(g.title)}<span class="cnt" data-cnt="${g.id}"></span></div><p class="blurb">${esc(g.blurb)}</p>`;
-    const wrap = el('div', g.kind === 'scenario' ? 'grid' : 'rows');
-    g.items.forEach((it, i) => { const n = g.kind === 'scenario' ? card(it) : row(it, i); bind(n, g, it, i); wrap.appendChild(n); });
+    const wrap = el('div', isCards(g) ? 'grid' : 'rows');
+    g.items.forEach((it, i) => { const n = isCards(g) ? card(it, i) : row(it, i); bind(n, g, it, i); wrap.appendChild(n); });
     sec.appendChild(wrap); root.appendChild(sec);
   });
 
   const stops = document.getElementById('stops');
   DATA.trail.forEach(s => {
     const d = el('div', 'stop', `<div class="hex">${s.at}</div><div class="lbl">${esc(s.name)}</div>`);
-    d.style.left = (s.at / TOTAL * 100) + '%'; d.style.setProperty('--c', cfg.trailColors[s.color]);
+    d.style.left = (s.at / TOTAL * 100) + '%'; if (cfg.trailColors) d.style.setProperty('--c', cfg.trailColors[s.color]);
     d.dataset.at = s.at; stops.appendChild(d);
   });
+  if (cfg.onTrail) cfg.onTrail(stops);
 
   function sync() {
     document.querySelectorAll('[data-id]').forEach(n => {
       const on = isDone(n.dataset.id);
       n.classList.toggle('done', on);
-      n.setAttribute('aria-label', n.querySelector('.txt, .card-head').textContent.trim() + (on ? ' (done)' : ''));
+      n.setAttribute('aria-label', byId.get(n.dataset.id).title + (on ? ' (done)' : ''));
       const st = n.querySelector('.status');
       st.hidden = !on;
     });
@@ -95,6 +99,7 @@ window.GamePage = { async init(cfg) {
     fill.style.width = (n / TOTAL * 100) + '%';
     fill.style.backgroundSize = (n ? 100 * TOTAL / n : 100) + '% 100%';
     document.querySelectorAll('.stop').forEach(s => s.classList.toggle('on', n >= +s.dataset.at));
+    if (cfg.onSync) cfg.onSync(n, TOTAL);
   }
 
   async function refresh(u) {

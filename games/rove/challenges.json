@@ -1,0 +1,177 @@
+{
+ "groups": [
+  {
+   "id": "diff",
+   "title": "Difficulties",
+   "blurb": "Complete 7 missions to win. Each difficulty sets how many cards you start with; the hand limit is always 5.",
+   "kind": "cards",
+   "items": [
+    {
+     "id": "win-normal",
+     "title": "Normal",
+     "hand": 5,
+     "pattern": "110011010",
+     "blurb": "Win starting with a 5-card hand.",
+     "source": "official"
+    },
+    {
+     "id": "win-hard",
+     "title": "Hard",
+     "hand": 4,
+     "pattern": "011110100",
+     "blurb": "Win starting with a 4-card hand.",
+     "source": "official"
+    },
+    {
+     "id": "win-impossible",
+     "title": "Impossible",
+     "hand": 3,
+     "pattern": "101010101",
+     "blurb": "Win starting with a 3-card hand. Good luck, explorer.",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Expedition Feats",
+   "blurb": "Clever plays within a single game. Any difficulty unless stated.",
+   "items": [
+    {
+     "id": "feat-no-reshuffle",
+     "title": "Win before the deck runs out (never flip the discard pile)",
+     "source": "custom"
+    },
+    {
+     "id": "feat-bonus-3",
+     "title": "Earn bonus movement points (match a Movement Card’s pattern) 3 times in one game",
+     "source": "custom"
+    },
+    {
+     "id": "feat-one-card",
+     "title": "Complete a mission using a single Movement Card",
+     "source": "custom"
+    },
+    {
+     "id": "feat-no-cards",
+     "title": "Complete a mission without playing any Movement Card",
+     "source": "custom"
+    },
+    {
+     "id": "feat-full-hand",
+     "title": "Win with 5 cards in hand",
+     "source": "custom"
+    },
+    {
+     "id": "feat-push-3",
+     "title": "Push 3 modules with a single push move",
+     "source": "custom"
+    },
+    {
+     "id": "feat-all-six",
+     "title": "Win after using all 6 module abilities",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "grounded",
+   "title": "Grounded Modules",
+   "blurb": "Win while keeping some modules switched off. Any difficulty unless stated.",
+   "items": [
+    {
+     "id": "gr-no-coil",
+     "title": "Win without using Coil",
+     "source": "custom"
+    },
+    {
+     "id": "gr-no-brain",
+     "title": "Win without using Brain",
+     "source": "custom"
+    },
+    {
+     "id": "gr-no-laser",
+     "title": "Win without using Laser",
+     "source": "custom"
+    },
+    {
+     "id": "gr-one-ability",
+     "title": "Win using at most 1 module ability",
+     "source": "custom"
+    },
+    {
+     "id": "gr-no-abilities",
+     "title": "Win without using any module ability",
+     "source": "custom"
+    },
+    {
+     "id": "gr-hard-no-abilities",
+     "title": "Win on Hard without using any module ability",
+     "source": "custom"
+    },
+    {
+     "id": "gr-impossible-two",
+     "title": "Win on Impossible using at most 2 module abilities",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "streaks",
+   "title": "Long Haul",
+   "blurb": "Back-to-back wins. A loss resets the streak.",
+   "items": [
+    {
+     "id": "st-normal-3",
+     "title": "Win 3 Normal games in a row",
+     "source": "custom"
+    },
+    {
+     "id": "st-hard-3",
+     "title": "Win 3 Hard games in a row",
+     "source": "custom"
+    },
+    {
+     "id": "st-impossible-2",
+     "title": "Win 2 Impossible games in a row",
+     "source": "custom"
+    },
+    {
+     "id": "st-ladder",
+     "title": "Win Normal, then Hard, then Impossible, in a row",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Crash site"
+  },
+  {
+   "at": 6,
+   "name": "Dune sea"
+  },
+  {
+   "at": 9,
+   "name": "Crater"
+  },
+  {
+   "at": 12,
+   "name": "Canyon"
+  },
+  {
+   "at": 15,
+   "name": "Ridge"
+  },
+  {
+   "at": 18,
+   "name": "Beacon"
+  },
+  {
+   "at": 21,
+   "name": "Rescue"
+  }
+ ]
+}
