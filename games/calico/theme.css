@@ -175,12 +175,15 @@ body::after {
   background: var(--q-purple); transform: rotate(-10deg); pointer-events: none;
 }
 .status::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 2.5px dashed rgba(255, 255, 255, .85); }
-.status::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 1.7rem/1 'Nunito', sans-serif; }
+.status::after {
+  content: ''; position: absolute; inset: 0; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 52% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 52% no-repeat;
+}
 .status[hidden] { display: none; }
 .card .status { position: absolute; right: 12px; bottom: 12px; }
+.card .objs { padding-right: 68px; }
 .row .status { width: 46px; height: 46px; }
 .row .status::before { inset: 5px; border-width: 2px; }
-.row .status::after { font-size: 1.3rem; }
 
 footer { color: var(--ink-soft); text-align: center; padding: 6px 0 40px; font-size: .85rem; font-weight: 700; }
 
