@@ -102,11 +102,6 @@
      "id": "hero-woodsman",
      "title": "Fulfil your Destiny as the Woodsman",
      "source": "custom"
-    },
-    {
-     "id": "hero-win-three-different",
-     "title": "Fulfil your Destiny with three different heroes",
-     "source": "custom"
     }
    ]
   },
@@ -132,11 +127,6 @@
      "source": "custom"
     },
     {
-     "id": "destiny-first-finale",
-     "title": "Be the first to start your Finale and fulfil your Destiny",
-     "source": "custom"
-    },
-    {
      "id": "destiny-comeback",
      "title": "Fulfil your Destiny first even though another player started their Finale before you",
      "source": "official"
@@ -147,56 +137,11 @@
    "id": "feats",
    "title": "Feats of Skill",
    "kind": "list",
-   "blurb": "Dice, items and skill tracks. Clever moments inside a single game.",
+   "blurb": "One for the skill tracks.",
    "items": [
-    {
-     "id": "feat-full-inventory",
-     "title": "Carry five Item cards at once",
-     "source": "custom"
-    },
-    {
-     "id": "feat-abandon-item",
-     "title": "Abandon an item and leave it on the map for someone else",
-     "source": "custom"
-    },
-    {
-     "id": "feat-discard-saves-test",
-     "title": "Use an Item's Discard ability to turn a failed test into a success",
-     "source": "custom"
-    },
-    {
-     "id": "feat-all-dice",
-     "title": "Roll both Main dice and all three Effort dice in one test",
-     "source": "custom"
-    },
-    {
-     "id": "feat-automatic-success",
-     "title": "Roll an automatic success symbol on an Effort die",
-     "source": "custom"
-    },
     {
      "id": "feat-skill-to-one",
      "title": "Move a Skill Marker all the way to space 1",
-     "source": "custom"
-    },
-    {
-     "id": "feat-spend-experience",
-     "title": "Spend Experience points to upgrade a skill right before a test",
-     "source": "custom"
-    },
-    {
-     "id": "feat-stay-put",
-     "title": "Stay on your tile for a whole turn instead of moving",
-     "source": "custom"
-    },
-    {
-     "id": "feat-trade",
-     "title": "Buy or sell an Item with a trader",
-     "source": "custom"
-    },
-    {
-     "id": "feat-explore-three-tiles",
-     "title": "Explore three unexplored tiles in a row",
      "source": "custom"
     }
    ]
@@ -204,23 +149,23 @@
  ],
  "trail": [
   {
-   "at": 6,
+   "at": 4,
    "name": "Wanderer"
   },
   {
-   "at": 12,
+   "at": 8,
    "name": "Pilgrim"
   },
   {
-   "at": 19,
+   "at": 12,
    "name": "Hero"
   },
   {
-   "at": 25,
+   "at": 16,
    "name": "Chosen"
   },
   {
-   "at": 31,
+   "at": 20,
    "name": "Legend"
   }
  ]
