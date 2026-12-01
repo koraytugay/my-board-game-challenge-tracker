@@ -74,3 +74,6 @@
 footer { color: var(--plum-deep); position: relative; }
 footer::before { content: ''; position: absolute; inset: -6px -12px 28px; background: rgba(244, 206, 178, .7); border-radius: 10px; z-index: -1; }
 @media (max-width: 560px) { .trail-card, .paper { padding: 22px 16px 26px; } .stop .hex { width: 28px; height: 28px; border-width: 3px; font-size: .7rem; } .stop .lbl { display: none; } }
+.trail-card { padding-bottom: 70px; }
+.trail-head { margin-bottom: 40px; }
+@media (max-width: 560px) { .trail-card { padding-bottom: 40px; } }
