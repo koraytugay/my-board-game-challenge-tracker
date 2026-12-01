@@ -31,7 +31,7 @@ A **playful, colorful website** where the owner (Koray) tracks **challenges for 
 | Hosting | **GitHub Pages**, static site |
 | Tech | **Vanilla HTML, CSS and JS.** No framework, no build step required |
 | Styling | **Not `kt-styles`** (the owner's shared design system for his other sites). This site must be **more colorful** and has its own identity |
-| Backend | **Supabase** (owner will create the project when needed) |
+| Backend | **Supabase**, reusing one of the owner's existing free projects (decided 2026-12-01; PocketBase on GCP was considered and dropped). The project is shared with another app, so this site's table is named `bgc_completions` to avoid collisions |
 | Auth | **Supabase Auth, username + password. No email asked, no verification** (decided 2026-12-01, replaces email + verification). See "Username sign-up" below |
 | Data in Supabase | **Only completion state.** A row = done, no row = not done |
 | Challenge definitions | **JSON files in the repo**, not in Supabase |
@@ -52,18 +52,18 @@ An earlier plan used a passphrase-encrypted credential so only the owner could w
 ## 4. Data model (Supabase)
 
 ```sql
-create table completions (
+create table bgc_completions (
   user_id      uuid not null default auth.uid() references auth.users(id) on delete cascade,
   game_slug    text not null,
   challenge_id text not null,
   primary key (user_id, game_slug, challenge_id)
 );
 
-alter table completions enable row level security;
+alter table bgc_completions enable row level security;
 
-create policy "read own"   on completions for select using (user_id = auth.uid());
-create policy "insert own" on completions for insert with check (user_id = auth.uid());
-create policy "delete own" on completions for delete using (user_id = auth.uid());
+create policy "read own"   on bgc_completions for select using (user_id = auth.uid());
+create policy "insert own" on bgc_completions for insert with check (user_id = auth.uid());
+create policy "delete own" on bgc_completions for delete using (user_id = auth.uid());
 ```
 
 - Ticking a challenge inserts a row; unticking deletes it.
@@ -142,7 +142,7 @@ Challenge JSON shape (suggested): `{ "id": "stable-id", "title": "...", "descrip
 
 ## 10. Open items
 
-- Supabase project not created yet (owner will create it when needed). Read `FUTURE.md` first: parked ideas and Supabase caveats (pausing, email limits).
+- Supabase project: reusing an existing one (owner to give URL + anon key; check auth settings, see section 4). Read `FUTURE.md` first: parked ideas and Supabase caveats (pausing, email limits).
 - Cascadia box art file and palette not chosen yet.
 - No game other than Cascadia is decided.
 - Exact name/URL of the GitHub repo and Pages site not decided.
