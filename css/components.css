@@ -56,3 +56,19 @@
 .m-add.busy { opacity: .6; pointer-events: none; }
 .m-perr { margin: 0; color: #c0213a; font-weight: 700; font-size: .85rem; }
 .m-perr:empty { display: none; }
+.m-view { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+
+/* photo lightbox */
+.bgc-lightbox { border: 0; padding: 0; background: transparent; width: 100vw; height: 100vh; max-width: none; max-height: none; overflow: hidden; }
+.bgc-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.bgc-lightbox::backdrop { background: rgba(8, 8, 14, .92); }
+.lb-img { max-width: min(92vw, 1400px); max-height: 86vh; object-fit: contain; border-radius: 10px; background: #000; }
+.lb-close, .lb-nav { position: absolute; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; cursor: pointer; line-height: 1; padding: 0; }
+.lb-close:hover, .lb-nav:hover { background: rgba(255, 255, 255, .3); }
+.lb-close { top: 16px; right: 16px; width: 44px; height: 44px; font-size: 1.8rem; }
+.lb-nav { top: 50%; width: 48px; height: 48px; margin-top: -24px; font-size: 2.2rem; padding-bottom: 4px; }
+.lb-nav[hidden] { display: none; }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+.lb-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font: 700 .9rem system-ui, sans-serif; opacity: .85; }
+@media (max-width: 560px) { .lb-prev { left: 6px; } .lb-next { right: 6px; } }

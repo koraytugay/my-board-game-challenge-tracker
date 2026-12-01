@@ -25,6 +25,32 @@
     </div>`;
   document.body.appendChild(dlg);
   const $ = (s) => dlg.querySelector(s);
+  // Full-size photo viewer, so photos never open as a bare file URL in a new tab.
+  const lb = document.createElement("dialog");
+  lb.className = "bgc-lightbox";
+  lb.innerHTML = `<button type="button" class="lb-close" aria-label="Close photo">×</button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">‹</button>
+    <img class="lb-img" alt="Challenge photo">
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo">›</button>
+    <div class="lb-count"></div>`;
+  document.body.appendChild(lb);
+  let lbList = [], lbIdx = 0;
+  function lbShow(i) {
+    lbIdx = (i + lbList.length) % lbList.length;
+    lb.querySelector(".lb-img").src = lbList[lbIdx].url;
+    lb.querySelector(".lb-count").textContent = lbList.length > 1 ? `${lbIdx + 1} / ${lbList.length}` : "";
+    lb.querySelectorAll(".lb-nav").forEach((b) => (b.hidden = lbList.length < 2));
+  }
+  function openLightbox(list, i) { lbList = list; lbShow(i); lb.showModal(); }
+  lb.querySelector(".lb-close").onclick = () => lb.close();
+  lb.querySelector(".lb-prev").onclick = () => lbShow(lbIdx - 1);
+  lb.querySelector(".lb-next").onclick = () => lbShow(lbIdx + 1);
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-img")) lb.close(); });
+  lb.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") lbShow(lbIdx - 1);
+    if (e.key === "ArrowRight") lbShow(lbIdx + 1);
+  });
+
   let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0;
 
   async function loadPhotos() {
@@ -35,10 +61,11 @@
       const list = await BGC.photoList(key.slug, key.id);
       if (token !== photoToken) return;
       const grid = $(".m-grid"); grid.innerHTML = "";
-      list.forEach((p) => {
+      list.forEach((p, idx) => {
         const f = document.createElement("figure");
-        f.innerHTML = '<a target="_blank" rel="noopener"><img alt="Challenge photo" loading="lazy"></a><button type="button" class="m-rm" aria-label="Remove photo">×</button>';
-        f.querySelector("a").href = p.url; f.querySelector("img").src = p.url;
+        f.innerHTML = '<button type="button" class="m-view" aria-label="View photo"><img alt="Challenge photo" loading="lazy"></button><button type="button" class="m-rm" aria-label="Remove photo">×</button>';
+        f.querySelector("img").src = p.url;
+        f.querySelector(".m-view").onclick = () => openLightbox(list, idx);
         f.querySelector(".m-rm").onclick = async () => {
           if (!confirm("Remove this photo?")) return;
           try { await BGC.photoRemove(p.path); loadPhotos(); } catch (e) { $(".m-perr").textContent = "Could not remove: " + e.message; }
