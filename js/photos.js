@@ -1,8 +1,8 @@
-// Shrinks a photo in the browser before upload: longest side 1200px, JPEG. Typically 100-300 KB.
+// Shrinks a photo in the browser before upload: longest side 2000px, JPEG quality 0.9. Typically 400-900 KB.
 (function () {
   window.BGCPhotos = {
     MAX_PER_CHALLENGE: 6,
-    async shrink(file, maxSide = 1200) {
+    async shrink(file, maxSide = 2000) {
       if (!/^image\//.test(file.type)) throw new Error("That is not an image.");
       let bmp;
       try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
@@ -13,11 +13,11 @@
       canvas.height = Math.round(bmp.height * scale);
       canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
       if (bmp.close) bmp.close();
-      let q = 0.8, blob;
+      let q = 0.9, blob;
       do {
         blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", q));
         q -= 0.15;
-      } while (blob && blob.size > 600 * 1024 && q > 0.4);
+      } while (blob && blob.size > 1500 * 1024 && q > 0.5);
       if (!blob) throw new Error("Could not shrink that image.");
       return blob;
     },
