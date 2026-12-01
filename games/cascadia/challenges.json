@@ -302,127 +302,127 @@
    "kind": "list",
    "items": [
     {
-     "id": "normal-01",
+     "id": "normal-score-80-points",
      "title": "Score 80+ points",
      "source": "official"
     },
     {
-     "id": "normal-02",
+     "id": "normal-score-85-points",
      "title": "Score 85+ points",
      "source": "official"
     },
     {
-     "id": "normal-03",
+     "id": "normal-score-90-points",
      "title": "Score 90+ points",
      "source": "official"
     },
     {
-     "id": "normal-04",
+     "id": "normal-score-95-points",
      "title": "Score 95+ points",
      "source": "official"
     },
     {
-     "id": "normal-05",
+     "id": "normal-score-100-points",
      "title": "Score 100+ points",
      "source": "official"
     },
     {
-     "id": "normal-06",
+     "id": "normal-score-105-points",
      "title": "Score 105+ points",
      "source": "official"
     },
     {
-     "id": "normal-07",
+     "id": "normal-score-110-points",
      "title": "Score 110+ points",
      "source": "official"
     },
     {
-     "id": "normal-08",
+     "id": "normal-have-no-nature-tokens-left",
      "title": "Have no Nature Tokens left",
      "source": "official"
     },
     {
-     "id": "normal-09",
+     "id": "normal-have-no-bears",
      "title": "Have no Bears",
      "source": "official"
     },
     {
-     "id": "normal-10",
+     "id": "normal-have-no-elk",
      "title": "Have no Elk",
      "source": "official"
     },
     {
-     "id": "normal-11",
+     "id": "normal-have-no-salmon",
      "title": "Have no Salmon",
      "source": "official"
     },
     {
-     "id": "normal-12",
+     "id": "normal-have-no-hawks",
      "title": "Have no Hawks",
      "source": "official"
     },
     {
-     "id": "normal-13",
+     "id": "normal-have-no-foxes",
      "title": "Have no Foxes",
      "source": "official"
     },
     {
-     "id": "normal-14",
+     "id": "normal-more-than-10-of-one-wildlife",
      "title": "Have more than 10 of a single Wildlife",
      "source": "official"
     },
     {
-     "id": "normal-15",
+     "id": "normal-win-majority-for-3-habitats",
      "title": "Win majority for 3 Habitats",
      "source": "official"
     },
     {
-     "id": "normal-16",
+     "id": "normal-5-points-every-habitat",
      "title": "Score 5+ points for all Habitats",
      "source": "official"
     },
     {
-     "id": "normal-17",
+     "id": "normal-12-points-one-habitat",
      "title": "Score 12+ points for a single Habitat",
      "source": "official"
     },
     {
-     "id": "normal-18",
+     "id": "normal-15-points-one-habitat",
      "title": "Score 15+ points from a single Habitat",
      "source": "official"
     },
     {
-     "id": "normal-19",
+     "id": "normal-10-points-each-wildlife",
      "title": "Score 10+ points for each Wildlife",
      "source": "official"
     },
     {
-     "id": "normal-20",
+     "id": "normal-20-points-two-wildlife",
      "title": "Score 20+ points for two Wildlife",
      "source": "official"
     },
     {
-     "id": "normal-21",
+     "id": "normal-30-points-one-wildlife",
      "title": "Score 30+ points for a single Wildlife",
      "source": "official"
     },
     {
-     "id": "normal-22",
+     "id": "normal-end-5-nature-tokens",
      "title": "End the game with 5+ Nature Tokens",
      "source": "official"
     },
     {
-     "id": "normal-23",
+     "id": "normal-end-10-nature-tokens",
      "title": "End the game with 10+ Nature Tokens",
      "source": "official"
     },
     {
-     "id": "normal-24",
+     "id": "normal-have-no-completed-keystone-habitats",
      "title": "Have no completed Keystone Habitats",
      "source": "official"
     },
     {
-     "id": "normal-25",
+     "id": "normal-three-wildlife-types",
      "title": "Only have 3 types of Wildlife",
      "source": "official"
     }
@@ -435,52 +435,52 @@
    "kind": "list",
    "items": [
     {
-     "id": "rule-01",
+     "id": "rule-match-one-habitat",
      "title": "At least one Habitat must match when placing tiles",
      "source": "official"
     },
     {
-     "id": "rule-02",
+     "id": "rule-no-matching-habitats",
      "title": "No matching Habitats may touch when placing tiles (ignore Habitat scoring)",
      "source": "official"
     },
     {
-     "id": "rule-03",
+     "id": "rule-corridor-of-three-scores-3",
      "title": "Habitat scoring change: every corridor of exactly three scores 3 points",
      "source": "official"
     },
     {
-     "id": "rule-04",
+     "id": "rule-corridors-5-plus",
      "title": "Habitat scoring change: corridors must be 5+ in size to score",
      "source": "official"
     },
     {
-     "id": "rule-05",
+     "id": "rule-three-tile-pairs",
      "title": "Play with a display of only three pairs of tiles/tokens",
      "source": "official"
     },
     {
-     "id": "rule-06",
+     "id": "rule-two-scoring-card-sets",
      "title": "Play with two sets of Wildlife Scoring Cards; each player picks which one to score",
      "source": "official"
     },
     {
-     "id": "rule-07",
+     "id": "rule-no-starter-tiles",
      "title": "No Starter Habitat Tiles: start with two random Habitat Tiles",
      "source": "official"
     },
     {
-     "id": "rule-08",
+     "id": "rule-two-nature-tokens-per-action",
      "title": "Two Nature Tokens are required to take a Nature Token action",
      "source": "official"
     },
     {
-     "id": "rule-09",
+     "id": "rule-no-token-on-new-tile",
      "title": "You may not place the Wildlife Token on the Habitat Tile you just placed",
      "source": "official"
     },
     {
-     "id": "rule-10",
+     "id": "rule-secret-scoring-card",
      "title": "Revealing scoring cards: each player secretly holds one, and reveals it when playing a Nature Token",
      "source": "official"
     }
@@ -494,32 +494,32 @@
    "counts": false,
    "items": [
     {
-     "id": "solo-1",
+     "id": "solo-60-good-start",
      "title": "60+ points: A good start!",
      "source": "official"
     },
     {
-     "id": "solo-2",
+     "id": "solo-70-getting-it",
      "title": "70+ points: You're getting it!",
      "source": "official"
     },
     {
-     "id": "solo-3",
+     "id": "solo-80-very-good",
      "title": "80+ points: Very Good!",
      "source": "official"
     },
     {
-     "id": "solo-4",
+     "id": "solo-90-excellent",
      "title": "90+ points: Excellent!",
      "source": "official"
     },
     {
-     "id": "solo-5",
+     "id": "solo-100-elite",
      "title": "100+ points: Elite!",
      "source": "official"
     },
     {
-     "id": "solo-6",
+     "id": "solo-110-ascended",
      "title": "110+ points: Ascended!!",
      "source": "official"
     }

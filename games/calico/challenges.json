@@ -279,77 +279,77 @@
    "kind": "list",
    "items": [
     {
-     "id": "normal-01",
+     "id": "normal-score-60-points",
      "title": "Score 60+ points",
      "source": "official"
     },
     {
-     "id": "normal-02",
+     "id": "normal-score-65-points",
      "title": "Score 65+ points",
      "source": "official"
     },
     {
-     "id": "normal-03",
+     "id": "normal-score-70-points",
      "title": "Score 70+ points",
      "source": "official"
     },
     {
-     "id": "normal-04",
+     "id": "normal-score-75-points",
      "title": "Score 75+ points",
      "source": "official"
     },
     {
-     "id": "normal-05",
+     "id": "normal-score-80-points",
      "title": "Score 80+ points",
      "source": "official"
     },
     {
-     "id": "normal-06",
+     "id": "normal-score-85-points",
      "title": "Score 85+ points",
      "source": "official"
     },
     {
-     "id": "normal-07",
+     "id": "normal-collect-no-buttons",
      "title": "Collect no buttons",
      "source": "official"
     },
     {
-     "id": "normal-08",
+     "id": "normal-collect-no-cats",
      "title": "Collect no cats",
      "source": "official"
     },
     {
-     "id": "normal-09",
+     "id": "normal-complete-no-design-goals",
      "title": "Complete no design goals",
      "source": "official"
     },
     {
-     "id": "normal-10",
+     "id": "normal-gain-rainbow-button",
      "title": "Gain a Rainbow Button",
      "source": "official"
     },
     {
-     "id": "normal-11",
+     "id": "normal-one-of-each-cat",
      "title": "Gain one of each cat",
      "source": "official"
     },
     {
-     "id": "normal-12",
+     "id": "normal-complete-3-design-goals",
      "title": "Complete 3 design goals",
      "source": "official"
     },
     {
-     "id": "normal-13",
+     "id": "normal-collect-9-buttons",
      "title": "Collect 9+ buttons",
      "source": "official"
     },
     {
-     "id": "normal-14",
+     "id": "normal-2-goals-colors-and-patterns",
      "title": "Complete 2 design goals using colors and patterns",
      "source": "official"
     },
     {
-     "id": "normal-15",
+     "id": "normal-two-of-each-cat",
      "title": "Collect 2 of each cat",
      "source": "official"
     }
@@ -362,27 +362,27 @@
    "kind": "list",
    "items": [
     {
-     "id": "rule-01",
+     "id": "rule-adjacent-to-placed",
      "title": "Patch Tiles may only be placed next to previously placed Patch Tiles",
      "source": "official"
     },
     {
-     "id": "rule-02",
+     "id": "rule-goals-need-color-and-pattern",
      "title": "Design Goal Tiles are worth 0 points unless they are completed with color and pattern",
      "source": "official"
     },
     {
-     "id": "rule-03",
+     "id": "rule-no-hand-market-only",
      "title": "Play without a hand of tiles: each player starts with no Patch Tiles and, on their turn, takes 1 tile from the market and places it",
      "source": "official"
     },
     {
-     "id": "rule-04",
+     "id": "rule-adjacent-same-color",
      "title": "All Patch Tiles must be placed adjacent to a tile of the same color (borders may be used)",
      "source": "official"
     },
     {
-     "id": "rule-05",
+     "id": "rule-adjacent-same-pattern",
      "title": "All Patch Tiles must be placed adjacent to a tile of the same pattern (borders may be used)",
      "source": "official"
     }
