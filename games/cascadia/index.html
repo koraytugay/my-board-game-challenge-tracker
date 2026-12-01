@@ -7,12 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/components.css">
   <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../../index.html">&larr; All games</a>
+      <div id="account"></div>
+    </div>
     <header class="hero">
-      <a class="back" href="#" onclick="return false">&larr; All games</a>
       <h1>CASCADIA</h1>
       <div class="sub">Achievement Trail</div>
       <div class="polaroid"><img src="board.webp" alt="My Cascadia board"><span>my best one so far</span></div>
@@ -28,102 +32,16 @@
 
     <main id="groups"></main>
 
-    <footer>Demo: progress is saved in this browser only. Challenges from the Cascadia rulebook (Flatout Games / AEG).</footer>
+    <footer>Challenges from the Cascadia rulebook (Flatout Games / AEG). Progress is saved in your account when signed in, otherwise in this browser.</footer>
   </div>
+  <div id="toast" role="status"></div>
 
-  <script src="challenges.js"></script>
-  <script>
-    const KEY = 'cascadia-demo-done';
-    const EMOJI = { bear: '🐻', elk: '🦌', salmon: '🐟', hawk: '🦅', fox: '🦊', nature: '🌲' };
-    const WILDLIFE = ['bear', 'elk', 'salmon', 'hawk', 'fox'];
-    const HABITATS = ['river', 'wetland', 'forest', 'mountain', 'prairie'];
-
-    let done = new Set();
-    try { done = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
-
-    const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
-
-    function icon(code) {
-      if (WILDLIFE.includes(code) || code === 'nature') return `<span class="tok ${code}">${EMOJI[code]}</span>`;
-      if (HABITATS.includes(code)) return `<span class="hexi ${code}"></span>`;
-      if (code.startsWith('habitat')) return `<span class="hexi any"></span>`;
-      if (code.startsWith('wildlife')) return `<span class="tok any">★</span>`;
-      return '';
-    }
-
-    function card(item) {
-      const c = el('div', 'card');
-      c.tabIndex = 0; c.setAttribute('role', 'checkbox');
-      const strip = [...item.cards].map((l, i) => `<div class="wl">${icon(WILDLIFE[i])}${l}</div>`).join('');
-      const objs = item.objectives.length
-        ? item.objectives.map(o => `<div class="obj"><span class="icons">${o.icons.map(icon).join('')}</span><span>${o.text}</span></div>`).join('')
-        : `<div class="obj none">Just the score. Nothing else.</div>`;
-      c.innerHTML = `
-        <div class="card-head">${item.title}<span class="score-badge" title="Score at least ${item.score} points">${item.score}</span></div>
-        <div class="card-body">
-          <div class="cards-strip" title="Wildlife Scoring Cards: Bear, Elk, Salmon, Hawk, Fox">${strip}</div>
-          ${objs}
-          <div class="done-stamp"><span class="box">✓</span><span class="lab"></span></div>
-        </div>`;
-      return c;
-    }
-
-    function row(item, i) {
-      const r = el('div', 'row');
-      r.tabIndex = 0; r.setAttribute('role', 'checkbox');
-      r.innerHTML = `<span class="num">${i + 1}</span><span class="txt">${item.title}</span><span class="box">✓</span>`;
-      return r;
-    }
-
-    function bind(node, id) {
-      const toggle = () => { done.has(id) ? done.delete(id) : done.add(id); save(); sync(); };
-      node.dataset.id = id;
-      node.addEventListener('click', toggle);
-      node.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
-    }
-
-    const root = document.getElementById('groups');
-    CASCADIA.groups.forEach(g => {
-      const sec = el('section', 'paper');
-      sec.innerHTML = `<div class="sign">${g.title}<span class="cnt" data-cnt="${g.id}"></span></div><p class="blurb">${g.blurb}</p>`;
-      const wrap = el('div', g.kind === 'scenario' ? 'grid' : 'rows');
-      g.items.forEach((it, i) => {
-        const n = g.kind === 'scenario' ? card(it) : row(it, i);
-        bind(n, it.id); wrap.appendChild(n);
-      });
-      sec.appendChild(wrap); root.appendChild(sec);
-    });
-
-    const TRAIL_COLORS = { river: 'var(--river)', wetland: 'var(--wetland)', forest: 'var(--forest-h)', mountain: 'var(--mountain)', prairie: 'var(--prairie)', bio: 'var(--berry)' };
-    const stops = document.getElementById('stops');
-    CASCADIA.trail.forEach(s => {
-      const d = el('div', 'stop', `<div class="hex">${s.at}</div><div class="lbl">${s.name}</div>`);
-      d.style.left = (s.at / 50 * 100) + '%'; d.style.setProperty('--c', TRAIL_COLORS[s.habitat]);
-      d.dataset.at = s.at; stops.appendChild(d);
-    });
-
-    const counted = new Set(CASCADIA.groups.filter(g => g.counts !== false).flatMap(g => g.items.map(i => i.id)));
-
-    function sync() {
-      document.querySelectorAll('[data-id]').forEach(n => {
-        const on = done.has(n.dataset.id);
-        n.classList.toggle('done', on);
-        n.setAttribute('aria-checked', on);
-        const lab = n.querySelector('.lab'); if (lab) lab.textContent = on ? 'Passed!' : 'Not yet';
-      });
-      CASCADIA.groups.forEach(g => {
-        const k = g.items.filter(i => done.has(i.id)).length;
-        document.querySelector(`[data-cnt="${g.id}"]`).textContent = `${k} / ${g.items.length}`;
-      });
-      const total = [...done].filter(id => counted.has(id)).length;
-      document.getElementById('doneCount').textContent = total;
-      const fill = document.getElementById('fill');
-      fill.style.width = (total / 50 * 100) + '%';
-      fill.style.backgroundSize = (total ? 5000 / total : 100) + '% 100%';
-      document.querySelectorAll('.stop').forEach(s => s.classList.toggle('on', total >= +s.dataset.at));
-    }
-    sync();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/backend.js"></script>
+  <script src="../../js/store.js"></script>
+  <script src="../../js/auth-ui.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="page.js"></script>
 </body>
 </html>

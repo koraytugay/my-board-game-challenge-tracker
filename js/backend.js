@@ -34,11 +34,9 @@
     onAuthChange(cb) {
       sb.auth.onAuthStateChange(() => window.BGC.user().then(cb));
     },
-    // Returns Map game_slug -> Set(challenge_id) for the signed-in user ({} map if signed out).
-    async completions(gameSlug) {
-      let q = sb.from("bgc_completions").select("game_slug, challenge_id");
-      if (gameSlug) q = q.eq("game_slug", gameSlug);
-      const { data, error } = await q;
+    // Map game_slug -> Set(challenge_id) for the signed-in user (used for home page counts).
+    async completions() {
+      const { data, error } = await sb.from("bgc_completions").select("game_slug, challenge_id");
       if (error) throw error;
       const map = new Map();
       (data || []).forEach((r) => {
@@ -47,11 +45,22 @@
       });
       return map;
     },
-    async setDone(gameSlug, challengeId, done) {
-      const t = sb.from("bgc_completions");
-      const { error } = done
-        ? await t.upsert({ game_slug: gameSlug, challenge_id: challengeId }, { onConflict: "user_id,game_slug,challenge_id", ignoreDuplicates: true })
-        : await t.delete().eq("game_slug", gameSlug).eq("challenge_id", challengeId);
+    // Map challenge_id -> { date, note } for one game.
+    async entries(gameSlug) {
+      const { data, error } = await sb.from("bgc_completions")
+        .select("challenge_id, completed_on, note").eq("game_slug", gameSlug);
+      if (error) throw error;
+      return new Map((data || []).map((r) => [r.challenge_id, { date: r.completed_on, note: r.note }]));
+    },
+    async saveEntry(gameSlug, challengeId, entry) {
+      const { error } = await sb.from("bgc_completions").upsert(
+        { game_slug: gameSlug, challenge_id: challengeId, completed_on: entry.date, note: entry.note || "" },
+        { onConflict: "user_id,game_slug,challenge_id" });
+      if (error) throw error;
+    },
+    async removeEntry(gameSlug, challengeId) {
+      const { error } = await sb.from("bgc_completions").delete()
+        .eq("game_slug", gameSlug).eq("challenge_id", challengeId);
       if (error) throw error;
     },
   };

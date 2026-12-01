@@ -1,0 +1,561 @@
+{
+ "groups": [
+  {
+   "id": "scn",
+   "title": "Scenarios",
+   "blurb": "Playable solo or multiplayer. Pass every objective of a scenario to earn it. Solo: start at 1 and work up to 15.",
+   "kind": "scenario",
+   "items": [
+    {
+     "id": "scn-01",
+     "title": "Scenario 1",
+     "score": 80,
+     "cards": "AAAAA",
+     "objectives": [],
+     "source": "official"
+    },
+    {
+     "id": "scn-02",
+     "title": "Scenario 2",
+     "score": 80,
+     "cards": "BBBBB",
+     "objectives": [],
+     "source": "official"
+    },
+    {
+     "id": "scn-03",
+     "title": "Scenario 3",
+     "score": 80,
+     "cards": "CCCCC",
+     "objectives": [],
+     "source": "official"
+    },
+    {
+     "id": "scn-04",
+     "title": "Scenario 4",
+     "score": 85,
+     "cards": "DDDDD",
+     "objectives": [],
+     "source": "official"
+    },
+    {
+     "id": "scn-05",
+     "title": "Scenario 5",
+     "score": 85,
+     "cards": "CDBBB",
+     "objectives": [
+      {
+       "text": "Fully score Foxes 3 times",
+       "icons": [
+        "fox"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-06",
+     "title": "Scenario 6",
+     "score": 85,
+     "cards": "DBCCB",
+     "objectives": [
+      {
+       "text": "Play at least 4 of each Wildlife",
+       "icons": [
+        "bear",
+        "elk",
+        "salmon",
+        "hawk",
+        "fox"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-07",
+     "title": "Scenario 7",
+     "score": 90,
+     "cards": "BCCDC",
+     "objectives": [
+      {
+       "text": "Score at least 20 points in Hawks",
+       "icons": [
+        "hawk"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-08",
+     "title": "Scenario 8",
+     "score": 90,
+     "cards": "CBBAD",
+     "objectives": [
+      {
+       "text": "End with at least 5 Nature Tokens",
+       "icons": [
+        "nature"
+       ]
+      },
+      {
+       "text": "Bears cannot be placed next to Elk",
+       "icons": [
+        "bear",
+        "elk"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-09",
+     "title": "Scenario 9",
+     "score": 90,
+     "cards": "CADCB",
+     "objectives": [
+      {
+       "text": "Play at least 10 of each Wildlife",
+       "icons": [
+        "bear",
+        "elk",
+        "salmon",
+        "hawk",
+        "fox"
+       ]
+      },
+      {
+       "text": "Score at least 5 points in each Habitat",
+       "icons": [
+        "river",
+        "wetland",
+        "forest",
+        "mountain",
+        "prairie"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-10",
+     "title": "Scenario 10",
+     "score": 95,
+     "cards": "CBDBB",
+     "objectives": [
+      {
+       "text": "Score 60 total points in Wildlife",
+       "icons": [
+        "wildlife-all"
+       ]
+      },
+      {
+       "text": "Score at least 7 points in each of any 3 Habitats",
+       "icons": [
+        "habitat-any"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-11",
+     "title": "Scenario 11",
+     "score": 95,
+     "cards": "BAACA",
+     "objectives": [
+      {
+       "text": "Score at least 30 points in Bears",
+       "icons": [
+        "bear"
+       ]
+      },
+      {
+       "text": "Forests cannot be placed next to Rivers",
+       "icons": [
+        "forest",
+        "river"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-12",
+     "title": "Scenario 12",
+     "score": 95,
+     "cards": "ABAAC",
+     "objectives": [
+      {
+       "text": "Fully score Salmon once",
+       "icons": [
+        "salmon"
+       ]
+      },
+      {
+       "text": "Elk cannot be placed on Forests",
+       "icons": [
+        "elk",
+        "forest"
+       ]
+      },
+      {
+       "text": "Score at least 12 points in any 1 Habitat",
+       "icons": [
+        "habitat-any"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-13",
+     "title": "Scenario 13",
+     "score": 100,
+     "cards": "DCCBC",
+     "objectives": [
+      {
+       "text": "Fully score Elk once",
+       "icons": [
+        "elk"
+       ]
+      },
+      {
+       "text": "Play at least 5 Hawks",
+       "icons": [
+        "hawk"
+       ]
+      },
+      {
+       "text": "A Hawk must be adjacent to an Elk",
+       "icons": [
+        "hawk",
+        "elk"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-14",
+     "title": "Scenario 14",
+     "score": 100,
+     "cards": "ACBAD",
+     "objectives": [
+      {
+       "text": "Mountains cannot be placed next to Prairies",
+       "icons": [
+        "mountain",
+        "prairie"
+       ]
+      },
+      {
+       "text": "Wetlands cannot be placed next to Rivers",
+       "icons": [
+        "wetland",
+        "river"
+       ]
+      },
+      {
+       "text": "Score 35 total points in Habitats",
+       "icons": [
+        "habitat-all"
+       ]
+      }
+     ],
+     "source": "official"
+    },
+    {
+     "id": "scn-15",
+     "title": "Scenario 15",
+     "score": 100,
+     "cards": "ADADA",
+     "objectives": [
+      {
+       "text": "End with at least 5 Nature Tokens",
+       "icons": [
+        "nature"
+       ]
+      },
+      {
+       "text": "Score at least 7 points in each of any 3 Habitats",
+       "icons": [
+        "habitat-any"
+       ]
+      },
+      {
+       "text": "Score at least 20 points in each of any 2 Wildlife",
+       "icons": [
+        "wildlife-any"
+       ]
+      }
+     ],
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "normal",
+   "title": "Normal Game",
+   "blurb": "Play a normal multiplayer game. If you win and the goal is met, you earn it (max one achievement per game).",
+   "kind": "list",
+   "items": [
+    {
+     "id": "normal-01",
+     "title": "Score 80+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-02",
+     "title": "Score 85+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-03",
+     "title": "Score 90+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-04",
+     "title": "Score 95+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-05",
+     "title": "Score 100+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-06",
+     "title": "Score 105+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-07",
+     "title": "Score 110+ points",
+     "source": "official"
+    },
+    {
+     "id": "normal-08",
+     "title": "Have no Nature Tokens left",
+     "source": "official"
+    },
+    {
+     "id": "normal-09",
+     "title": "Have no Bears",
+     "source": "official"
+    },
+    {
+     "id": "normal-10",
+     "title": "Have no Elk",
+     "source": "official"
+    },
+    {
+     "id": "normal-11",
+     "title": "Have no Salmon",
+     "source": "official"
+    },
+    {
+     "id": "normal-12",
+     "title": "Have no Hawks",
+     "source": "official"
+    },
+    {
+     "id": "normal-13",
+     "title": "Have no Foxes",
+     "source": "official"
+    },
+    {
+     "id": "normal-14",
+     "title": "Have more than 10 of a single Wildlife",
+     "source": "official"
+    },
+    {
+     "id": "normal-15",
+     "title": "Win majority for 3 Habitats",
+     "source": "official"
+    },
+    {
+     "id": "normal-16",
+     "title": "Score 5+ points for all Habitats",
+     "source": "official"
+    },
+    {
+     "id": "normal-17",
+     "title": "Score 12+ points for a single Habitat",
+     "source": "official"
+    },
+    {
+     "id": "normal-18",
+     "title": "Score 15+ points from a single Habitat",
+     "source": "official"
+    },
+    {
+     "id": "normal-19",
+     "title": "Score 10+ points for each Wildlife",
+     "source": "official"
+    },
+    {
+     "id": "normal-20",
+     "title": "Score 20+ points for two Wildlife",
+     "source": "official"
+    },
+    {
+     "id": "normal-21",
+     "title": "Score 30+ points for a single Wildlife",
+     "source": "official"
+    },
+    {
+     "id": "normal-22",
+     "title": "End the game with 5+ Nature Tokens",
+     "source": "official"
+    },
+    {
+     "id": "normal-23",
+     "title": "End the game with 10+ Nature Tokens",
+     "source": "official"
+    },
+    {
+     "id": "normal-24",
+     "title": "Have no completed Keystone Habitats",
+     "source": "official"
+    },
+    {
+     "id": "normal-25",
+     "title": "Only have 3 types of Wildlife",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "title": "Rule Restrictions",
+   "blurb": "Play a multiplayer game with one restriction. Win it to earn that restriction.",
+   "kind": "list",
+   "items": [
+    {
+     "id": "rule-01",
+     "title": "At least one Habitat must match when placing tiles",
+     "source": "official"
+    },
+    {
+     "id": "rule-02",
+     "title": "No matching Habitats may touch when placing tiles (ignore Habitat scoring)",
+     "source": "official"
+    },
+    {
+     "id": "rule-03",
+     "title": "Habitat scoring change: every corridor of exactly three scores 3 points",
+     "source": "official"
+    },
+    {
+     "id": "rule-04",
+     "title": "Habitat scoring change: corridors must be 5+ in size to score",
+     "source": "official"
+    },
+    {
+     "id": "rule-05",
+     "title": "Play with a display of only three pairs of tiles/tokens",
+     "source": "official"
+    },
+    {
+     "id": "rule-06",
+     "title": "Play with two sets of Wildlife Scoring Cards; each player picks which one to score",
+     "source": "official"
+    },
+    {
+     "id": "rule-07",
+     "title": "No Starter Habitat Tiles: start with two random Habitat Tiles",
+     "source": "official"
+    },
+    {
+     "id": "rule-08",
+     "title": "Two Nature Tokens are required to take a Nature Token action",
+     "source": "official"
+    },
+    {
+     "id": "rule-09",
+     "title": "You may not place the Wildlife Token on the Habitat Tile you just placed",
+     "source": "official"
+    },
+    {
+     "id": "rule-10",
+     "title": "Revealing scoring cards: each player secretly holds one, and reveals it when playing a Nature Token",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "solo",
+   "title": "Solo Ranks",
+   "blurb": "The solo score chart (page 10). Not part of the 50 achievements, just fun to collect.",
+   "kind": "list",
+   "counts": false,
+   "items": [
+    {
+     "id": "solo-1",
+     "title": "60+ points: A good start!",
+     "source": "official"
+    },
+    {
+     "id": "solo-2",
+     "title": "70+ points: You're getting it!",
+     "source": "official"
+    },
+    {
+     "id": "solo-3",
+     "title": "80+ points: Very Good!",
+     "source": "official"
+    },
+    {
+     "id": "solo-4",
+     "title": "90+ points: Excellent!",
+     "source": "official"
+    },
+    {
+     "id": "solo-5",
+     "title": "100+ points: Elite!",
+     "source": "official"
+    },
+    {
+     "id": "solo-6",
+     "title": "110+ points: Ascended!!",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 8,
+   "name": "River Study",
+   "habitat": "river"
+  },
+  {
+   "at": 16,
+   "name": "Wetland Study",
+   "habitat": "wetland"
+  },
+  {
+   "at": 24,
+   "name": "Forest Study",
+   "habitat": "forest"
+  },
+  {
+   "at": 32,
+   "name": "Mountain Study",
+   "habitat": "mountain"
+  },
+  {
+   "at": 40,
+   "name": "Prairie Study",
+   "habitat": "prairie"
+  },
+  {
+   "at": 50,
+   "name": "Cascadian Biologist",
+   "habitat": "bio"
+  }
+ ]
+}

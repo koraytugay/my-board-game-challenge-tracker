@@ -37,8 +37,9 @@ A **playful, colorful website** where the owner (Koray) tracks **challenges for 
 | Challenge definitions | **JSON files in the repo**, not in Supabase |
 | Game list | **Hand-curated** `data/games.json` |
 | Challenge state | Done / not done only |
-| Anonymous visitors | See the home page, all game pages and full challenge lists in **read-only mode**; cannot tick; a "Sign in to track your progress" prompt is shown |
-| Home page progress | Per user: progress shows only when signed in |
+| Anonymous visitors | Use the whole site, but data (done, date, note) is saved **in this browser (localStorage) only**, never in the database. Photos need an account (cannot be kept locally) |
+| Challenge detail | Clicking a challenge opens a **modal** in the game's theme: details, Done toggle, date completed, notes. A small checkbox on each row/card also ticks quickly. Photos planned as a second step (Supabase Storage, private bucket, resized in the browser) |
+| Home page progress | From the account when signed in, otherwise from this browser |
 | First game | **Cascadia** |
 
 ### Superseded idea (do NOT build)
@@ -56,6 +57,7 @@ create table bgc_completions (
   user_id      uuid not null default auth.uid() references auth.users(id) on delete cascade,
   game_slug    text not null,
   challenge_id text not null,
+  completed_at timestamptz not null default now(),
   primary key (user_id, game_slug, challenge_id)
 );
 
@@ -169,3 +171,9 @@ What it demonstrates (reuse the ideas):
 Challenge content extracted from `~/Downloads/Cascadia_Rules_bgg_.pdf`: 15 Scenarios (page 13, objectives are icons decoded with the key on page 12), 25 Normal Game and 10 Rule Restrictions achievements (page 14), and 6 solo ranks (page 10, not counted toward the 50).
 
 Items for the owner to double-check in the decoded scenarios: scenarios 8 and 15 (pinecone + 5 read as "end with at least 5 Nature Tokens"), scenario 14 (green-yellow hex read as Wetland, blue as River), and the "Fully score ..." wording from the key.
+
+## 12. Build log
+
+- **Done:** home page, shared CSS (`css/site.css`, `css/components.css`), auth dialog, `js/backend.js` (only Supabase access), `js/store.js` (Supabase when signed in, localStorage otherwise), `js/modal.js` (challenge modal), real Cascadia page (`games/cascadia/index.html` + `page.js` + `challenges.json`).
+- **SQL to run in Supabase, in order:** `supabase/setup.sql`, then `supabase/002_details.sql` (adds `completed_on`, `note`, and an update policy).
+- **Not done yet:** photos; moving browser-saved progress into an account on first sign-in; the ROVE page is still the old demo; `data/games.json` totals are typed by hand.
