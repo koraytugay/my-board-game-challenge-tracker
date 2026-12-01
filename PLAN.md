@@ -37,9 +37,9 @@ A **playful, colorful website** where the owner (Koray) tracks **challenges for 
 | Challenge definitions | **JSON files in the repo**, not in Supabase |
 | Game list | **Hand-curated** `data/games.json` |
 | Challenge state | Done / not done only |
-| Anonymous visitors | **Read-only** (final decision 2026-12-01). They can browse everything and open challenge modals to read details, but cannot tick, add dates or notes; ticking prompts "Sign in to track your progress". Nothing is stored in the browser, so there is no localStorage code |
+| Anonymous visitors | Use the site **exactly like a signed-in user** (done, date, notes), but everything is saved in **this browser's localStorage**, never in the database (decision changed 2026-12-01; read-only was the previous decision). Photos need an account. Browser data and account data are separate; no import on sign-in yet |
 | Challenge detail | Clicking a challenge opens a **modal** in the game's theme: details, Done toggle, date completed, notes. Done can only be set inside the modal (the checkbox on each row/card is just an indicator). Photos planned as a second step (Supabase Storage, private bucket, resized in the browser) |
-| Home page progress | From the account; signed out shows a sign-in prompt |
+| Home page progress | From the account when signed in, otherwise from this browser |
 | First game | **Cascadia** |
 
 ### Superseded idea (do NOT build)
@@ -174,8 +174,9 @@ Items for the owner to double-check in the decoded scenarios: scenarios 8 and 15
 
 ## 12. Build log
 
-- **Done:** home page, shared CSS (`css/site.css`, `css/components.css`), auth dialog, `js/backend.js` (only Supabase access), `js/store.js` (account storage; signed out is read-only), `js/modal.js` (challenge modal), real Cascadia page (`games/cascadia/index.html` + `page.js` + `challenges.json`).
+- **Done:** home page, shared CSS (`css/site.css`, `css/components.css`), auth dialog, `js/backend.js` (only Supabase access), `js/store.js` (account when signed in, localStorage otherwise), `js/modal.js` (challenge modal), real Cascadia page (`games/cascadia/index.html` + `page.js` + `challenges.json`).
 - **SQL to run in Supabase, in order:** `supabase/setup.sql`, then `supabase/002_details.sql` (adds `completed_on`, `note`, and an update policy), then `supabase/003_done_flag.sql` (adds a `done` flag so date and notes can be filled in before marking done).
 - **Calico page** (`games/calico/`): 30 achievements from the rulebook (10 scenarios, 15 normal game, 5 rule restrictions). Scenario icons were decoded from rulebook pages 12-13; owner confirmed the cat objectives ("Gain 5 cats" in scenarios 2 and 7, "Gain 3 of the same cat" in scenario 5). Rank steps are at achievements 4, 8, 13, 18, 24 and 30 (counted from the cat-head shapes on the page 10 track; owner confirmed Budding Quilter is the 4th). Box art choice still unconfirmed. Cascadia and Calico share `js/game-page.js`; each game supplies only a small `page.js` config.
 - **ROVE page** (`games/rove/`) now runs on the shared engine too: 21 challenges (3 official difficulties, 18 custom), stamp is the striped planet from the logo with a checkmark.
+- **Challenge ids:** unique within a game (`scn-01`, `normal-03`, `win-hard` ...). The database key is the pair `game_slug` + `challenge_id`, so the pair is globally unique (e.g. `calico` + `scn-01`). Never rename or reuse an id.
 - **Not done yet:** photos;  `data/games.json` totals are typed by hand.

@@ -39,7 +39,7 @@ window.GamePage = { async init(cfg) {
     const before = entries.get(id);
     if (entry) entries.set(id, entry); else entries.delete(id);
     sync();
-    BGCStore.save(SLUG, id, entry).catch(err => {
+    BGCStore.save(SLUG, id, entry, user).catch(err => {
       if (before) entries.set(id, before); else entries.delete(id);
       sync(); toast('Could not save: ' + (err.message || err));
     });

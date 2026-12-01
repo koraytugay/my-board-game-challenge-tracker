@@ -40,3 +40,5 @@
 .m-foot[hidden], .m-where:empty { display: none; }
 .m-saved { font-size: .85rem; color: var(--done, #43c59e); font-weight: 700; }
 .m-hint, .m-where { margin: 0; font-size: .85rem; opacity: .7; }
+.m-where { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.m-where p { margin: 0; }

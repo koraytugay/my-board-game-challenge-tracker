@@ -1,15 +1,32 @@
-// Storage for game pages. Progress lives only in the account (Supabase); signed-out visitors see everything read-only.
+// Storage for game pages: the account (Supabase) when signed in, this browser's localStorage when not.
+// The two are separate: signing in does not copy browser data into the account.
 (function () {
+  const key = (slug) => "bgc:" + slug;
+  const readLocal = (slug) => {
+    try { return JSON.parse(localStorage.getItem(key(slug)) || "{}"); } catch (e) { return {}; }
+  };
+  const writeLocal = (slug, obj) => {
+    try { localStorage.setItem(key(slug), JSON.stringify(obj)); } catch (e) { throw new Error("This browser would not let me save."); }
+  };
+
   window.BGCStore = {
     today() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     },
-    // -> Map challenge_id -> { done, date, note } (empty when signed out)
-    async load(slug, user) { return user ? BGC.entries(slug) : new Map(); },
-    // entry === null removes the row (nothing recorded for this challenge).
-    async save(slug, id, entry) {
-      return entry ? BGC.saveEntry(slug, id, entry) : BGC.removeEntry(slug, id);
+    // -> Map challenge_id -> { done, date, note }
+    async load(slug, user) {
+      if (user) return BGC.entries(slug);
+      return new Map(Object.entries(readLocal(slug)));
     },
+    // entry === null removes the row (nothing recorded for this challenge).
+    async save(slug, id, entry, user) {
+      if (user) return entry ? BGC.saveEntry(slug, id, entry) : BGC.removeEntry(slug, id);
+      const o = readLocal(slug);
+      if (entry) o[id] = entry; else delete o[id];
+      writeLocal(slug, o);
+    },
+    // Number of challenges marked done in this browser (for the home page when signed out).
+    localDoneCount(slug) { return Object.values(readLocal(slug)).filter((e) => e && e.done).length; },
   };
 })();

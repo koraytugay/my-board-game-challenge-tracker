@@ -1,7 +1,7 @@
 // Challenge detail dialog, shared by all game pages. Styled with CSS variables from the game's theme.
 // BGCModal.open({ title, kicker, detailHTML, entry, signedIn, onChange })
 //   entry: { done, date, note } or undefined; onChange(entry | null) is called on every change (null = nothing recorded).
-// Signed-out visitors get a read-only view with a sign-in button.
+// Signed-out visitors can use it too (data stays in the browser); they get a note and a sign-in button.
 (function () {
   const dlg = document.createElement("dialog");
   dlg.className = "bgc-modal";
@@ -22,13 +22,11 @@
   let cur = null, timer = null, dirty = false;
 
   function paint() {
-    const ro = !cur.signedIn, done = !!(cur.entry && cur.entry.done);
-    $(".m-extra").hidden = ro;
-    $(".m-foot").hidden = ro;
+    const done = !!(cur.entry && cur.entry.done);
     $(".m-toggle").textContent = done ? "✓ Done (click to undo)" : "Mark as done";
     $(".m-toggle").classList.toggle("on", done);
     $(".m-toggle").setAttribute("aria-pressed", done);
-    if (!ro) { $(".m-date").value = (cur.entry && cur.entry.date) || ""; $(".m-note").value = (cur.entry && cur.entry.note) || ""; }
+    $(".m-date").value = (cur.entry && cur.entry.date) || ""; $(".m-note").value = (cur.entry && cur.entry.note) || "";
   }
 
   // Read the fields into an entry; null when there is nothing worth keeping.
@@ -42,7 +40,7 @@
   }
   function flush() {
     if (timer) { clearTimeout(timer); timer = null; }
-    if (cur && cur.signedIn && dirty) emit(collect(!!(cur.entry && cur.entry.done)));
+    if (cur && dirty) emit(collect(!!(cur.entry && cur.entry.done)));
   }
 
   $(".m-toggle").onclick = () => {
@@ -69,10 +67,12 @@
       $(".m-saved").textContent = "";
       $(".m-where").innerHTML = "";
       if (!opts.signedIn) {
+        const p = document.createElement("p");
+        p.textContent = "Saved in this browser only. Sign in to keep your progress in your account (and to add photos).";
         const b = document.createElement("button");
-        b.type = "button"; b.className = "btn"; b.textContent = "Sign in to track your progress";
+        b.type = "button"; b.className = "btn"; b.textContent = "Sign in";
         b.onclick = () => { dlg.close(); openAuth("in"); };
-        $(".m-where").appendChild(b);
+        $(".m-where").append(p, b);
       }
       paint();
       dlg.showModal();
