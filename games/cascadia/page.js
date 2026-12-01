@@ -43,14 +43,14 @@
     c.innerHTML = `
       <div class="card-head">${esc(item.title)}<span class="score-badge" title="Score at least ${item.score} points">${item.score}</span></div>
       <div class="card-body">${scenarioDetail(item).replace('class="m-card"', 'class="m-inline"')}
-        <span class="status"></span>
+        <span class="status" hidden></span>
       </div>`;
     return c;
   }
 
   function row(item, i) {
     const r = el('div', 'row');
-    r.innerHTML = `<span class="num">${i + 1}</span><span class="txt">${esc(item.title)}</span><span class="status"></span><span class="chev" aria-hidden="true">›</span>`;
+    r.innerHTML = `<span class="num">${i + 1}</span><span class="txt">${esc(item.title)}</span><span class="status" hidden></span>`;
     return r;
   }
 
@@ -104,7 +104,7 @@
       n.classList.toggle('done', on);
       n.setAttribute('aria-label', n.querySelector('.txt, .card-head').textContent.trim() + (on ? ' (done)' : ''));
       const st = n.querySelector('.status');
-      st.textContent = on ? 'Done!' : '';
+      st.hidden = !on;
     });
     DATA.groups.forEach(g => {
       const k = g.items.filter(i => isDone(i.id)).length;
