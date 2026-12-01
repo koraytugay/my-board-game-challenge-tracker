@@ -117,11 +117,6 @@
      "source": "custom"
     },
     {
-     "id": "feat-all-abilities",
-     "title": "Win after triggering all five Robot abilities at least once",
-     "source": "custom"
-    },
-    {
      "id": "feat-repair-3-in-a-turn",
      "title": "Repair 3 Machines in a single turn",
      "source": "custom"
@@ -144,15 +139,15 @@
    "name": "Level II"
   },
   {
-   "at": 11,
+   "at": 10,
    "name": "Level III"
   },
   {
-   "at": 15,
+   "at": 14,
    "name": "Level IV"
   },
   {
-   "at": 19,
+   "at": 18,
    "name": "Level V"
   }
  ]

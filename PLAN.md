@@ -194,3 +194,5 @@ Items for the owner to double-check in the decoded scenarios: scenarios 8 and 15
 - **Rulebook-derived challenges stay** (difficulty settings, scenarios, expansions, solo modes, official goals). The agreement above applies to the custom ones we invent.
 - Wording: say what counts as success in the game's own terms (e.g. Destinies is competitive, so "fulfil your Destiny first", not "win").
 - Destinies is to be trimmed to this standard; the owner trimmed it from 31 to 20, removing every incidental mid-game "feat" except moving a Skill Marker to space 1. Other pages (Cascadia, Calico, ROVE, Cyberion) may be revisited against the same bar.
+
+- **Trim pass (owner-reviewed, after the agreement above):** ROVE 21 → 15 (cut bonus-3, one-card, no-cards, push-3, all-six, st-ladder; kept full-hand, at-most-1-ability and the three Long Haul streaks by the owner's choice). Cyberion 19 → 18 (cut feat-all-abilities; kept duo-two-or-fewer-tokens and feat-repair-3-in-a-turn by the owner's choice). Cascadia and Calico are entirely rulebook-derived, so untouched. Trails rescaled: ROVE 2, 4, 6, 9, 11, 13, 15; Cyberion 4, 8, 10, 14, 18.

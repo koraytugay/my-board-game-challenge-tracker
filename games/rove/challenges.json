@@ -43,33 +43,8 @@
      "source": "custom"
     },
     {
-     "id": "feat-bonus-3",
-     "title": "Earn bonus movement points (match a Movement Card’s pattern) 3 times in one game",
-     "source": "custom"
-    },
-    {
-     "id": "feat-one-card",
-     "title": "Complete a mission using a single Movement Card",
-     "source": "custom"
-    },
-    {
-     "id": "feat-no-cards",
-     "title": "Complete a mission without playing any Movement Card",
-     "source": "custom"
-    },
-    {
      "id": "feat-full-hand",
      "title": "Win with 5 cards in hand",
-     "source": "custom"
-    },
-    {
-     "id": "feat-push-3",
-     "title": "Push 3 modules with a single push move",
-     "source": "custom"
-    },
-    {
-     "id": "feat-all-six",
-     "title": "Win after using all 6 module abilities",
      "source": "custom"
     }
    ]
@@ -135,42 +110,37 @@
      "id": "st-impossible-2",
      "title": "Win 2 Impossible games in a row",
      "source": "custom"
-    },
-    {
-     "id": "st-ladder",
-     "title": "Win Normal, then Hard, then Impossible, in a row",
-     "source": "custom"
     }
    ]
   }
  ],
  "trail": [
   {
-   "at": 3,
+   "at": 2,
    "name": "Crash site"
   },
   {
-   "at": 6,
+   "at": 4,
    "name": "Dune sea"
   },
   {
-   "at": 9,
+   "at": 6,
    "name": "Crater"
   },
   {
-   "at": 12,
+   "at": 9,
    "name": "Canyon"
   },
   {
-   "at": 15,
+   "at": 11,
    "name": "Ridge"
   },
   {
-   "at": 18,
+   "at": 13,
    "name": "Beacon"
   },
   {
-   "at": 21,
+   "at": 15,
    "name": "Rescue"
   }
  ]

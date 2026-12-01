@@ -17,7 +17,7 @@
     "name": "ROVE",
     "blurb": "Drive a tiny rover across a dusty planet.",
     "box": "games/rove/box.jpg",
-    "total": 21,
+    "total": 15,
     "colors": [
       "#a5677d",
       "#55415f",
@@ -43,7 +43,7 @@
     "name": "Cyberion",
     "blurb": "Repair the factory before the Devious Cog wins.",
     "box": "games/cyberion/box.jpg",
-    "total": 19,
+    "total": 18,
     "colors": [
       "#c0541d",
       "#6b2629",
