@@ -70,6 +70,7 @@ body::before { content: ''; position: fixed; inset: -24px; z-index: -1; backgrou
 .paper:nth-of-type(2) { --sect: var(--blue); }
 .paper:nth-of-type(3) { --sect: var(--green); }
 .paper:nth-of-type(4) { --sect: var(--orange); }
+.paper:nth-of-type(5) { --sect: var(--space-mid); }
 .paper { border-color: var(--sect, var(--space-deep)); }
 .sign { display: inline-block; margin: -62px 0 10px; padding: 7px 26px; border-radius: 99px; background: var(--sect, var(--pink)); color: #fff; font: 600 1.4rem 'Fredoka', sans-serif; border: 4px solid var(--space-deep); }
 .sign .cnt { margin-left: 12px; font: 700 .9rem 'Nunito', sans-serif; opacity: .95; }

@@ -4,7 +4,7 @@
    "id": "points",
    "title": "Total Points",
    "kind": "list",
-   "blurb": "Solo mode: defeat the AI opponent (any difficulty), then check your final score to claim an achievement.",
+   "blurb": "Solo mode: defeat the AI opponent (any difficulty), then check your final score. Everything up to 70 is on the rulebook's own list; 75 and 80 are ours.",
    "items": [
     {
      "id": "solo-score-50",
@@ -30,6 +30,16 @@
      "id": "solo-score-70",
      "title": "Score 70+ points",
      "source": "official"
+    },
+    {
+     "id": "solo-score-75",
+     "title": "Score 75+ points",
+     "source": "custom"
+    },
+    {
+     "id": "solo-score-80",
+     "title": "Score 80+ points",
+     "source": "custom"
     }
    ]
   },
@@ -48,6 +58,11 @@
      "id": "solo-suns-15",
      "title": "Score 15+ points from suns",
      "source": "official"
+    },
+    {
+     "id": "solo-suns-20",
+     "title": "Score 20+ points from suns",
+     "source": "custom"
     },
     {
      "id": "solo-planets-20",
@@ -77,10 +92,38 @@
    ]
   },
   {
+   "id": "galaxy",
+   "title": "Build Your Galaxy",
+   "kind": "list",
+   "blurb": "Shape the galaxy you finish with. Check it at the end of the game.",
+   "items": [
+    {
+     "id": "galaxy-one-full-solar-system",
+     "title": "Finish a Solar System with all 7 unique planets",
+     "source": "custom"
+    },
+    {
+     "id": "galaxy-two-full-solar-systems",
+     "title": "Finish two Solar Systems with all 7 unique planets",
+     "source": "custom"
+    },
+    {
+     "id": "galaxy-win-no-asteroid-points",
+     "title": "Win without scoring any Asteroid points",
+     "source": "custom"
+    },
+    {
+     "id": "galaxy-win-no-moons",
+     "title": "Win without a single Moon card in your galaxy",
+     "source": "custom"
+    }
+   ]
+  },
+  {
    "id": "science",
    "title": "Research & Rockets",
    "kind": "list",
-   "blurb": "The last three achievements from the rulebook.",
+   "blurb": "Research Symbols and Rocket Tokens.",
    "items": [
     {
      "id": "solo-all-7-research-symbols",
@@ -96,6 +139,11 @@
      "id": "solo-rockets-12",
      "title": "Score 12+ points from Rocket Tokens",
      "source": "official"
+    },
+    {
+     "id": "rockets-earn-5-tokens",
+     "title": "Earn 5 or more Rocket Tokens in one game",
+     "source": "custom"
     }
    ]
   },
@@ -119,29 +167,34 @@
      "id": "ai-hard",
      "title": "Defeat the AI opponent on Hard",
      "source": "official"
+    },
+    {
+     "id": "ai-hard-by-15",
+     "title": "Defeat the Hard AI opponent by 15 or more points",
+     "source": "custom"
     }
    ]
   }
  ],
  "trail": [
   {
-   "at": 4,
+   "at": 5,
    "name": "Cadet"
   },
   {
-   "at": 8,
+   "at": 11,
    "name": "Pilot"
   },
   {
-   "at": 12,
+   "at": 16,
    "name": "Navigator"
   },
   {
-   "at": 15,
+   "at": 22,
    "name": "Captain"
   },
   {
-   "at": 18,
+   "at": 27,
    "name": "Master"
   }
  ]
