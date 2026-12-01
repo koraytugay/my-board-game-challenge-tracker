@@ -50,5 +50,18 @@
       "#f0b429",
       "#8a4a7e"
     ]
+  },
+  {
+    "slug": "destinies",
+    "name": "Destinies",
+    "blurb": "Shape your fate in a world of dark stories.",
+    "box": "games/destinies/box.jpg",
+    "total": 31,
+    "colors": [
+      "#8c1d1d",
+      "#c8962e",
+      "#6d7a80",
+      "#3a2a1c"
+    ]
   }
 ]

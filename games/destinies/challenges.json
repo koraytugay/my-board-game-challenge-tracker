@@ -1,0 +1,227 @@
+{
+ "groups": [
+  {
+   "id": "scenarios",
+   "title": "Scenarios",
+   "kind": "scenario",
+   "blurb": "The base game ships with 5 stories. The Nature of the Beast stands alone; the other four form a campaign best played in order.",
+   "items": [
+    {
+     "id": "scn-nature-of-the-beast",
+     "title": "The Nature of the Beast",
+     "blurb": "The stand-alone scenario and the suggested first game. Somebody must fulfil their Destiny.",
+     "source": "official"
+    },
+    {
+     "id": "scn-campaign-1",
+     "title": "Campaign: Scenario 1",
+     "blurb": "The first chapter of the four-scenario campaign.",
+     "source": "official"
+    },
+    {
+     "id": "scn-campaign-2",
+     "title": "Campaign: Scenario 2",
+     "blurb": "The plot thickens. Play it after Scenario 1.",
+     "source": "official"
+    },
+    {
+     "id": "scn-campaign-3",
+     "title": "Campaign: Scenario 3",
+     "blurb": "Deeper into the story, with the same group if you can.",
+     "source": "official"
+    },
+    {
+     "id": "scn-campaign-4",
+     "title": "Campaign: Scenario 4",
+     "blurb": "The last chapter. The Angel of Death watches.",
+     "source": "official"
+    },
+    {
+     "id": "scn-campaign-same-group",
+     "title": "Whole campaign, same group",
+     "blurb": "Finish all four campaign scenarios in the suggested order with the same group of players.",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "modes",
+   "title": "Ways to Play",
+   "kind": "list",
+   "blurb": "The base game plays 1 to 3 heroes, and there are two solo modes.",
+   "items": [
+    {
+     "id": "play-solo-explorer",
+     "title": "Win a scenario in solo Explorer mode",
+     "source": "official"
+    },
+    {
+     "id": "play-solo-challenger",
+     "title": "Win a scenario in solo Challenger mode",
+     "source": "official"
+    },
+    {
+     "id": "play-solo-challenger-first-try",
+     "title": "Win Challenger mode without losing and replaying the scenario",
+     "source": "custom"
+    },
+    {
+     "id": "play-two-players",
+     "title": "Win a scenario as a two-player game",
+     "source": "custom"
+    },
+    {
+     "id": "play-three-players",
+     "title": "Win a scenario as a three-player game",
+     "source": "custom"
+    },
+    {
+     "id": "play-replay-with-veterans",
+     "title": "Replay a scenario you have already finished (only if everyone has played it)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "title": "Heroes",
+   "kind": "list",
+   "blurb": "Each hero has a secret Destiny. Fulfil it first and the world is yours.",
+   "items": [
+    {
+     "id": "hero-soldier",
+     "title": "Win as the Soldier",
+     "source": "custom"
+    },
+    {
+     "id": "hero-nun",
+     "title": "Win as the Nun",
+     "source": "custom"
+    },
+    {
+     "id": "hero-woodsman",
+     "title": "Win as the Woodsman",
+     "source": "custom"
+    },
+    {
+     "id": "hero-win-three-different",
+     "title": "Win with three different heroes",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "destiny",
+   "title": "Destiny & Finale",
+   "kind": "list",
+   "blurb": "Every Destiny has two completely different paths and ends with a Finale.",
+   "items": [
+    {
+     "id": "destiny-both-paths",
+     "title": "Fulfil the same hero's Destiny by each of its two paths (in two games)",
+     "source": "custom"
+    },
+    {
+     "id": "destiny-no-switch",
+     "title": "Win without ever switching paths",
+     "source": "custom"
+    },
+    {
+     "id": "destiny-switch-paths",
+     "title": "Win after switching paths at least once",
+     "source": "custom"
+    },
+    {
+     "id": "destiny-first-finale",
+     "title": "Be the first to start your Finale and win",
+     "source": "custom"
+    },
+    {
+     "id": "destiny-comeback",
+     "title": "Win even though another player started their Finale before you",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Feats of Skill",
+   "kind": "list",
+   "blurb": "Dice, items and skill tracks. Clever moments inside a single game.",
+   "items": [
+    {
+     "id": "feat-full-inventory",
+     "title": "Carry five Item cards at once",
+     "source": "custom"
+    },
+    {
+     "id": "feat-abandon-item",
+     "title": "Abandon an item and leave it on the map for someone else",
+     "source": "custom"
+    },
+    {
+     "id": "feat-discard-saves-test",
+     "title": "Use an Item's Discard ability to turn a failed test into a success",
+     "source": "custom"
+    },
+    {
+     "id": "feat-all-dice",
+     "title": "Roll both Main dice and all three Effort dice in one test",
+     "source": "custom"
+    },
+    {
+     "id": "feat-automatic-success",
+     "title": "Roll an automatic success symbol on an Effort die",
+     "source": "custom"
+    },
+    {
+     "id": "feat-skill-to-one",
+     "title": "Move a Skill Marker all the way to space 1",
+     "source": "custom"
+    },
+    {
+     "id": "feat-spend-experience",
+     "title": "Spend Experience points to upgrade a skill right before a test",
+     "source": "custom"
+    },
+    {
+     "id": "feat-stay-put",
+     "title": "Stay on your tile for a whole turn instead of moving",
+     "source": "custom"
+    },
+    {
+     "id": "feat-trade",
+     "title": "Buy or sell an Item with a trader",
+     "source": "custom"
+    },
+    {
+     "id": "feat-explore-three-tiles",
+     "title": "Explore three unexplored tiles in a row",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 6,
+   "name": "Wanderer"
+  },
+  {
+   "at": 12,
+   "name": "Pilgrim"
+  },
+  {
+   "at": 19,
+   "name": "Hero"
+  },
+  {
+   "at": 25,
+   "name": "Chosen"
+  },
+  {
+   "at": 31,
+   "name": "Legend"
+  }
+ ]
+}
