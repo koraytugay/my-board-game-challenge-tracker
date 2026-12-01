@@ -6,6 +6,18 @@ const hand = (it, i) => Array.from({ length: 5 }, (_, k) => `<span class="mini $
 
 GamePage.init({
   slug: 'rove',
+  // The striped planet is the "O" of the logo; the landscape is fixed behind the page.
+  titleHTML: 'R<span class="planet"></span>VE',
+  scene: `<div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="ring"></div>
+    <svg class="dunes" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="var(--peach-light)" d="M0 140 L120 90 L230 130 L360 60 L480 120 L620 80 L760 140 L900 70 L1040 120 L1180 60 L1320 110 L1440 80 V320 H0Z"/>
+      <path fill="var(--peach)" d="M0 190 C200 150 340 200 520 170 S880 130 1060 180 S1320 150 1440 170 V320 H0Z"/>
+      <path fill="var(--dune)" d="M0 240 C240 200 420 250 700 220 S1120 200 1440 230 V320 H0Z"/>
+      <path fill="var(--plum)" d="M0 280 C300 250 600 290 900 265 S1300 260 1440 275 V320 H0Z"/>
+    </svg>
+  </div>`,
   card: (it, i) => {
     const cells = [...it.pattern].map(b => `<i class="${b === '1' ? 'on' : ''}"></i>`).join('');
     return `

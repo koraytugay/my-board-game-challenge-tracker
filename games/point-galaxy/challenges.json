@@ -1,4 +1,12 @@
 {
+ "meta": {
+  "name": "Point Galaxy",
+  "title": "Point Galaxy",
+  "subtitle": "Solo Achievements",
+  "progressTitle": "Galaxy Master",
+  "unit": "achievements",
+  "footer": "Solo achievements and AI difficulty levels from the Point Galaxy rulebook (Molly Johnson, Robert Melvin & Shawn Stankewich, Flatout Games); the other challenges are custom."
+ },
  "groups": [
   {
    "id": "points",

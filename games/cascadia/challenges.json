@@ -1,4 +1,12 @@
 {
+ "meta": {
+  "name": "Cascadia",
+  "title": "CASCADIA",
+  "subtitle": "Achievement Trail",
+  "progressTitle": "Your hike",
+  "unit": "achievements",
+  "footer": "Challenges from the Cascadia rulebook (Flatout Games / AEG). Sign in to track your progress."
+ },
  "groups": [
   {
    "id": "scn",

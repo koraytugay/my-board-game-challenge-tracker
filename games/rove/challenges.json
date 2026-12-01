@@ -1,4 +1,12 @@
 {
+ "meta": {
+  "name": "ROVE",
+  "title": "ROVE",
+  "subtitle": "Results-Oriented Versatile Explorer",
+  "progressTitle": "Mission log",
+  "unit": "challenges",
+  "footer": "Difficulties from the ROVE rules (Dustin Dobson & Milan Zivkovic, Button Shy); the other challenges are custom. Sign in to track your progress."
+ },
  "groups": [
   {
    "id": "diff",

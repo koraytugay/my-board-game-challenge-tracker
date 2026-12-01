@@ -1,4 +1,12 @@
 {
+ "meta": {
+  "name": "Destinies",
+  "title": "Destinies",
+  "subtitle": "Challenges of the Chosen",
+  "progressTitle": "Your Destiny",
+  "unit": "deeds",
+  "footer": "Scenarios, solo modes and Finale rules from the Destinies rulebook (Michał Gołębiowski & Filip Miłuński); the other challenges are custom."
+ },
  "groups": [
   {
    "id": "scenarios",

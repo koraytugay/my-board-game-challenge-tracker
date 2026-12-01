@@ -1,4 +1,12 @@
 {
+ "meta": {
+  "name": "Cyberion",
+  "title": "CYBERION",
+  "subtitle": "Factory Repair Challenges",
+  "progressTitle": "Mainframe",
+  "unit": "achievements",
+  "footer": "Difficulty settings, expansions and two-player mode from the Cyberion rules (Shadi Torbey, inPatience); the other challenges are custom."
+ },
  "groups": [
   {
    "id": "tokens",

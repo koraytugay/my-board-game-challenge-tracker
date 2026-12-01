@@ -11,6 +11,26 @@ window.GamePage = { async init(cfg) {
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // The page skeleton comes from challenges.json "meta" (+ optional cfg.titleHTML / cfg.scene), so a
+  // game's index.html only needs fonts, stylesheets and scripts.
+  const META = DATA.meta || {};
+  document.title = (META.name || SLUG) + ' Challenges';
+  document.body.insertAdjacentHTML('afterbegin', `${cfg.scene || ''}
+    <div class="wrap">
+      <div class="topbar"><a class="back" href="../../index.html">&larr; All games</a><div id="account"></div></div>
+      <header class="hero"><h1>${cfg.titleHTML || esc(META.title || META.name || SLUG)}</h1><div class="sub">${esc(META.subtitle || '')}</div></header>
+      <section class="trail-card" aria-label="Progress">
+        <div class="trail-head">
+          <h2>${esc(META.progressTitle || 'Progress')}</h2>
+          <div class="trail-count"><span id="doneCount">0</span> <small>/ <span id="totalCount"></span> ${esc(META.unit || 'achievements')}</small></div>
+        </div>
+        <div class="track"><div class="track-fill" id="fill"></div><div id="stops"></div></div>
+      </section>
+      <main id="groups"></main>
+      <footer>${esc(META.footer || '')}</footer>
+    </div>
+    <div id="toast" role="status"></div>`);
+
   function toast(msg) {
     const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on');
     clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 4000);

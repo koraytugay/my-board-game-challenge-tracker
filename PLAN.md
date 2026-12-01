@@ -42,7 +42,7 @@ css/game-base.css                          shared skeleton for every game page (
 js/game-page.js                            the shared page engine: GamePage.init(cfg)
 js/modal.js, photos.js, auth-ui.js         modal (autosaves; "Mark as done" is the last button), photo resize, account area
 js/backend.js, store.js, config.js         data access (section 3)
-games/<slug>/index.html                    thin page (copy an existing one)
+games/<slug>/index.html                    thin page: only <title>, the game's Google Fonts link, stylesheets and scripts (copy an existing one)
 games/<slug>/page.js                       GamePage.init config
 games/<slug>/theme.css                     tokens + signature details
 games/<slug>/challenges.json               challenge definitions
@@ -52,17 +52,19 @@ data/games.json                            slug, name, blurb, box, total, colors
 
 ### `challenges.json`
 ```json
-{ "groups": [ { "id": "scenarios", "title": "...", "blurb": "...", "kind": "list|cards|scenario",
+{ "meta": { "name": "Point Galaxy", "title": "Point Galaxy", "subtitle": "Solo Achievements", "progressTitle": "Galaxy Master", "unit": "achievements", "footer": "Credits line. Sign in to track your progress." },
+  "groups": [ { "id": "scenarios", "title": "...", "blurb": "...", "kind": "list|cards|scenario",
     "counts": false,
     "items": [ { "id": "stable-descriptive-id", "title": "...", "source": "official|custom", "blurb": "optional" } ] } ],
   "trail": [ { "at": 4, "name": "Level I", "color": "optional key into cfg.trailColors" } ] }
 ```
+- `meta` drives the page skeleton (the engine renders it, so game pages have no markup of their own): `name` (tab title "<name> Challenges"), `title` (hero text, exact case), `subtitle`, `progressTitle` (the trail card heading), `unit` (word after the count, e.g. achievements, challenges, deeds), `footer` (plain text, credit the rulebook and say "the other challenges are custom" when true).
 - `kind: "cards"` or `"scenario"` render as cards (title in a header strip + `cfg.detail`/`cfg.card` body); anything else renders as plain **rows**. `counts:false` excludes a group from progress (Cascadia's solo ranks).
 - **The last trail `at` must equal the number of counted challenges**, and `total` in `data/games.json` must match too (typed by hand; recompute after every add or cut). Trail has about 5 stops spread at roughly 20/40/60/80/100%.
 - **Ids are descriptive slugs** (`exp-babybots`, `normal-score-80-points`); a number appears only when it is the game's own (`scn-05`). They are database keys: never rename or reuse once real data exists.
 
 ### `GamePage.init(cfg)` (js/game-page.js)
-`slug` (required), `dataUrl`, `detail(item)` (HTML shown in the modal and card body), `badge(item)`, `card(item,i)` (full custom card HTML), `row(item,i)` (custom row HTML), `trailColors`, `onTrail(stopsEl)`, `onSync(n,total)`. The page must contain `#groups`, `#stops`, `#fill`, `#doneCount`, `#totalCount`, `#toast`, `#account`. Done state is shown by un-hiding the `.status` element; the aria label comes from the item title.
+`slug` (required), `dataUrl`, `titleHTML` (hero HTML instead of `meta.title`, e.g. ROVE's planet "O"), `scene` (HTML inserted before the page wrapper, e.g. ROVE's fixed landscape), `detail(item)` (HTML shown in the modal and card body), `badge(item)`, `card(item,i)` (full custom card HTML), `row(item,i)` (custom row HTML), `trailColors`, `onTrail(stopsEl)`, `onSync(n,total)`. The engine builds the whole page (top bar with `#account`, hero, progress card with `#stops`/`#fill`/`#doneCount`/`#totalCount`, `#groups`, footer, `#toast`) from `meta` right after load, so `auth-ui.js` looks up `#account` lazily. Done state is shown by un-hiding the `.status` element; the aria label comes from the item title.
 
 ## 5. Design system: shared base + one signature per game
 

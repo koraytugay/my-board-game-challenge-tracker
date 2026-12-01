@@ -1,6 +1,5 @@
-// Header account area + sign in / sign up dialog. Expects <div id="account"></div> and window.BGC.
+// Header account area + sign in / sign up dialog. Fills <div id="account"></div> when it exists (game pages create it after load). Needs window.BGC.
 (function () {
-  const slot = document.getElementById("account");
   const dlg = document.createElement("dialog");
   dlg.className = "auth-dialog";
   dlg.innerHTML = `
@@ -45,6 +44,8 @@
   });
 
   function render(user) {
+    const slot = document.getElementById("account");
+    if (!slot) return;
     slot.innerHTML = user
       ? `<span class="who">Hi, <b></b></span> <button class="btn ghost" id="out">Sign out</button>`
       : `<button class="btn" id="in">Sign in</button>`;
