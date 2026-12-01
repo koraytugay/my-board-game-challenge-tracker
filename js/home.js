@@ -8,7 +8,7 @@
     grid.innerHTML = "";
     let doneAll = 0, totalAll = 0;
     games.forEach((g) => {
-      const done = user ? (progress.get(g.slug) || new Set()).size : BGCStore.localCount(g.slug);
+      const done = user ? (progress.get(g.slug) || new Set()).size : 0;
       doneAll += done; totalAll += g.total;
       const a = document.createElement("a");
       a.className = "game-card" + (done >= g.total ? " complete" : "");
@@ -28,7 +28,7 @@
       grid.appendChild(a);
     });
     const tot = document.getElementById("total");
-    tot.textContent = `${doneAll} of ${totalAll} challenges done` + (user ? "" : " · saved in this browser. Sign in to keep it everywhere.");
+    tot.textContent = user ? `${doneAll} of ${totalAll} challenges done` : "Sign in to track your progress";
   }
 
   async function refresh(u) {

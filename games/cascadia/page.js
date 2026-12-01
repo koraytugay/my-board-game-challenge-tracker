@@ -58,7 +58,7 @@
     const before = entries.get(id);
     if (entry) entries.set(id, entry); else entries.delete(id);
     sync();
-    BGCStore.save(SLUG, id, entry, user).catch(err => {
+    BGCStore.save(SLUG, id, entry).catch(err => {
       if (before) entries.set(id, before); else entries.delete(id);
       sync(); toast('Could not save: ' + (err.message || err));
     });
@@ -78,7 +78,7 @@
   function bind(node, group, item, i) {
     node.dataset.id = item.id; node.tabIndex = 0; node.setAttribute('role', 'button'); node.setAttribute('aria-haspopup', 'dialog');
     byId.set(item.id, item);
-    const toggle = () => persist(item.id, entries.has(item.id) ? null : { date: BGCStore.today(), note: '' });
+    const toggle = () => user ? persist(item.id, entries.has(item.id) ? null : { date: BGCStore.today(), note: '' }) : openAuth('in');
     node.addEventListener('click', e => { if (e.target.closest('.box')) { toggle(); } else openItem(group, item, i); });
     node.addEventListener('keydown', e => { if (e.target === node && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); openItem(group, item, i); } });
   }

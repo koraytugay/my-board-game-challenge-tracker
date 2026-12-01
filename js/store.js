@@ -1,30 +1,15 @@
-// One storage API for game pages: Supabase when signed in, this browser's localStorage when not.
+// Storage for game pages. Progress lives only in the account (Supabase); signed-out visitors see everything read-only.
 (function () {
-  const key = (slug) => "bgc:" + slug;
-  const readLocal = (slug) => {
-    try { return JSON.parse(localStorage.getItem(key(slug)) || "{}"); } catch (e) { return {}; }
-  };
-  const writeLocal = (slug, obj) => {
-    try { localStorage.setItem(key(slug), JSON.stringify(obj)); } catch (e) {}
-  };
-
   window.BGCStore = {
     today() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     },
-    // -> Map challenge_id -> { date, note }
-    async load(slug, user) {
-      if (user) return BGC.entries(slug);
-      return new Map(Object.entries(readLocal(slug)));
-    },
+    // -> Map challenge_id -> { date, note } (empty when signed out)
+    async load(slug, user) { return user ? BGC.entries(slug) : new Map(); },
     // entry === null removes the challenge (not done).
-    async save(slug, id, entry, user) {
-      if (user) return entry ? BGC.saveEntry(slug, id, entry) : BGC.removeEntry(slug, id);
-      const o = readLocal(slug);
-      if (entry) o[id] = entry; else delete o[id];
-      writeLocal(slug, o);
+    async save(slug, id, entry) {
+      return entry ? BGC.saveEntry(slug, id, entry) : BGC.removeEntry(slug, id);
     },
-    localCount(slug) { return Object.keys(readLocal(slug)).length; },
   };
 })();

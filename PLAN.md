@@ -37,9 +37,9 @@ A **playful, colorful website** where the owner (Koray) tracks **challenges for 
 | Challenge definitions | **JSON files in the repo**, not in Supabase |
 | Game list | **Hand-curated** `data/games.json` |
 | Challenge state | Done / not done only |
-| Anonymous visitors | Use the whole site, but data (done, date, note) is saved **in this browser (localStorage) only**, never in the database. Photos need an account (cannot be kept locally) |
+| Anonymous visitors | **Read-only** (final decision 2026-12-01). They can browse everything and open challenge modals to read details, but cannot tick, add dates or notes; ticking prompts "Sign in to track your progress". Nothing is stored in the browser, so there is no localStorage code |
 | Challenge detail | Clicking a challenge opens a **modal** in the game's theme: details, Done toggle, date completed, notes. A small checkbox on each row/card also ticks quickly. Photos planned as a second step (Supabase Storage, private bucket, resized in the browser) |
-| Home page progress | From the account when signed in, otherwise from this browser |
+| Home page progress | From the account; signed out shows a sign-in prompt |
 | First game | **Cascadia** |
 
 ### Superseded idea (do NOT build)
@@ -174,6 +174,6 @@ Items for the owner to double-check in the decoded scenarios: scenarios 8 and 15
 
 ## 12. Build log
 
-- **Done:** home page, shared CSS (`css/site.css`, `css/components.css`), auth dialog, `js/backend.js` (only Supabase access), `js/store.js` (Supabase when signed in, localStorage otherwise), `js/modal.js` (challenge modal), real Cascadia page (`games/cascadia/index.html` + `page.js` + `challenges.json`).
+- **Done:** home page, shared CSS (`css/site.css`, `css/components.css`), auth dialog, `js/backend.js` (only Supabase access), `js/store.js` (account storage; signed out is read-only), `js/modal.js` (challenge modal), real Cascadia page (`games/cascadia/index.html` + `page.js` + `challenges.json`).
 - **SQL to run in Supabase, in order:** `supabase/setup.sql`, then `supabase/002_details.sql` (adds `completed_on`, `note`, and an update policy).
-- **Not done yet:** photos; moving browser-saved progress into an account on first sign-in; the ROVE page is still the old demo; `data/games.json` totals are typed by hand.
+- **Not done yet:** photos; the ROVE page is still the old demo; `data/games.json` totals are typed by hand.

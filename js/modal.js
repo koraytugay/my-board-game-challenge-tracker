@@ -24,11 +24,14 @@
 
   function paint() {
     const done = !!cur.entry;
+    const ro = !cur.signedIn;
+    $(".m-toggle").hidden = ro;
+    $(".m-hint").textContent = ro ? "" : "Mark it as done to add a date and notes.";
     $(".m-toggle").textContent = done ? "✓ Done" : "Mark as done";
     $(".m-toggle").classList.toggle("on", done);
     $(".m-toggle").setAttribute("aria-pressed", done);
     $(".m-extra").hidden = !done;
-    $(".m-hint").hidden = done;
+    $(".m-hint").hidden = done || ro;
     if (done) { $(".m-date").value = cur.entry.date || ""; $(".m-note").value = cur.entry.note || ""; }
   }
   function emit(entry) {
@@ -53,14 +56,18 @@
 
   window.BGCModal = {
     open(opts) {
-      cur = { entry: opts.entry, onChange: opts.onChange };
+      cur = { entry: opts.entry, onChange: opts.onChange, signedIn: !!opts.signedIn };
       $(".m-kicker").textContent = opts.kicker || "";
       $(".m-title").textContent = opts.title;
       $(".m-detail").innerHTML = opts.detailHTML || "";
       $(".m-saved").textContent = "";
-      $(".m-where").textContent = opts.signedIn
-        ? "Saved to your account."
-        : "Not signed in: saved in this browser only. Sign in to keep it everywhere.";
+      $(".m-where").innerHTML = "";
+      if (!opts.signedIn) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn"; b.textContent = "Sign in to track your progress";
+        b.onclick = () => { dlg.close(); openAuth("in"); };
+        $(".m-where").appendChild(b);
+      } else $(".m-where").textContent = "Saved to your account.";
       paint();
       dlg.showModal();
     },
