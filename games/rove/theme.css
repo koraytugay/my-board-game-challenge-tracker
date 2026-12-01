@@ -1,0 +1,224 @@
+/* ROVE theme. Palette sampled from the cover (mauve sky, white planet, rose logo, plum rover,
+   peach dunes) and the rules sheet (deep purple page, lilac panels, module colors). */
+:root {
+  --sky-top: #a5677d;
+  --sky-low: #e3b9b9;
+  --sun: #f8f5f4;
+  --rose: #9c4f69;
+  --rose-deep: #7d3a52;
+  --plum: #55415f;
+  --plum-deep: #3e2e47;
+  --peach: #eab497;
+  --peach-light: #f4ceb2;
+  --dune: #c4858a;
+  --panel: #f1ebf0;
+  --panel-edge: #dcd0da;
+  --ink: #2f2535;
+
+  /* module colors from the ability reference */
+  --brain: #e07fa4;
+  --coil: #5b7fd6;
+  --gripper: #ec8a47;
+  --laser: #9273c2;
+  --motor: #8fb764;
+  --sensor: #3eacc0;
+
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, #c58f9b 45%, var(--sky-low) 75%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* ---------- Fixed landscape ---------- */
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.sun {
+  position: absolute; width: min(70vw, 720px); aspect-ratio: 1; border-radius: 50%;
+  left: 50%; top: 8vh; transform: translateX(-50%);
+  background: var(--sun); opacity: .9;
+}
+.ring {
+  position: absolute; left: -10%; right: -10%; top: 48vh; height: 38px;
+  background: var(--sun); opacity: .75; transform: rotate(-32deg);
+}
+.dunes { position: absolute; left: 0; bottom: 0; width: 100%; height: 34vh; }
+
+.wrap { width: min(1000px, 100% - 32px); margin: 0 auto; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 64px 0 34px; text-align: center; position: relative; }
+.back { position: absolute; left: 0; top: 20px; color: var(--plum-deep); text-decoration: none; font-weight: 800; opacity: .8; }
+.back:hover { opacity: 1; }
+.hero h1 {
+  margin: 0; font: 400 clamp(4rem, 16vw, 8.5rem)/1 'Righteous', sans-serif; letter-spacing: .04em;
+  color: var(--rose);
+  -webkit-text-stroke: 3px #f5d9df;
+  paint-order: stroke fill;
+  display: inline-flex; align-items: center;
+}
+/* The striped planet "O" from the logo */
+.planet {
+  width: .74em; height: .74em; border-radius: 50%; margin: 0 .02em;
+  border: 3px solid #f5d9df;
+  background:
+    linear-gradient(170deg, transparent 54%, #f5d9df 54% 60%, transparent 60% 70%, #f5d9df 70% 75%, transparent 75%),
+    var(--rose);
+}
+.hero .sub {
+  margin-top: 8px; font: 800 clamp(.8rem, 2.4vw, 1.15rem) 'Nunito Sans', sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--plum);
+}
+.cover {
+  position: absolute; right: 0; top: 24px; width: 120px; border-radius: 8px;
+  box-shadow: 0 12px 26px rgba(62, 46, 71, .45); transform: rotate(6deg);
+  border: 4px solid #fff;
+}
+@media (max-width: 860px) { .cover { display: none; } }
+
+/* ---------- Panels (lilac boxes from the rules sheet) ---------- */
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 28px 30px 32px;
+  margin-bottom: 30px;
+  box-shadow: 0 16px 40px rgba(62, 46, 71, .35);
+}
+.heading, .log-head h2 {
+  margin: 0; font: 400 1.6rem 'Righteous', sans-serif; letter-spacing: .04em;
+  color: var(--rose); text-transform: uppercase;
+}
+.heading .cnt { font: 700 1rem 'Nunito Sans', sans-serif; color: var(--plum); opacity: .7; margin-left: 8px; letter-spacing: 0; }
+.blurb { margin: 6px 0 22px; max-width: 60ch; font-style: italic; color: #5d4b63; }
+
+/* ---------- Mission log / progress ---------- */
+.log { padding-bottom: 70px; }
+.log-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.log-count { font: 400 1.8rem 'Righteous', sans-serif; color: var(--plum); }
+.log-count small { font: 400 .95rem 'Nunito Sans', sans-serif; color: #7a6880; }
+
+.track { position: relative; height: 16px; border-radius: 10px; background: var(--panel-edge); margin: 0 18px 0 6px; box-shadow: inset 0 2px 4px rgba(62, 46, 71, .2); }
+.track-fill {
+  height: 100%; width: 0; border-radius: 10px;
+  background: linear-gradient(90deg, var(--peach), var(--dune), var(--rose));
+  transition: width .5s cubic-bezier(.3, .8, .3, 1);
+}
+.stop { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.stop .dot {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font: 400 .8rem 'Righteous', sans-serif; color: #fff;
+  background: #cbbdc8; border: 4px solid var(--panel);
+  transition: background .3s, transform .3s;
+}
+.stop.on .dot {
+  background: linear-gradient(170deg, var(--rose) 54%, #f5d9df 54% 62%, var(--rose) 62%);
+  transform: scale(1.2);
+}
+.stop .lbl {
+  position: absolute; top: 44px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font: 800 .75rem 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8a7890;
+}
+.stop.on .lbl { color: var(--rose); }
+.stop:last-of-type .lbl { left: auto; right: -6px; transform: none; }
+.rover {
+  position: absolute; bottom: 12px; left: 0; width: 44px; transform: translateX(-50%);
+  fill: var(--plum); color: var(--plum);
+  transition: left .5s cubic-bezier(.3, .8, .3, 1);
+}
+
+/* ---------- Difficulty cards (styled like Movement Cards) ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card {
+  background: #fff; border: 3px solid var(--panel-edge); border-radius: 14px;
+  overflow: hidden; cursor: pointer; user-select: none;
+  display: flex; flex-direction: column;
+  transition: transform .15s, box-shadow .15s, border-color .2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(62, 46, 71, .2); }
+.card:focus-visible { outline: 3px solid var(--coil); outline-offset: 2px; }
+
+.card-art {
+  position: relative; height: 120px;
+  background:
+    radial-gradient(circle at 30% 120%, var(--plum) 0 38%, transparent 38.5%),
+    linear-gradient(180deg, var(--sky-top), var(--peach) 85%);
+  padding: 12px 14px;
+}
+.tier {
+  position: absolute; left: 14px; bottom: 10px;
+  font: 400 1.7rem 'Righteous', sans-serif; color: #fff; letter-spacing: .04em;
+  text-shadow: 0 2px 6px rgba(62, 46, 71, .5);
+}
+.pattern {
+  position: absolute; right: 12px; top: 12px;
+  display: grid; grid-template-columns: repeat(3, 18px); gap: 3px;
+  background: var(--plum-deep); padding: 5px; border-radius: 6px;
+}
+.pattern i { width: 18px; height: 18px; border-radius: 3px; background: rgba(255, 255, 255, .18); }
+.pattern i.on { background: #fff; }
+
+.card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card-body p { margin: 0; line-height: 1.35; }
+
+.hand { display: flex; align-items: center; gap: 5px; }
+.hand b { margin-left: 6px; font: 400 1.4rem 'Righteous', sans-serif; color: var(--plum); }
+.mini {
+  width: 22px; height: 32px; border-radius: 4px; background: var(--plum);
+  border-top: 6px solid var(--c, var(--plum));
+}
+.mini.empty { background: none; border: 2px dashed #cbbdc8; }
+.mini.brain { --c: var(--brain); }
+.mini.coil { --c: var(--coil); }
+.mini.gripper { --c: var(--gripper); }
+.mini.laser { --c: var(--laser); }
+.mini.motor { --c: var(--motor); }
+.mini.sensor { --c: var(--sensor); }
+
+.stamp {
+  margin-top: auto; display: flex; align-items: center; gap: 8px;
+  font: 800 .8rem 'Nunito Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8a7890;
+}
+.box {
+  width: 24px; height: 24px; border-radius: 7px; border: 2.5px solid #cbbdc8; background: #fff;
+  display: grid; place-items: center; font-size: 15px; color: transparent;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.card.done { border-color: var(--rose); background: linear-gradient(180deg, #fff, #fbeef2); }
+.card.done .box { background: var(--rose); border-color: var(--rose); color: #fff; transform: rotate(-6deg) scale(1.1); }
+.card.done .stamp { color: var(--rose); }
+
+/* ---------- Custom challenge rows ---------- */
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 10px 18px; }
+.row {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 2px solid var(--panel-edge); border-radius: 10px;
+  padding: 11px 14px; cursor: pointer; user-select: none;
+  transition: transform .12s, border-color .2s, background .2s;
+}
+.row:hover { transform: translateX(3px); }
+.row:focus-visible { outline: 3px solid var(--coil); outline-offset: 2px; }
+.row .num { font: 400 .95rem 'Righteous', sans-serif; color: var(--dune); width: 20px; flex: none; }
+.row .txt { flex: 1; line-height: 1.3; }
+.row .box { flex: none; }
+.row.done { border-color: var(--rose); background: #fbeef2; }
+.row.done .box { background: var(--rose); border-color: var(--rose); color: #fff; }
+.row.done .num { color: var(--rose); }
+
+footer { color: var(--plum-deep); text-align: center; padding: 6px 0 40px; font-size: .85rem; position: relative; }
+footer::before { content: ''; position: absolute; inset: -6px -12px 28px; background: rgba(244, 206, 178, .7); border-radius: 10px; z-index: -1; }
+
+@media (max-width: 560px) {
+  .panel { padding: 22px 16px 26px; }
+  .log { padding-bottom: 40px; }
+  .stop .dot { width: 28px; height: 28px; border-width: 3px; font-size: .7rem; }
+  .stop .lbl { display: none; } /* 7 names don't fit side by side on a phone */
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
