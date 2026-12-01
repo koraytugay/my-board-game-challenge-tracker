@@ -58,6 +58,28 @@
         { onConflict: "user_id,game_slug,challenge_id" });
       if (error) throw error;
     },
+    // ---- photos (private bucket, folder per user/game/challenge) ----
+    async photoList(gameSlug, challengeId) {
+      const u = await window.BGC.user();
+      const prefix = `${u.id}/${gameSlug}/${challengeId}`;
+      const { data, error } = await sb.storage.from("bgc-photos").list(prefix, { limit: 50, sortBy: { column: "created_at", order: "asc" } });
+      if (error) throw error;
+      const paths = (data || []).filter((o) => /\.jpg$/.test(o.name)).map((o) => `${prefix}/${o.name}`);
+      if (!paths.length) return [];
+      const { data: signed, error: e2 } = await sb.storage.from("bgc-photos").createSignedUrls(paths, 3600);
+      if (e2) throw e2;
+      return signed.filter((s) => s.signedUrl).map((s) => ({ path: s.path, url: s.signedUrl }));
+    },
+    async photoAdd(gameSlug, challengeId, blob) {
+      const u = await window.BGC.user();
+      const path = `${u.id}/${gameSlug}/${challengeId}/${Date.now()}.jpg`;
+      const { error } = await sb.storage.from("bgc-photos").upload(path, blob, { contentType: "image/jpeg" });
+      if (error) throw error;
+    },
+    async photoRemove(path) {
+      const { error } = await sb.storage.from("bgc-photos").remove([path]);
+      if (error) throw error;
+    },
     async removeEntry(gameSlug, challengeId) {
       const { error } = await sb.from("bgc_completions").delete()
         .eq("game_slug", gameSlug).eq("challenge_id", challengeId);

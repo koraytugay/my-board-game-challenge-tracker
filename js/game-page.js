@@ -52,6 +52,7 @@ window.GamePage = { async init(cfg) {
       detailHTML: isCards(group) ? `<div class="m-card">${cfg.detail(item)}</div>` : '',
       entry: entries.get(item.id),
       signedIn: !!user,
+      photoKey: { slug: SLUG, id: item.id },
       onChange: e => persist(item.id, e),
     });
   }

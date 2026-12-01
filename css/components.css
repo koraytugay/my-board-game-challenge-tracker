@@ -42,3 +42,17 @@
 .m-hint, .m-where { margin: 0; font-size: .85rem; opacity: .7; }
 .m-where { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .m-where p { margin: 0; }
+
+/* photos */
+.m-photos { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.m-photos[hidden], .m-add[hidden] { display: none; }
+.m-label { font-weight: 700; font-size: .9rem; }
+.m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; width: 100%; }
+.m-grid:empty { display: none; }
+.m-grid figure { position: relative; margin: 0; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #0001; }
+.m-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-rm { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0; }
+.m-add { cursor: pointer; }
+.m-add.busy { opacity: .6; pointer-events: none; }
+.m-perr { margin: 0; color: #c0213a; font-weight: 700; font-size: .85rem; }
+.m-perr:empty { display: none; }
