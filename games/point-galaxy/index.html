@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point Galaxy Challenges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" href="../../index.html">&larr; All games</a>
+      <div id="account"></div>
+    </div>
+    <header class="hero">
+      <h1>Point Galaxy</h1>
+      <div class="sub">Solo Achievements</div>
+    </header>
+
+    <section class="trail-card" aria-label="Progress">
+      <div class="trail-head">
+        <h2>Galaxy Master</h2>
+        <div class="trail-count"><span id="doneCount">0</span> <small>/ <span id="totalCount">18</span> achievements</small></div>
+      </div>
+      <div class="track"><div class="track-fill" id="fill"></div><div id="stops"></div></div>
+    </section>
+
+    <main id="groups"></main>
+
+    <footer>Solo achievements and AI difficulty levels from the Point Galaxy rulebook (Molly Johnson, Robert Melvin &amp; Shawn Stankewich, Flatout Games).</footer>
+  </div>
+  <div id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/backend.js"></script>
+  <script src="../../js/store.js"></script>
+  <script src="../../js/auth-ui.js"></script>
+  <script src="../../js/photos.js"></script>
+  <script src="../../js/modal.js"></script>
+  <script src="../../js/game-page.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

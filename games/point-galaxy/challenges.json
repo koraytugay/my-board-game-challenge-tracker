@@ -1,0 +1,148 @@
+{
+ "groups": [
+  {
+   "id": "points",
+   "title": "Total Points",
+   "kind": "list",
+   "blurb": "Solo mode: defeat the AI opponent (any difficulty), then check your final score to claim an achievement.",
+   "items": [
+    {
+     "id": "solo-score-50",
+     "title": "Score 50+ points",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-55",
+     "title": "Score 55+ points",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-60",
+     "title": "Score 60+ points",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-65",
+     "title": "Score 65+ points",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-70",
+     "title": "Score 70+ points",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "cosmos",
+   "title": "Suns, Planets & Moons",
+   "kind": "list",
+   "blurb": "Points from one kind of card in your own Galaxy.",
+   "items": [
+    {
+     "id": "solo-suns-10",
+     "title": "Score 10+ points from suns",
+     "source": "official"
+    },
+    {
+     "id": "solo-suns-15",
+     "title": "Score 15+ points from suns",
+     "source": "official"
+    },
+    {
+     "id": "solo-planets-20",
+     "title": "Score 20+ points from planets",
+     "source": "official"
+    },
+    {
+     "id": "solo-planets-25",
+     "title": "Score 25+ points from planets",
+     "source": "official"
+    },
+    {
+     "id": "solo-planets-30",
+     "title": "Score 30+ points from planets",
+     "source": "official"
+    },
+    {
+     "id": "solo-moons-10",
+     "title": "Score 10+ points from moons",
+     "source": "official"
+    },
+    {
+     "id": "solo-moons-15",
+     "title": "Score 15+ points from moons",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "title": "Research & Rockets",
+   "kind": "list",
+   "blurb": "The last three achievements from the rulebook.",
+   "items": [
+    {
+     "id": "solo-all-7-research-symbols",
+     "title": "Collect all 7 Research Symbols",
+     "source": "official"
+    },
+    {
+     "id": "solo-rockets-7",
+     "title": "Score 7+ points from Rocket Tokens",
+     "source": "official"
+    },
+    {
+     "id": "solo-rockets-12",
+     "title": "Score 12+ points from Rocket Tokens",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "title": "Beat the AI",
+   "kind": "list",
+   "blurb": "The AI opponent scores more generously the harder it is. Defeat it at each level.",
+   "items": [
+    {
+     "id": "ai-easy",
+     "title": "Defeat the AI opponent on Easy",
+     "source": "official"
+    },
+    {
+     "id": "ai-medium",
+     "title": "Defeat the AI opponent on Medium",
+     "source": "official"
+    },
+    {
+     "id": "ai-hard",
+     "title": "Defeat the AI opponent on Hard",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 4,
+   "name": "Cadet"
+  },
+  {
+   "at": 8,
+   "name": "Pilot"
+  },
+  {
+   "at": 12,
+   "name": "Navigator"
+  },
+  {
+   "at": 15,
+   "name": "Captain"
+  },
+  {
+   "at": 18,
+   "name": "Master"
+  }
+ ]
+}
