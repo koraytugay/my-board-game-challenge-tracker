@@ -391,27 +391,27 @@
  ],
  "trail": [
   {
-   "at": 5,
+   "at": 4,
    "name": "Budding Quilter",
    "color": "orange"
   },
   {
-   "at": 10,
+   "at": 8,
    "name": "Weekend Warrior",
    "color": "teal"
   },
   {
-   "at": 15,
+   "at": 13,
    "name": "Impressive Skills",
    "color": "green"
   },
   {
-   "at": 20,
+   "at": 18,
    "name": "Semi-pro",
    "color": "pink"
   },
   {
-   "at": 25,
+   "at": 24,
    "name": "Craft Honed",
    "color": "purple"
   },
