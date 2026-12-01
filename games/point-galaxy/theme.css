@@ -1,105 +1,40 @@
-/* Point Galaxy theme. Palette from the box: purple-to-magenta space, a dark scalloped badge,
-   candy planets in pink, orange, blue and green. The done stamp is a striped planet with a checkmark. */
+/* Point Galaxy. Palette from the box: deep space purple, the dark badge, and the planet colours
+   (pink, blue, green, orange) used sparingly on the section labels. Stamp: a ringed planet. */
 :root {
-  --space: #4a1d8f;
-  --space-deep: #2a0c4f;
-  --space-mid: #6b2fb8;
-  --lav: #f5edff;
-  --lav-deep: #d9c6f5;
-  --ink: #2a0c4f;
-  --ink-soft: #6a4c93;
-  --pink: #e0509a;
-  --orange: #f08a3c;
-  --blue: #2ea3df;
-  --green: #6cbf3f;
-  --radius: 18px;
+  --font-head: 'Fredoka', sans-serif; --font-body: 'Nunito', system-ui, sans-serif;
+  --ink: #2a1650; --ink-soft: #6a5a85;
+  --accent: #5b2a9e; --on-accent: #fff; --bar-ink: #fff;
+  --panel: rgba(255, 255, 255, .95); --panel-border: 2px solid rgba(255, 255, 255, .9); --panel-radius: 14px; --panel-shadow: 0 8px 28px rgba(30, 8, 70, .3);
+  --row-bg: #fbf8ff; --row-border: #d9cdee; --done-bg: #f0e6ff; --done-border: #5b2a9e; --modal-bg: #fbf8ff;
+  --track-bg: #e4d9f5; --track-fill: linear-gradient(90deg, #2ea3df, #6cbf3f, #f08a3c, #e0509a); --stop-off: #fff; --stop-ink: #6a5a85; --stop-on: #5b2a9e;
+  --bg-color: #4a1d8f; --bg-pos: center bottom; --bg-blur: 5px; --bg-wash: linear-gradient(180deg, rgba(60, 20, 120, .55), rgba(100, 30, 120, .2));
 }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 1.05rem; color: var(--ink); min-height: 100vh; background: url('planets.jpg') bottom center / 100% auto no-repeat fixed, linear-gradient(180deg, #5a22a8 0%, #8b2f9e 60%, #c2438f 100%) fixed; }
+body::before { background-image: url('bg.jpg'); }
+.stop .hex { font-weight: 600; }
+.stop.on .hex { color: #fff; }
 
-.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
-
-/* ---------- Top bar + modal theming ---------- */
-.topbar { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; }
-.topbar #account { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; }
-.back { color: #fff; text-decoration: none; font-weight: 800; }
-.back:hover { text-decoration: underline; }
-.topbar .btn { background: var(--orange); }
-.topbar .btn.ghost { background: transparent; color: #fff; }
-.auth-dialog, .bgc-modal {
-  --surface: var(--lav); --accent: var(--pink); --done: var(--space);
-  --head-bg: var(--space); --head-ink: #fff; --line: var(--lav-deep);
-  --font-head: 'Fredoka', sans-serif; --font-body: 'Nunito', system-ui, sans-serif; --radius: 18px;
-}
-.bgc-modal { border: 4px solid var(--pink); }
-.m-title { font-weight: 600; }
-.auth-dialog h2 { font-family: 'Fredoka', sans-serif; font-weight: 600; }
-#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--space-deep); color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 800; opacity: 0; pointer-events: none; z-index: 1000; max-width: 90vw; }
-#toast.on { opacity: 1; }
-
-/* ---------- Hero: white rounded letters on a dark scalloped badge ---------- */
-.hero { padding: 24px 0 26px; text-align: center; }
+/* Hero: white letters on the dark badge from the cover */
+.hero { padding: 26px 0 30px; }
 .hero h1 {
-  display: inline-block; margin: 0; padding: .18em .9em .22em; color: #fff;
-  font: 600 clamp(2.4rem, 10vw, 5.4rem)/1.05 'Fredoka', sans-serif; letter-spacing: .08em; text-transform: uppercase;
-  background: var(--space-deep); border-radius: 36px; box-shadow: 0 0 0 6px var(--space-mid), 0 0 0 10px var(--space-deep), 0 0 0 14px var(--pink);
+  display: inline-block; padding: .2em .9em .24em; color: #fff; background: #2a0c4f; border-radius: 28px;
+  font: 600 clamp(2.4rem, 10vw, 5rem)/1.05 'Fredoka', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+  box-shadow: 0 0 0 5px #5b2a9e, 0 0 0 8px #2a0c4f;
 }
-.hero .sub { margin-top: 28px; font: 600 1.1rem 'Fredoka', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #fff; }
+.hero .sub { margin-top: 24px; color: #fff; font-weight: 600; }
 
-/* ---------- Panels ---------- */
-.trail-card, .paper { position: relative; background: rgba(250, 245, 255, .96); border: 3px solid var(--sect, var(--space-mid)); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(42, 12, 79, .25); }
-.trail-card { margin: 14px auto 44px; padding: 24px 34px 72px; }
-.trail-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
-.trail-head h2 { margin: 0; font: 600 1.6rem 'Fredoka', sans-serif; color: var(--space); }
-.trail-count { font: 600 1.9rem 'Fredoka', sans-serif; color: var(--pink); }
-.trail-count small { font: 700 1rem 'Nunito', sans-serif; color: var(--ink-soft); }
+/* Section labels take the planet colours */
+.paper:nth-of-type(1) { --sect: #e0509a; }
+.paper:nth-of-type(2) { --sect: #2ea3df; }
+.paper:nth-of-type(3) { --sect: #5aa832; }
+.paper:nth-of-type(4) { --sect: #e5781f; }
+.paper:nth-of-type(5) { --sect: #8a5ccf; }
+.paper { --row-border: #d9cdee; }
+.sign { border-radius: 99px; font-weight: 600; }
+.row .num { color: var(--sect); }
 
-.track { position: relative; height: 20px; border-radius: 99px; background: var(--lav-deep); margin: 0 18px; }
-.track-fill { height: 100%; width: 0; border-radius: 99px; transition: width .5s; background: linear-gradient(90deg, var(--blue), var(--green), var(--orange), var(--pink)); background-repeat: no-repeat; }
-.stop { position: absolute; top: 50%; transform: translate(-50%, -50%); text-align: center; }
-.stop .hex { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font: 600 1rem 'Fredoka', sans-serif; color: var(--ink-soft); background: #fff; border: 4px solid var(--lav-deep); }
-.stop.on .hex { background: var(--pink); border-color: var(--space-deep); color: #fff; }
-.stop .lbl { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 .8rem 'Fredoka', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
-.stop.on .lbl { color: var(--space); }
-.stop:last-child .lbl { left: auto; right: -14px; transform: none; }
-
-/* ---------- Sections ---------- */
-.paper { padding: 40px 32px 34px; margin-bottom: 48px; }
-.paper:nth-of-type(1) { --sect: var(--pink); }
-.paper:nth-of-type(2) { --sect: var(--blue); }
-.paper:nth-of-type(3) { --sect: var(--green); }
-.paper:nth-of-type(4) { --sect: var(--orange); }
-.paper:nth-of-type(5) { --sect: var(--space-mid); }
-.sign { display: inline-block; margin: -62px 0 10px; padding: 7px 26px; border-radius: 99px; background: var(--sect, var(--pink)); color: #fff; font: 600 1.4rem 'Fredoka', sans-serif; box-shadow: 0 3px 0 rgba(42,12,79,.35); }
-.sign .cnt { margin-left: 12px; font: 700 .9rem 'Nunito', sans-serif; opacity: .95; }
-.blurb { margin: 6px 0 22px; color: var(--ink-soft); max-width: 62ch; font-weight: 600; }
-
-/* ---------- Rows ---------- */
-.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px 18px; }
-.row { display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 10px 16px; cursor: pointer; user-select: none; background: #fff; border: 3px solid var(--sect, var(--pink)); border-radius: 16px; transition: border-color .2s, background .2s; }
-.row:focus-visible { outline: 3px solid var(--space); outline-offset: 2px; }
-.med, .num-med { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--sect, var(--pink)) 16%, #fff); border: 3px solid var(--sect, var(--pink)); font-size: 1.7rem; line-height: 1; }
-.num-med { font: 600 1.35rem 'Fredoka', sans-serif; color: var(--sect, var(--pink)); font-style: normal; }
-.row .txt { flex: 1; line-height: 1.3; font-weight: 800; font-size: 1.08rem; }
-.row.done { background: #fff2dc; border-color: var(--space-deep); }
-
-/* ---------- Done stamp: a striped planet with a checkmark ---------- */
-.status { position: relative; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--space-deep); background: repeating-linear-gradient(-20deg, var(--orange) 0 9px, #ffb15e 9px 14px, var(--pink) 14px 22px); transform: rotate(-8deg); pointer-events: none; }
-.status::after {
-  content: ''; position: absolute; inset: 18%; background: #fff;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
-  filter: drop-shadow(0 0 2px rgba(42, 12, 79, .7));
+/* Done stamp: a ringed planet */
+.status {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7a24a'/%3E%3Cstop offset='1' stop-color='%23e0509a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(-18 16 16)'%3E%3Cpath d='M1 16A15 5 0 0 1 31 16' fill='none' stroke='%23b58be6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='url(%23g)'/%3E%3Cpath d='M1 16A15 5 0 0 0 31 16' fill='none' stroke='%23d9c2f5' stroke-width='2'/%3E%3C/g%3E%3Cpath d='M11.5 16.5l3.6 3.6 6-7.2' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.status[hidden] { display: none; }
 
-footer { color: var(--ink); background: rgba(250, 245, 255, .92); border-radius: 12px; padding: 12px 18px; margin: 0 auto 40px; width: fit-content; max-width: 100%; text-align: center; font-size: .92rem; font-weight: 600; }
-
-@media (max-width: 560px) {
-  .paper { padding: 36px 16px 26px; }
-  .trail-card { padding: 20px 14px 72px; }
-  .stop .lbl { font-size: .58rem; top: 38px; }
-  .stop .hex { width: 32px; height: 32px; font-size: .85rem; }
-  .rows { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+footer { color: #fff; }

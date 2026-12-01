@@ -1,140 +1,52 @@
-/* Cyberion theme. Palette from the box: rust-orange cog, mustard Robots, maroon, grey-wash paper,
-   and the white stencil title. Riveted metal panels; the done stamp is a cog. */
+/* Cyberion. Palette from the box: rust-orange cog, mustard Robots, maroon, grey-wash paper and the
+   white stencil title. Signature: riveted metal panels. Stamp: a mustard cog. */
 :root {
-  --paper: #f1e9cf;
-  --paper-deep: #d6c6a0;
-  --grey: #988f7a;
-  --ink: #3a2418;
-  --ink-soft: #6e5a48;
-  --rust: #c0541d;
-  --orange: #e07a2c;
-  --mustard: #f0b429;
-  --maroon: #6b2629;
-  --purple: #8a4a7e;
-  --radius: 10px;
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: 'Barlow', system-ui, sans-serif; color: var(--ink); background: var(--paper); min-height: 100vh; }
-
-/* Box art, blurred and washed so the factory colors show without the lettering */
-body::before { content: ''; position: fixed; inset: -24px; z-index: -2; background: url('box.jpg') center / cover no-repeat; filter: blur(9px) saturate(1.1); }
-body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(241, 233, 207, .72); }
-
-.wrap { width: min(1100px, 100% - 32px); margin: 0 auto; }
-
-/* ---------- Top bar + modal theming ---------- */
-.topbar { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; }
-.topbar #account { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.back { color: var(--maroon); text-decoration: none; font-weight: 700; }
-.back:hover { text-decoration: underline; }
-.topbar .btn { background: var(--rust); }
-.topbar .btn.ghost { background: transparent; color: var(--maroon); }
-.auth-dialog, .bgc-modal {
-  --surface: var(--paper); --accent: var(--rust); --done: var(--maroon);
-  --head-bg: var(--maroon); --head-ink: #fff; --line: var(--paper-deep);
-  --font-head: 'Saira Stencil One', sans-serif; --font-body: 'Barlow', system-ui, sans-serif; --radius: 10px;
-}
-.bgc-modal { border: 4px solid var(--maroon); }
-.m-title { font-weight: 400; letter-spacing: .03em; }
-.m-card { background: #fffaf0; border: 2px solid var(--paper-deep); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-.m-card p, .m-inline p { margin: 0; }
-.auth-dialog h2 { font-family: 'Saira Stencil One', sans-serif; font-weight: 400; }
-#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--maroon); color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 700; opacity: 0; pointer-events: none; z-index: 1000; max-width: 90vw; }
-#toast.on { opacity: 1; }
-
-/* ---------- Hero ---------- */
-.hero { padding: 20px 0 22px; text-align: center; }
-.hero h1 {
-  font: 400 clamp(2.8rem, 12vw, 7rem)/1 'Saira Stencil One', sans-serif; letter-spacing: .06em; margin: 0;
-  color: #fffaf0; -webkit-text-stroke: 5px var(--maroon); paint-order: stroke fill;
-}
-.hero .sub {
-  display: inline-block; margin-top: 10px; padding: 6px 22px; border-radius: 6px;
-  background: var(--maroon); color: var(--paper); font: 400 .95rem 'Saira Stencil One', sans-serif; letter-spacing: .2em; text-transform: uppercase;
-}
-
-/* ---------- Metal panels (rivets in the corners) ---------- */
-.trail-card, .paper {
-  position: relative;
-  background:
-    radial-gradient(circle at 14px 14px, var(--grey) 0 3px, transparent 3.5px),
-    radial-gradient(circle at calc(100% - 14px) 14px, var(--grey) 0 3px, transparent 3.5px),
-    radial-gradient(circle at 14px calc(100% - 14px), var(--grey) 0 3px, transparent 3.5px),
-    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), var(--grey) 0 3px, transparent 3.5px),
+  --font-head: 'Saira Stencil One', sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+  --ink: #3a2418; --ink-soft: #6e5a48;
+  --accent: #c0541d; --on-accent: #fff; --bar-ink: #6b2629;
+  --panel:
+    radial-gradient(circle at 14px 14px, #988f7a 0 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 14px) 14px, #988f7a 0 3px, transparent 3.5px),
+    radial-gradient(circle at 14px calc(100% - 14px), #988f7a 0 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #988f7a 0 3px, transparent 3.5px),
     rgba(250, 244, 226, .96);
-  border: 4px solid var(--rust);
-  border-radius: var(--radius);
+  --panel-border: 4px solid var(--sect, #c0541d); --panel-radius: 10px;
+  --row-bg: #fffaf0; --row-border: #c0541d; --done-bg: #fdf2d4; --done-border: #6b2629; --modal-bg: #f1e9cf;
+  --track-bg: #d6c6a0; --track-fill: repeating-linear-gradient(90deg, #c0541d 0 16px, #e07a2c 16px 32px); --stop-off: #988f7a; --stop-on: #f0b429;
+  --cog: polygon(88.2% 38.1%, 99.3% 41.5%, 99.3% 58.5%, 88.2% 61.9%, 87.9% 62.8%, 94.9% 72.1%, 84.9% 85.8%, 73.9% 82.1%, 73.1% 82.7%, 73.3% 94.2%, 57.1% 99.5%, 50.5% 90.0%, 49.5% 90.0%, 42.9% 99.5%, 26.7% 94.2%, 26.9% 82.7%, 26.1% 82.1%, 15.1% 85.8%, 5.1% 72.1%, 12.1% 62.8%, 11.8% 61.9%, 0.7% 58.5%, 0.7% 41.5%, 11.8% 38.1%, 12.1% 37.2%, 5.1% 27.9%, 15.1% 14.2%, 26.1% 17.9%, 26.9% 17.3%, 26.7% 5.8%, 42.9% 0.5%, 49.5% 10.0%, 50.5% 10.0%, 57.1% 0.5%, 73.3% 5.8%, 73.1% 17.3%, 73.9% 17.9%, 84.9% 14.2%, 94.9% 27.9%, 87.9% 37.2%);
+  --bg-color: #f1e9cf; --bg-blur: 9px; --bg-wash: rgba(241, 233, 207, .72);
 }
-.trail-card { margin: 14px auto 44px; padding: 24px 34px 72px; }
-.trail-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
-.trail-head h2 { margin: 0; font: 400 1.6rem 'Saira Stencil One', sans-serif; letter-spacing: .06em; color: var(--maroon); text-transform: uppercase; }
-.trail-count { font: 400 1.8rem 'Saira Stencil One', sans-serif; color: var(--rust); }
-.trail-count small { font: 600 1rem 'Barlow', sans-serif; color: var(--ink-soft); }
+body::before { background-image: url('box.jpg'); filter: blur(9px) saturate(1.1); }
 
-.track { position: relative; height: 18px; border-radius: 4px; background: var(--paper-deep); margin: 0 18px; box-shadow: inset 0 0 0 2px var(--grey); }
-.track-fill { height: 100%; width: 0; border-radius: 4px; transition: width .5s; background: repeating-linear-gradient(90deg, var(--rust) 0 16px, var(--orange) 16px 32px) no-repeat; }
-.stop { position: absolute; top: 50%; transform: translate(-50%, -50%); text-align: center; }
-.stop .hex {
-  width: 40px; height: 40px; display: grid; place-items: center; font: 400 .95rem 'Saira Stencil One', sans-serif; color: #fff;
-  clip-path: polygon(88.2% 38.1%, 99.3% 41.5%, 99.3% 58.5%, 88.2% 61.9%, 87.9% 62.8%, 94.9% 72.1%, 84.9% 85.8%, 73.9% 82.1%, 73.1% 82.7%, 73.3% 94.2%, 57.1% 99.5%, 50.5% 90.0%, 49.5% 90.0%, 42.9% 99.5%, 26.7% 94.2%, 26.9% 82.7%, 26.1% 82.1%, 15.1% 85.8%, 5.1% 72.1%, 12.1% 62.8%, 11.8% 61.9%, 0.7% 58.5%, 0.7% 41.5%, 11.8% 38.1%, 12.1% 37.2%, 5.1% 27.9%, 15.1% 14.2%, 26.1% 17.9%, 26.9% 17.3%, 26.7% 5.8%, 42.9% 0.5%, 49.5% 10.0%, 50.5% 10.0%, 57.1% 0.5%, 73.3% 5.8%, 73.1% 17.3%, 73.9% 17.9%, 84.9% 14.2%, 94.9% 27.9%, 87.9% 37.2%); background: var(--grey);
-}
-.stop.on .hex { background: var(--mustard); color: var(--maroon); }
-.stop .lbl { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 .75rem 'Barlow', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
-.stop.on .lbl { color: var(--maroon); }
-.stop:last-child .lbl { left: auto; right: -14px; transform: none; }
+.hero h1 { font: 400 clamp(2.8rem, 12vw, 7rem)/1 'Saira Stencil One', sans-serif; letter-spacing: .06em; color: #fffaf0; -webkit-text-stroke: 5px #6b2629; paint-order: stroke fill; }
+.hero .sub { display: inline-block; padding: 6px 22px; border-radius: 6px; background: #6b2629; color: #f1e9cf; font: 400 .95rem 'Saira Stencil One', sans-serif; }
+.trail-head h2 { color: #6b2629; text-transform: uppercase; }
+.stop .hex { border: 0; border-radius: 0; clip-path: var(--cog); }
+.stop.on .hex { color: #6b2629; }
+.track { border-radius: 4px; box-shadow: inset 0 0 0 2px #988f7a; }
+.track-fill { border-radius: 4px; }
 
-/* ---------- Sections ---------- */
-.paper { padding: 38px 32px 36px; margin-bottom: 44px; }
-.paper:nth-of-type(1) { --sect: var(--rust); }
-.paper:nth-of-type(2) { --sect: var(--purple); }
+.paper:nth-of-type(1) { --sect: #c0541d; }
+.paper:nth-of-type(2) { --sect: #8a4a7e; }
 .paper:nth-of-type(3) { --sect: #b88a14; }
-.paper:nth-of-type(4) { --sect: var(--maroon); }
+.paper:nth-of-type(4) { --sect: #6b2629; }
 .paper:nth-of-type(5) { --sect: #5c6e3a; }
-.sign {
-  display: inline-block; margin: -58px 0 10px; padding: 7px 24px; border-radius: 6px;
-  background: var(--sect, var(--maroon)); color: #fffaf0; font: 400 1.4rem 'Saira Stencil One', sans-serif; letter-spacing: .08em; text-transform: uppercase;
-}
-.sign .cnt { margin-left: 12px; font: 600 .9rem 'Barlow', sans-serif; letter-spacing: .04em; opacity: .9; }
-.blurb { margin: 6px 0 22px; color: var(--ink-soft); max-width: 62ch; font-size: 1.02rem; }
-
-/* ---------- Difficulty cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
-.card { position: relative; display: flex; flex-direction: column; overflow: hidden; cursor: pointer; user-select: none; background: #fffaf0; border: 3px solid var(--sect, var(--rust)); border-radius: 8px; transition: border-color .2s, background .2s; }
-.card:focus-visible, .row:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
-.card-head { padding: 9px 16px; background: var(--sect, var(--rust)); color: #fffaf0; font: 400 1.25rem 'Saira Stencil One', sans-serif; letter-spacing: .05em; }
-.card-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 130px; }
-.card-body p { margin: 0; line-height: 1.35; padding-right: 66px; }
-.card.done { background: #fdf2d4; border-color: var(--maroon); }
+.sign { border-radius: 6px; text-transform: uppercase; }
+.sign .cnt { text-transform: none; }
+.row, .card { border-width: 3px; border-color: var(--sect, #c0541d); }
+.row.done, .card.done { border-color: #6b2629; }
+.card-head { letter-spacing: .05em; }
 .pips { display: flex; gap: 8px; }
-.pip { width: 24px; height: 24px; border-radius: 50%; border: 3px dashed var(--grey); }
-.pip.on { background: var(--mustard); border: 3px solid var(--maroon); }
+.pip { width: 24px; height: 24px; border-radius: 50%; border: 3px dashed #988f7a; }
+.pip.on { background: #f0b429; border: 3px solid #6b2629; }
+.card-body { display: flex; flex-direction: column; gap: 12px; }
 
-/* ---------- Rows ---------- */
-.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px 18px; }
-.row { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 10px 16px; cursor: pointer; user-select: none; background: #fffaf0; border: 3px solid var(--sect, var(--rust)); border-radius: 8px; transition: border-color .2s, background .2s; }
-.row .num { font: 400 1.1rem 'Saira Stencil One', sans-serif; color: var(--sect, var(--rust)); width: 26px; flex: none; text-align: center; }
-.row .txt { flex: 1; line-height: 1.3; font-weight: 600; }
-.row.done { background: #fdf2d4; border-color: var(--maroon); }
-
-/* ---------- Done stamp: a mustard cog with a maroon hub and a checkmark ---------- */
-.status { position: relative; flex: none; width: 62px; height: 62px; clip-path: polygon(88.2% 38.1%, 99.3% 41.5%, 99.3% 58.5%, 88.2% 61.9%, 87.9% 62.8%, 94.9% 72.1%, 84.9% 85.8%, 73.9% 82.1%, 73.1% 82.7%, 73.3% 94.2%, 57.1% 99.5%, 50.5% 90.0%, 49.5% 90.0%, 42.9% 99.5%, 26.7% 94.2%, 26.9% 82.7%, 26.1% 82.1%, 15.1% 85.8%, 5.1% 72.1%, 12.1% 62.8%, 11.8% 61.9%, 0.7% 58.5%, 0.7% 41.5%, 11.8% 38.1%, 12.1% 37.2%, 5.1% 27.9%, 15.1% 14.2%, 26.1% 17.9%, 26.9% 17.3%, 26.7% 5.8%, 42.9% 0.5%, 49.5% 10.0%, 50.5% 10.0%, 57.1% 0.5%, 73.3% 5.8%, 73.1% 17.3%, 73.9% 17.9%, 84.9% 14.2%, 94.9% 27.9%, 87.9% 37.2%); background: var(--mustard); transform: rotate(-8deg); pointer-events: none; }
-.status::before { content: ''; position: absolute; inset: 22%; border-radius: 50%; background: var(--maroon); }
+/* Done stamp: a mustard cog with a maroon hub and a checkmark */
+.status { clip-path: var(--cog); background: #f0b429; }
+.card .status { width: 62px; height: 62px; }
+.status::before { content: ''; position: absolute; inset: 22%; border-radius: 50%; background: #6b2629; }
 .status::after {
   content: ''; position: absolute; inset: 22%; background: #fffaf0;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat;
 }
-.status[hidden] { display: none; }
-.card .status { position: absolute; right: 12px; bottom: 12px; }
-.row .status { width: 48px; height: 48px; }
-
-footer { color: var(--ink-soft); text-align: center; padding: 6px 0 40px; font-size: .9rem; font-weight: 600; }
-
-@media (max-width: 560px) {
-  .paper { padding: 34px 18px 28px; }
-  .trail-card { padding: 20px 14px 72px; }
-  .stop .lbl { font-size: .6rem; }
-  .stop .hex { width: 32px; height: 32px; font-size: .8rem; }
-  .stop .lbl { top: 38px; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
