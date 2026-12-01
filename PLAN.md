@@ -184,3 +184,13 @@ Items for the owner to double-check in the decoded scenarios: scenarios 8 and 15
 - **Not done yet:**  `data/games.json` totals are typed by hand.
 
 - **Destinies page** (`games/destinies/`): the rulebook (Michał Gołębiowski & Filip Miłuński) is a scan with no official challenges, so the 31 challenges come from its structure (5 scenarios, 2 solo modes, 3 heroes, Destiny paths and Finales) plus custom feats. Only "The Nature of the Beast" is named in the rulebook; the four campaign scenarios are titled "Campaign: Scenario 1-4" and can be renamed freely (ids stay). Heroes (Soldier, Nun, Woodsman) are the ones shown in the rulebook's character screen. Theme follows the box art (midnight slate, ember orange, cream-gold title); stamp is an ember seal; trail is Wanderer, Pilgrim, Hero, Chosen, Legend at 6, 12, 19, 25, 31. Box art cropped from the rulebook cover.
+
+## Challenge-writing agreement (decided with the owner after the Destinies page)
+
+- A challenge is an **achievement you sit down at the table for**: win the game in a certain way, or complete something concrete. It must give the session a purpose.
+- **Must be easy to verify afterwards.** If you would have to remember or track something during play ("carry five items at once", "roll an automatic success"), it is not a good challenge. No incidental unlocks or things that merely happen mid-game.
+- Good shapes: win on a harder setting, win with a specific character/faction/map, win with a handicap or restriction, hit a score or end condition, complete a scenario or campaign, win at a given player count (only if winning is individual-vs-individual, say so clearly).
+- **Fewer is fine.** Some games naturally offer 5 or 10 challenges. Never pad to 30.
+- **Rulebook-derived challenges stay** (difficulty settings, scenarios, expansions, solo modes, official goals). The agreement above applies to the custom ones we invent.
+- Wording: say what counts as success in the game's own terms (e.g. Destinies is competitive, so "fulfil your Destiny first", not "win").
+- Destinies is to be trimmed to this standard; the owner is choosing which of the current 31 to keep. Other pages (Cascadia, Calico, ROVE, Cyberion) may be revisited against the same bar.
