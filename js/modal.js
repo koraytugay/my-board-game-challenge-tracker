@@ -1,6 +1,7 @@
 // Challenge detail dialog, shared by all game pages. Styled with CSS variables from the game's theme.
 // BGCModal.open({ title, kicker, detailHTML, entry, signedIn, photoKey: {slug, id} | null, onChange })
 //   entry: { done, date, note } or undefined; onChange(entry | null) is called on every change (null = nothing recorded).
+//   extraPhotoKeys: [{slug, id}] whose photos are shown view-only after the item's own (a challenge's sessions).
 //   Session mode (opts.session): label "Date played", no done toggle, a Delete button (opts.onDelete),
 //   and opts.beforePhoto() runs before an upload so the session row exists before its photos.
 // Signed-out visitors can use it too (data stays in the browser); they get a note and a sign-in button.
@@ -53,28 +54,32 @@
     if (e.key === "ArrowRight") lbShow(lbIdx + 1);
   });
 
-  let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0;
+  let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0, extraKeys = [];
 
   async function loadPhotos() {
     const token = ++photoToken, key = photoKey;
     if (!key) return;
     $(".m-perr").textContent = "";
     try {
-      const list = await BGC.photoList(key.slug, key.id);
+      const own = await BGC.photoList(key.slug, key.id);
+      // Photos of linked sessions show after the challenge's own, view-only (removed from the session).
+      const extra = (await Promise.all(extraKeys.map((k) => BGC.photoList(k.slug, k.id)))).flat();
       if (token !== photoToken) return;
+      const list = own.concat(extra.map((p) => ({ ...p, session: true })));
       const grid = $(".m-grid"); grid.innerHTML = "";
       list.forEach((p, idx) => {
         const f = document.createElement("figure");
-        f.innerHTML = '<button type="button" class="m-view" aria-label="View photo"><img alt="Challenge photo" loading="lazy"></button><button type="button" class="m-rm" aria-label="Remove photo">×</button>';
+        f.innerHTML = '<button type="button" class="m-view" aria-label="View photo"><img alt="Challenge photo" loading="lazy"></button>' +
+          (p.session ? '<span class="m-from">Session</span>' : '<button type="button" class="m-rm" aria-label="Remove photo">×</button>');
         f.querySelector("img").src = p.url;
         f.querySelector(".m-view").onclick = () => openLightbox(list, idx);
-        f.querySelector(".m-rm").onclick = async () => {
+        if (!p.session) f.querySelector(".m-rm").onclick = async () => {
           if (!confirm("Remove this photo?")) return;
           try { await BGC.photoRemove(p.path); loadPhotos(); } catch (e) { $(".m-perr").textContent = "Could not remove: " + e.message; }
         };
         grid.appendChild(f);
       });
-      $(".m-add").hidden = list.length >= BGCPhotos.MAX_PER_CHALLENGE;
+      $(".m-add").hidden = own.length >= BGCPhotos.MAX_PER_CHALLENGE;
     } catch (e) { if (token === photoToken) $(".m-perr").textContent = "Could not load photos: " + e.message; }
   }
 
@@ -146,7 +151,7 @@
       $(".m-detail").innerHTML = opts.detailHTML || "";
       $(".m-saved").textContent = "";
       $(".m-where").innerHTML = "";
-      photoKey = opts.signedIn && opts.photoKey ? opts.photoKey : null; photoToken++;
+      photoKey = opts.signedIn && opts.photoKey ? opts.photoKey : null; photoToken++; extraKeys = opts.extraPhotoKeys || [];
       $(".m-photos").hidden = !photoKey; $(".m-grid").innerHTML = ""; $(".m-add").hidden = false;
       if (photoKey) loadPhotos();
       if (!opts.signedIn) {

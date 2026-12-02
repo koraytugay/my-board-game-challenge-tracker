@@ -142,6 +142,7 @@ window.GamePage = { async init(cfg) {
       entry: entries.get(item.id),
       signedIn: !!user,
       photoKey: { slug: SLUG, id: item.id },
+      extraPhotoKeys: linked.map(s => ({ slug: SLUG, id: 'session-' + s.id })),
       onChange: e => persist(item.id, e),
     });
     document.querySelectorAll('.bgc-modal .m-link').forEach(b => b.onclick = () => {
