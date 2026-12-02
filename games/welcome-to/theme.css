@@ -33,6 +33,7 @@ body::before { background-image: url('bg.svg'); }
 .paper:nth-of-type(1) { --sect: #2f8f8d; }
 .paper:nth-of-type(2) { --sect: #c8302e; }
 .paper:nth-of-type(3) { --sect: #2f78b5; }
+.paper:nth-of-type(4) { --sect: #243b5e; }
 .sign { border-radius: 4px; font-weight: 400; font-size: 1.5rem; border: 3px double rgba(255, 255, 255, .85); box-shadow: 0 0 0 3px var(--sect); }
 .sign .cnt { font-family: 'Work Sans', sans-serif; }
 .row { border-radius: 8px; }
