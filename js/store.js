@@ -26,7 +26,7 @@
       if (entry) o[id] = entry; else delete o[id];
       writeLocal(slug, o);
     },
-    // Number of challenges marked done in this browser (for the home page when signed out).
-    localDoneCount(slug) { return Object.values(readLocal(slug)).filter((e) => e && e.done).length; },
+    // Ids of challenges marked done in this browser (for the home page when signed out).
+    localDoneIds(slug) { return Object.entries(readLocal(slug)).filter(([, e]) => e && e.done).map(([id]) => id); },
   };
 })();

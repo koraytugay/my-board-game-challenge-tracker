@@ -1,6 +1,11 @@
 (async function () {
   const grid = document.getElementById("grid");
   const games = await (await fetch("data/games.json")).json();
+  // Count only ids the game page counts, so stored rows for retired ids don't inflate the home page.
+  const counted = new Map(await Promise.all(games.map(async (g) => {
+    const d = await (await fetch(`games/${g.slug}/challenges.json`)).json();
+    return [g.slug, new Set(d.groups.filter((x) => x.counts !== false).flatMap((x) => x.items.map((i) => i.id)))];
+  })));
   let progress = new Map();
   let user = null;
 
@@ -8,7 +13,8 @@
     grid.innerHTML = "";
     let doneAll = 0, totalAll = 0;
     games.forEach((g) => {
-      const done = user ? (progress.get(g.slug) || new Set()).size : BGCStore.localDoneCount(g.slug);
+      const ids = user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
+      const done = ids.filter((id) => counted.get(g.slug).has(id)).length;
       doneAll += done; totalAll += g.total;
       const a = document.createElement("a");
       a.className = "game-card" + (done >= g.total ? " complete" : "");
