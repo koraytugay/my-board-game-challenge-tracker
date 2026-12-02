@@ -186,7 +186,7 @@
     "name": "Cartographers",
     "blurb": "Draw the queen's lands before the goblins scribble on them.",
     "box": "games/cartographers/box.jpg",
-    "total": 11,
+    "total": 22,
     "colors": [
       "#c8912a",
       "#1f4a66",

@@ -78,6 +78,59 @@
    ]
   },
   {
+   "id": "scoring-cards",
+   "title": "Scoring Cards",
+   "kind": "list",
+   "blurb": "Solo or with others. Score this much from the card in a single season, when it is in play.",
+   "items": [
+    {
+     "id": "stoneside-forest-15",
+     "title": "Stoneside Forest: 15 stars, all five mountains linked by forest (side A)",
+     "source": "custom"
+    },
+    {
+     "id": "greenbough-22",
+     "title": "Greenbough: 22 stars, forest in every row and column",
+     "source": "custom"
+    },
+    {
+     "id": "wildholds-24",
+     "title": "Wildholds: 24 or more stars, three villages of six or more",
+     "source": "custom"
+    },
+    {
+     "id": "shieldgate-12",
+     "title": "Shieldgate: 12 or more stars, a second village of six or more",
+     "source": "custom"
+    },
+    {
+     "id": "borderlands-18",
+     "title": "Borderlands: 18 or more stars, three complete rows or columns",
+     "source": "custom"
+    },
+    {
+     "id": "golden-granary-12-farms-on-ruins",
+     "title": "The Golden Granary: 12 or more stars from farms on ruins alone",
+     "source": "custom"
+    },
+    {
+     "id": "mages-valley-20",
+     "title": "Mages Valley: 20 or more stars",
+     "source": "custom"
+    },
+    {
+     "id": "broken-road-9",
+     "title": "The Broken Road: 9 or more stars, three complete diagonals",
+     "source": "custom"
+    },
+    {
+     "id": "lost-barony-18",
+     "title": "Lost Barony: 18 or more stars, a filled 6x6 square",
+     "source": "custom"
+    }
+   ]
+  },
+  {
    "id": "reputation",
    "title": "Reputation",
    "kind": "list",
@@ -92,25 +145,35 @@
      "id": "score-100",
      "title": "Score 100 or more stars in total",
      "source": "custom"
+    },
+    {
+     "id": "each-season-better",
+     "title": "Score more each season than the season before",
+     "source": "custom"
+    },
+    {
+     "id": "season-35",
+     "title": "Score 35 or more stars in one season",
+     "source": "custom"
     }
    ]
   }
  ],
  "trail": [
   {
-   "at": 2,
+   "at": 4,
    "name": "Spring"
   },
   {
-   "at": 5,
+   "at": 9,
    "name": "Summer"
   },
   {
-   "at": 8,
+   "at": 15,
    "name": "Fall"
   },
   {
-   "at": 11,
+   "at": 22,
    "name": "Winter"
   }
  ]
