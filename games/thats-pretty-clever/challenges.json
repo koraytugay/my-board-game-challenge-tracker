@@ -2,10 +2,10 @@
  "meta": {
   "name": "That's Pretty Clever!",
   "title": "That's Pretty Clever!",
-  "subtitle": "Solo Achievements",
+  "subtitle": "Achievements",
   "progressTitle": "How Clever Are You?",
   "unit": "achievements",
-  "footer": "Solo score levels from the That's Pretty Clever! rulebook (Wolfgang Warsch; Schmidt Spiele, English edition by Stronghold Games)."
+  "footer": "Solo score levels from the That's Pretty Clever! rulebook (Wolfgang Warsch; Schmidt Spiele, English edition by Stronghold Games); the other challenges are custom."
  },
  "groups": [
   {
@@ -55,23 +55,83 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "fill-the-sheet",
+   "title": "Fill the Sheet",
+   "kind": "list",
+   "blurb": "Any game, solo or with others. Check your score sheet at the end.",
+   "items": [
+    {
+     "id": "sheet-all-yellow",
+     "title": "Cross out every yellow field",
+     "source": "custom"
+    },
+    {
+     "id": "sheet-all-blue",
+     "title": "Mark every blue field",
+     "source": "custom"
+    },
+    {
+     "id": "sheet-green-end",
+     "title": "Reach the last green field",
+     "source": "custom"
+    },
+    {
+     "id": "sheet-orange-full",
+     "title": "Fill the whole orange row",
+     "source": "custom"
+    },
+    {
+     "id": "sheet-purple-full",
+     "title": "Fill the whole purple row",
+     "source": "custom"
+    },
+    {
+     "id": "sheet-every-fox",
+     "title": "Activate every fox on the sheet",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "clever-play",
+   "title": "Clever Play",
+   "kind": "list",
+   "blurb": "Balance and restraint, read off the finished sheet.",
+   "items": [
+    {
+     "id": "play-30-every-area",
+     "title": "Score at least 30 points in every colour area",
+     "source": "custom"
+    },
+    {
+     "id": "solo-200-no-reroll",
+     "title": "Score 200+ in a solo game without using a Reroll action",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 2,
+   "at": 3,
    "name": "Pretty Good"
   },
   {
-   "at": 4,
+   "at": 6,
    "name": "Hats Off"
   },
   {
-   "at": 6,
+   "at": 10,
+   "name": "Impressive"
+  },
+  {
+   "at": 13,
    "name": "Genius"
   },
   {
-   "at": 8,
+   "at": 16,
    "name": "So Clever"
   }
  ]
