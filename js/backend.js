@@ -9,6 +9,7 @@
   const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
   const toEmail = (u) => `${u}@${DOMAIN}`;
   const fromEmail = (e) => (e || "").split("@")[0];
+  const toUser = (session) => (session && session.user ? { id: session.user.id, username: fromEmail(session.user.email) } : null);
 
   function cleanUsername(raw) {
     const u = (raw || "").trim().toLowerCase();
@@ -28,11 +29,12 @@
     signOut: () => sb.auth.signOut(),
     async user() {
       const { data } = await sb.auth.getSession();
-      const u = data.session && data.session.user;
-      return u ? { id: u.id, username: fromEmail(u.email) } : null;
+      return toUser(data.session);
     },
+    // Use the session the event carries and run cb outside the callback: calling Supabase from inside
+    // onAuthStateChange can wait forever (supabase-js holds its auth lock), which left the page stale after sign out.
     onAuthChange(cb) {
-      sb.auth.onAuthStateChange(() => window.BGC.user().then(cb));
+      sb.auth.onAuthStateChange((_event, session) => { setTimeout(() => cb(toUser(session)), 0); });
     },
     // Sessions are readable by anyone (public profiles), so every read names whose rows it wants.
     // User id for a username, or null when there is no such account.
