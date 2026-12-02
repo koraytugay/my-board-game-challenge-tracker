@@ -1,5 +1,5 @@
 /* Cartographers. Palette from the box: dusk teal sky, the logo's gold, parchment, dark plum, and the terrain
-   colours (forest, village, farm, water, monster). Signature: a band of terrain tiles on the progress card,
+   colours (forest, village, farm, water, monster). Signature: a progress bar that fills with terrain tiles,
    the rulebook's square-cornered map frame on panels, scroll section labels, a gold reputation star stamp. */
 :root {
   --font-head: 'Metamorphous', Georgia, serif; --font-body: 'Alegreya', Georgia, serif;
@@ -27,9 +27,12 @@ body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
 /* Signature: the map frame, an inner line with a small square on each corner */
 .trail-card, .paper, .sessions-card { outline: 2px solid #1f4a66; outline-offset: -12px; }
 .paper::after, .trail-card::after, .sessions-card::after { content: ''; position: absolute; inset: 3px; pointer-events: none; --sq: linear-gradient(#1f4a66 0 0); background: var(--sq) left top, var(--sq) right top, var(--sq) left bottom, var(--sq) right bottom; background-size: 10px 10px; background-repeat: no-repeat; }
-/* Signature: a band of terrain tiles across the progress card */
-.trail-card { padding-top: 74px; }
-.trail-card::before { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='34'%3E%3Cpath d='M1 1h32v32H1z' fill='%233c7a3f'/%3E%3Cpath d='M35 1h32v32H35z' fill='%238f2c22'/%3E%3Cpath d='M69 1h32v32H69z' fill='%23c0903a'/%3E%3Cpath d='M103 1h32v32h-32z' fill='%232f72a4'/%3E%3Cpath d='M137 1h32v32h-32z' fill='%236a3a86'/%3E%3Cg fill='none' stroke='%23f4e6c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='13' r='6'/%3E%3Cpath d='M17 19v8M51 8l9 9h-4v9H46v-9h-4zM74 18l10-10M76 27l19-19M86 27l10-10M108 11q4.500-5 9 0t9 0M108 18q4.500-5 9 0t9 0M108 25q4.500-5 9 0t9 0M144 9l5 4h8l5-4q1 10-4 14l-5 4-5-4q-5-4-4-14z'/%3E%3C/g%3E%3C/svg%3E") left / 170px 34px round no-repeat; }
+/* Signature: the progress bar is a strip of map grid that fills with terrain tiles.
+   --tiles is 3 per challenge (11 challenges) so the fill always ends on a whole tile; 1 per challenge on phones.
+   Change both numbers if the challenge total changes. */
+.track { --tiles: 33; --tile: calc(100cqw / var(--tiles)); container-type: inline-size; height: auto; border-radius: 0; background: none; box-shadow: 0 0 0 2px #7a5230; }
+.track-fill { position: relative; z-index: 0; height: var(--tile); border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 34' preserveAspectRatio='none'%3E%3Cpath d='M1 1h32v32H1z' fill='%233c7a3f'/%3E%3Cpath d='M35 1h32v32H35z' fill='%238f2c22'/%3E%3Cpath d='M69 1h32v32H69z' fill='%23c0903a'/%3E%3Cpath d='M103 1h32v32h-32z' fill='%232f72a4'/%3E%3Cpath d='M137 1h32v32h-32z' fill='%236a3a86'/%3E%3Cg fill='none' stroke='%23f4e6c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='13' r='6'/%3E%3Cpath d='M17 19v8M51 8l9 9h-4v9H46v-9h-4zM74 18l10-10M76 27l19-19M86 27l10-10M108 11q4.500-5 9 0t9 0M108 18q4.500-5 9 0t9 0M108 25q4.500-5 9 0t9 0M144 9l5 4h8l5-4q1 10-4 14l-5 4-5-4q-5-4-4-14z'/%3E%3C/g%3E%3C/svg%3E") left top repeat-x; background-size: calc(var(--tile) * 5) 100% !important; /* the engine sets an inline size */ }
+.track::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #b8935c 0 1px, #fdf5df 1px var(--tile)); }
 
 .paper:nth-of-type(1) { --sect: #1f4a66; }
 .paper:nth-of-type(2) { --sect: #8f2c22; }
@@ -40,7 +43,7 @@ body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
 .sign { padding: 9px 36px; border: solid #2a1c24; border-width: 0 9px; border-radius: 9px; }
 .row .num { font-family: var(--font-body); }
 
-@media (max-width: 560px) { .trail-card, .paper, .sessions-card { outline: none; } .paper::after, .trail-card::after, .sessions-card::after { display: none; } }
+@media (max-width: 560px) { .track { --tiles: 11; } .trail-card, .paper, .sessions-card { outline: none; } .paper::after, .trail-card::after, .sessions-card::after { display: none; } }
 
 /* Done stamp: the gold reputation star */
 .status { transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 1.500L30.800 16 46.500 18 35 29 38 45 24 37.300 10 45 13 29 1.500 18 17.200 16Z' fill='%23f2b632' stroke='%232a1c24' stroke-width='2.200' stroke-linejoin='round'/%3E%3Cpath d='M16 25l6 6 10.500-12' fill='none' stroke='%232a1c24' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
