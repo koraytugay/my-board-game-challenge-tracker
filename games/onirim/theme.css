@@ -8,10 +8,11 @@
   --panel: rgba(27, 24, 66, .95); --panel-border: 3px solid #0d0b13; --panel-radius: 10px; --panel-shadow: 0 0 0 2px #3b70ae;
   --row-bg: #282c68; --row-border: #3f4a96; --done-bg: #24447f; --done-border: #7cc7ea; --modal-bg: #232148;
   --track-bg: #3a3f7d; --track-fill: #4aa6d8; --stop-off: #4c5194; --stop-on: #2474b1;
-  --bg-color: #232148; --bg-pos: center top; --bg-blur: 4px; --bg-wash: rgba(20, 16, 60, .25);
+  --bg-color: #2a2660; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
   --maze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20'%3E%3Cpath d='M0 18H20V10H12M48 18H28V10H36M4 13V3H44V13M24 3V18' fill='none' stroke='%234aa6d8' stroke-width='3'/%3E%3C/svg%3E");
 }
-body::before { background-image: url('bg.jpg'); }
+/* Background: an illustrated dream (Door cards, crayon-blue labyrinth, Keys, Nightmare hands, moon) */
+body::before { background-image: url('bg.svg'); }
 .auth-dialog, .bgc-modal { color: var(--ink); }
 
 /* Hero: the box's chunky white letters cut out of black, on a blue edge */

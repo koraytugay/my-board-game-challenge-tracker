@@ -8,9 +8,10 @@
   --panel: rgba(16, 26, 38, .94); --panel-border: 2px solid #39b6f0; --panel-radius: 14px; --panel-shadow: 0 0 18px rgba(57, 182, 240, .45);
   --row-bg: #1b2a3a; --row-border: #2f4458; --done-bg: #20374c; --done-border: #39b6f0; --modal-bg: #15222f;
   --track-bg: #2a3c4e; --track-fill: #39b6f0; --stop-off: #3a5064; --stop-on: #1f8fd6;
-  --bg-color: #0b1522; --bg-blur: 4px; --bg-wash: rgba(8, 16, 28, .55); --bg-pos: center top;
+  --bg-color: #0b1522; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-body::before { background-image: url('bg.jpg'); }
+/* Background: illustrated dice in the score colours over light rays and score-sheet rows */
+body::before { background-image: url('bg.svg'); }
 .back { color: #8fe0ff; }
 
 /* Hero: the box's two lines, white letters then dark letters, both ringed in neon blue */
@@ -39,3 +40,5 @@ body::before { background-image: url('bg.jpg'); }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
 }
 footer { color: #9fb6c8; }
+
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #0b1522; color: #dff4ff; border: 2px solid #39b6f0; }

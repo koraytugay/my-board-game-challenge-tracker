@@ -7,9 +7,10 @@
   --panel: rgba(24, 33, 45, .93); --panel-border: 3px double #d9a441; --panel-radius: 6px; --panel-shadow: inset 0 0 0 5px rgba(217, 164, 65, .08);
   --row-bg: #243140; --row-border: #d9a441; --done-bg: #3a2a22; --done-border: #c4531c; --modal-bg: #1c2733;
   --track-bg: #34465a; --track-fill: linear-gradient(90deg, #7a2410, #c4531c 70%, #d9a441); --stop-off: #5f7385; --stop-on: #c4531c;
-  --bg-color: #121a24; --bg-blur: 3px; --bg-wash: rgba(10, 16, 24, .45); --bg-pos: center bottom;
+  --bg-color: #1b2735; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-body::before { background-image: url('box.jpg'); }
+/* Background: an illustrated night (the looming Beast, castle, village, heroes by a fire) */
+body::before { background-image: url('bg.svg'); }
 body { font-size: 1.12rem; }
 .back { color: #f0c46a; }
 .bgc-modal { border-style: double; border-color: #d9a441; }
@@ -41,3 +42,5 @@ body { font-size: 1.12rem; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat;
 }
 footer { font-style: italic; }
+
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #151e29; color: #f3e3c3; border: 2px solid #d9a441; }

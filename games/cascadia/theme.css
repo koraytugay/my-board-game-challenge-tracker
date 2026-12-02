@@ -17,9 +17,10 @@
   --row-bg: #fffdf8; --row-border: #ded6c4; --done-bg: #e9f7ef; --done-border: #1f7a5c; --modal-bg: #f3efe6;
   --track-bg: #d7cfbb; --track-fill: linear-gradient(90deg, var(--river) 0 16%, var(--wetland) 16% 32%, var(--forest-h) 32% 48%, var(--mountain) 48% 64%, var(--prairie) 64% 80%, var(--berry) 80% 100%);
   --stop-off: #b8ae96;
-  --bg-color: #2c5d7a; --bg-blur: 0px; --bg-wash: rgba(12, 32, 50, .28); --bg-pos: center bottom;
+  --bg-color: #4f7fae; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-body::before { background-image: url('bg.jpg'); inset: 0; }
+/* Background: an illustrated valley (snowy peaks, pines, lake, elk, bear, salmon, red meadow) */
+body::before { background-image: url('bg.svg'); }
 body { font-family: 'Lora', Georgia, serif; }
 .bgc-modal { border-color: #2f5d3a; }
 .m-card { gap: 10px; display: flex; flex-direction: column; border-radius: 12px; }
@@ -82,3 +83,5 @@ body { font-family: 'Lora', Georgia, serif; }
 footer { color: #dfe8f1; }
 .stop .lbl { letter-spacing: .06em; font-family: 'Josefin Sans', sans-serif; font-weight: 400; }
 .stop.on .lbl { font-weight: 700; }
+
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #1f4038; color: #f4efe2; }
