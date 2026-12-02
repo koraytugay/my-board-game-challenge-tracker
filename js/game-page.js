@@ -70,6 +70,12 @@ window.GamePage = { async init(cfg) {
       if (before) entries.set(id, before); else entries.delete(id);
       sync(); toast('Could not save: ' + (err.message || err));
     });
+    // Sessions only list done achievements: undoing one takes it out of every session that lists it.
+    if (!(entry && entry.done)) sessions.filter(x => x.ids.includes(id)).forEach(x => {
+      x.ids = x.ids.filter(k => k !== id);
+      BGCStore.saveSession(SLUG, x, user).catch(err => toast('Could not update the session: ' + (err.message || err)));
+      drawSessions();
+    });
   }
 
   const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'No date';
