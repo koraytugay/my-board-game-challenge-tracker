@@ -1,6 +1,6 @@
 (async function () {
   const grid = document.getElementById("grid");
-  const games = await (await fetch("data/games.json")).json();
+  const games = (await (await fetch("data/games.json")).json()).sort((a, b) => a.name.localeCompare(b.name));
   // Count only ids the game page counts, so stored rows for retired ids don't inflate the home page.
   const counted = new Map(await Promise.all(games.map(async (g) => {
     const d = await (await fetch(`games/${g.slug}/challenges.json`)).json();
