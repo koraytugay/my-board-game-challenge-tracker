@@ -5,7 +5,7 @@
   "subtitle": "The Labyrinth of Dreams",
   "progressTitle": "Dreamwalker",
   "unit": "challenges",
-  "footer": "Expansions, variants and difficulty levels from the Onirim rulebooks (Shadi Torbey, art by Élise Plessis, Z-Man Games / inPatience). Sign in to track your progress."
+  "footer": "Expansions, variants and difficulty levels from the Onirim rulebooks (Shadi Torbey, art by Élise Plessis, Z-Man Games / inPatience); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -129,27 +129,103 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "clear-dreams",
+   "title": "Clear Dreams",
+   "kind": "list",
+   "blurb": "The basic game solo, no expansions. Check the deck, your hand and the discard pile when the last Door lands.",
+   "items": [
+    {
+     "id": "basic-deck-10",
+     "title": "Win with 10+ cards left in the deck",
+     "source": "custom"
+    },
+    {
+     "id": "basic-deck-20",
+     "title": "Win with 20+ cards left in the deck",
+     "source": "custom"
+    },
+    {
+     "id": "basic-no-key-discarded",
+     "title": "Win with no Key in the discard pile",
+     "source": "custom"
+    },
+    {
+     "id": "basic-keys-in-hand-3",
+     "title": "Win with 3+ Keys still in hand",
+     "source": "custom"
+    },
+    {
+     "id": "basic-all-nightmares",
+     "title": "Win with all 10 Nightmares in the discard pile",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "deeper-dreams",
+   "title": "Deeper Dreams",
+   "kind": "list",
+   "blurb": "Solo. Combined expansions need every victory condition of the ones you mix.",
+   "items": [
+    {
+     "id": "combo-two-expansions",
+     "title": "Win with two expansions combined",
+     "source": "custom"
+    },
+    {
+     "id": "combo-three-expansions",
+     "title": "Win with three expansions combined",
+     "source": "custom"
+    },
+    {
+     "id": "combo-all-seven-expansions",
+     "title": "Win with all seven expansions combined",
+     "source": "custom"
+    },
+    {
+     "id": "combo-book-of-steps-glyphs",
+     "title": "Win with The Book of Steps and The Glyphs together",
+     "source": "custom"
+    },
+    {
+     "id": "book-of-steps-no-spells",
+     "title": "Win with The Book of Steps without casting a spell",
+     "source": "custom"
+    },
+    {
+     "id": "dreamcatchers-all-four",
+     "title": "Win with The Dreamcatchers with all 4 Dreamcatchers still on the table",
+     "source": "custom"
+    },
+    {
+     "id": "dreamcatchers-failsafe-unused",
+     "title": "Win with The Dreamcatchers with both Failsafe Books unused",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 4,
+   "at": 6,
    "name": "Library"
   },
   {
-   "at": 7,
+   "at": 12,
    "name": "Garden"
   },
   {
-   "at": 11,
+   "at": 18,
    "name": "Aquarium"
   },
   {
-   "at": 14,
+   "at": 24,
    "name": "Observatory"
   },
   {
-   "at": 18,
+   "at": 30,
    "name": "Oniverse"
   }
  ]
