@@ -34,8 +34,8 @@ v.end()
 # the parchment map along the bottom
 TOP='M-20 950 L60 920 L180 934 L320 908 L470 924 L640 902 L800 920 L960 900 L1130 922 L1280 906 L1430 930 L1540 916 L1620 942'
 v.P(TOP+'V1220H-20Z',PAR,f"stroke='{LINE}' stroke-width='8' stroke-linejoin='round'")
-# the grid stops short of the thick border
-v.a(f"<clipPath id='m'><path d='{TOP}V1220H-20Z' transform='translate(0 18)'/></clipPath><g clip-path='url(#m)'>")
+# the grid ends at the inner edge of the thick border (half its 8 px stroke)
+v.a(f"<clipPath id='m'><path d='{TOP}V1220H-20Z' transform='translate(0 5)'/></clipPath><g clip-path='url(#m)'>")
 for x in range(0,1620,60): v.P(f'M{x} 880V1200','none',"stroke='#b8935c' stroke-width='2'")
 for y in (960,1020,1080,1140): v.P(f'M0 {y}H1600','none',"stroke='#b8935c' stroke-width='2'")
 for x,y,f in [(480,1080,'#3c7a3f'),(540,1080,'#3c7a3f'),(540,1140,'#3c7a3f'),(660,1140,'#8f2c22'),(720,1140,'#8f2c22'),(720,1080,'#8f2c22'),(840,1080,'#2f72a4'),(900,1080,'#2f72a4'),(900,1140,'#2f72a4'),(1020,1140,'#c0903a'),(1080,1140,'#c0903a'),(1080,1080,'#c0903a'),(1200,1080,'#6a3a86')]:
