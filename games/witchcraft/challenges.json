@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "name": "Witchcraft!",
+  "title": "Witchcraft!",
+  "subtitle": "Protect Wildegrens",
+  "progressTitle": "The Coven’s Path",
+  "unit": "challenges",
+  "footer": "Trial settings and tales from the Witchcraft! rulebook and Tales of Wildegrens (David Thompson, Roger Tankersley & Trevor Benjamin, art by Albert Monteys, Salt & Pepper Games / 25th Century Games). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "trial",
+   "title": "Go to Trial",
+   "kind": "list",
+   "blurb": "The standard game: convince all three Jurors and be found Innocent.",
+   "items": [
+    {
+     "id": "trial-easy",
+     "title": "Innocent on the easier setting (Persuasion starts at 2)",
+     "source": "official"
+    },
+    {
+     "id": "trial-standard",
+     "title": "Innocent on the standard setting (Persuasion starts at 1)",
+     "source": "official"
+    },
+    {
+     "id": "trial-hard",
+     "title": "Innocent on the harder setting (Persuasion starts at 0)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "tales",
+   "title": "Tales of Wildegrens",
+   "kind": "list",
+   "blurb": "The nine stand-alone tales of the campaign book. Tales 7 and 8 are scored; here you need at least a Victory.",
+   "items": [
+    {
+     "id": "tale-1",
+     "title": "Win Tale 1: Evil Comes to Wildegrens",
+     "source": "official"
+    },
+    {
+     "id": "tale-2",
+     "title": "Win Tale 2: The Year of Famine",
+     "source": "official"
+    },
+    {
+     "id": "tale-3",
+     "title": "Win Tale 3: The Darkness in the Woods",
+     "source": "official"
+    },
+    {
+     "id": "tale-4",
+     "title": "Win Tale 4: The Plague Comes to Wildegrens",
+     "source": "official"
+    },
+    {
+     "id": "tale-5",
+     "title": "Win Tale 5: We Fight the Darkness",
+     "source": "official"
+    },
+    {
+     "id": "tale-6",
+     "title": "Win Tale 6: The Curse of Baba Yaga",
+     "source": "official"
+    },
+    {
+     "id": "tale-7",
+     "title": "Win Tale 7: The Puppetmaster (20+ points)",
+     "source": "official"
+    },
+    {
+     "id": "tale-8",
+     "title": "Win Tale 8: The Mummer’s Parade (4+ Act III Missions)",
+     "source": "official"
+    },
+    {
+     "id": "tale-9",
+     "title": "Win Tale 9: Our Darkest Hour",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "greater-victories",
+   "title": "Greater Victories",
+   "kind": "list",
+   "blurb": "The two best results for the scored tales.",
+   "items": [
+    {
+     "id": "tale-7-major",
+     "title": "The Puppetmaster: Major Victory (30+ points)",
+     "source": "official"
+    },
+    {
+     "id": "tale-7-epic",
+     "title": "The Puppetmaster: Epic Victory (40+ points)",
+     "source": "official"
+    },
+    {
+     "id": "tale-8-major",
+     "title": "The Mummer’s Parade: Major Victory (6+ Act III Missions)",
+     "source": "official"
+    },
+    {
+     "id": "tale-8-epic",
+     "title": "The Mummer’s Parade: Epic Victory (all 7 Act III Missions)",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Unease"
+  },
+  {
+   "at": 6,
+   "name": "Concern"
+  },
+  {
+   "at": 10,
+   "name": "Terror"
+  },
+  {
+   "at": 13,
+   "name": "Trial"
+  },
+  {
+   "at": 16,
+   "name": "Innocent"
+  }
+ ]
+}

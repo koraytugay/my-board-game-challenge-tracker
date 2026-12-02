@@ -1,0 +1,41 @@
+/* Witchcraft! Palette from the box: indigo night, plum shadows, moonlit cream, and the bonfire's yellow and red.
+   Signature: a thorny bramble along the progress card, plum labels ringed in firelight, and a witch's hat stamp. */
+:root {
+  --font-head: 'Berkshire Swash', serif; --font-body: 'Bitter', Georgia, serif;
+  --ink: #2b273d; --ink-soft: #615872;
+  --accent: #443b6b; --on-accent: #fff; --bar-ink: #fff;
+  --panel: rgba(244, 238, 216, .96); --panel-border: 4px solid #382a4a; --panel-radius: 8px; --panel-shadow: 0 0 24px rgba(35, 28, 31, .5);
+  --row-bg: #fbf8ea; --row-border: #cfc6a6; --done-bg: #fdeeb0; --done-border: #443b6b; --modal-bg: #f6f1dc;
+  --track-bg: #d9d0b4; --track-fill: #e8a72a; --stop-off: #8b829b; --stop-on: #443b6b;
+  --bg-color: #4f5998; --bg-pos: center top; --bg-blur: 4px; --bg-wash: rgba(43, 39, 80, .3);
+  --bramble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24'%3E%3Cpath d='M0 19C14 19 22 6 36 6S58 19 72 19' fill='none' stroke='%23443b6b' stroke-width='3.4'/%3E%3Cpath d='M10 18L11 8 17 14zM62 18L61 8 55 14zM33 6L36 -1 39 6zM24 12L28 21 31 9zM48 12L44 21 41 9z' fill='%23443b6b'/%3E%3C/svg%3E");
+}
+body::before { background-image: url('box.jpg'); }
+.topbar .btn:not(.ghost) { background: #f2c53d; color: #2b273d; }
+
+/* Hero: the box's white swash lettering against the night */
+.hero h1 { font: 400 clamp(3rem, 12vw, 7.4rem)/1.1 'Berkshire Swash', serif; color: #fff; text-shadow: 0 0 10px #2b273d, 0 0 24px #2b273d, 0 0 40px #2b273d; }
+.hero .sub { display: inline-block; padding: 8px 24px; border-radius: 6px; background: #2b273d; color: #f7e38a; font: 700 .9rem 'Bitter', serif; }
+.stop .hex { font-family: var(--font-body); }
+.stop.on .hex { border-color: #f2c53d; }
+
+/* Signature: thorny brambles along the top of the progress card */
+.trail-card { padding-top: 48px; }
+.trail-card::before { content: ''; position: absolute; left: 22px; right: 22px; top: 12px; height: 24px; background: var(--bramble) center / 72px 24px round; }
+
+.paper:nth-of-type(1) { --sect: #443b6b; }
+.paper:nth-of-type(2) { --sect: #a12f38; }
+.paper:nth-of-type(3) { --sect: #4f5998; }
+.paper:nth-of-type(4) { --sect: #6b4a2f; }
+.paper:nth-of-type(5) { --sect: #3f5f4a; }
+.sign { border-radius: 6px; font-size: 1.55rem; box-shadow: inset 0 0 0 3px var(--sect), inset 0 0 0 5px #f2c53d; padding: 10px 28px; }
+.sign .cnt { font-size: .85rem; }
+.row .num { font-family: var(--font-body); }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a witch's hat */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2L36 35H12Z' fill='%23443b6b'/%3E%3Cellipse cx='24' cy='38' rx='23' ry='7.5' fill='%23443b6b'/%3E%3Cpath d='M13.1 32H34.9L36.4 36Q24 41 11.6 36Z' fill='%23a12f38'/%3E%3Cpath d='M18 23.5l4.6 4.6 8-10' fill='none' stroke='%23f7e38a' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 6px; background: #2b273d; color: #f4eed8; }

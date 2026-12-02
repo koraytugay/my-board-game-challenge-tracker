@@ -128,5 +128,18 @@
       "#2474b1",
       "#c22f3f"
     ]
+  },
+  {
+    "slug": "witchcraft",
+    "name": "Witchcraft!",
+    "blurb": "Lead a coven, face the dark, and win over the jury.",
+    "box": "games/witchcraft/box.jpg",
+    "total": 16,
+    "colors": [
+      "#4f5998",
+      "#382a4a",
+      "#e8a72a",
+      "#a12f38"
+    ]
   }
 ]
