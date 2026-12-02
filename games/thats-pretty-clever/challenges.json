@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "name": "That's Pretty Clever!",
+  "title": "That's Pretty Clever!",
+  "subtitle": "Solo Achievements",
+  "progressTitle": "How Clever Are You?",
+  "unit": "achievements",
+  "footer": "Solo score levels from the That's Pretty Clever! rulebook (Wolfgang Warsch; Schmidt Spiele, English edition by Stronghold Games)."
+ },
+ "groups": [
+  {
+   "id": "solo-levels",
+   "title": "Solo Score Levels",
+   "kind": "list",
+   "blurb": "Six rounds alone, active and passive in turn. Check your final score against the rulebook's table.",
+   "items": [
+    {
+     "id": "solo-score-140",
+     "title": "Score 140+ points: “Not bad… you could do better.”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-160",
+     "title": "Score 160+ points: “That was pretty good.”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-180",
+     "title": "Score 180+ points: “Great result!”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-200",
+     "title": "Score 200+ points: “Hats off to you!”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-220",
+     "title": "Score 220+ points: “Impressive!”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-240",
+     "title": "Score 240+ points: “What a genius!”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-260",
+     "title": "Score 260+ points: “Are you Einstein?”",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-over-280",
+     "title": "Score more than 280 points: “You’re so clever!”",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Pretty Good"
+  },
+  {
+   "at": 4,
+   "name": "Hats Off"
+  },
+  {
+   "at": 6,
+   "name": "Genius"
+  },
+  {
+   "at": 8,
+   "name": "So Clever"
+  }
+ ]
+}

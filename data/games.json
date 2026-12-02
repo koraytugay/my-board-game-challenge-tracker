@@ -89,5 +89,18 @@
       "#e8b04a",
       "#243b5e"
     ]
+  },
+  {
+    "slug": "thats-pretty-clever",
+    "name": "That's Pretty Clever!",
+    "blurb": "Pick your dice cleverly; the ones you leave feed everyone else.",
+    "box": "games/thats-pretty-clever/box.jpg",
+    "total": 8,
+    "colors": [
+      "#39b6f0",
+      "#0b1522",
+      "#6a2fa3",
+      "#f2c419"
+    ]
   }
 ]
