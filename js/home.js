@@ -40,5 +40,7 @@
   }
   draw();
   BGC.onAuthChange(refresh);
+  // Going back to this page can show the browser's saved copy from before; reload the counts then.
+  window.addEventListener("pageshow", (e) => { if (e.persisted) BGC.user().then(refresh); });
   refresh(await BGC.user());
 })();
