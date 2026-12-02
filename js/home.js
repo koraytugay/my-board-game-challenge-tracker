@@ -8,18 +8,22 @@
   })));
   let progress = new Map();
   let user = null;
-  // Last known done ids per game, drawn at once (display only) until the real data arrives.
+  // ?profile=<username>: show that account's progress, read-only.
+  const PROFILE = new URLSearchParams(location.search).get("profile");
+  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => null) : null;
+  if (PROFILE) document.querySelector(".intro h1").textContent = OWNER ? `${PROFILE}'s challenges` : `No profile called ${PROFILE}`;
+  // Last known done ids per game, drawn at once (display only) until the real data arrives. Not for profiles.
   let cache = null;
-  try { cache = JSON.parse(localStorage.getItem("bgc-cache:home")); } catch (e) {}
+  if (!PROFILE) try { cache = JSON.parse(localStorage.getItem("bgc-cache:home")); } catch (e) {}
 
   function draw() {
     grid.innerHTML = "";
     games.forEach((g) => {
-      const ids = cache ? cache[g.slug] || [] : user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
+      const ids = cache ? cache[g.slug] || [] : PROFILE || user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
       const done = ids.filter((id) => counted.get(g.slug).has(id)).length;
       const a = document.createElement("a");
       a.className = "game-card" + (done >= g.total ? " complete" : "");
-      a.href = `games/${g.slug}/index.html`;
+      a.href = `games/${g.slug}/index.html` + (PROFILE ? "?profile=" + encodeURIComponent(PROFILE) : "");
       a.style.setProperty("--c1", g.colors[0]); a.style.setProperty("--c2", g.colors[1]);
       a.style.setProperty("--c3", g.colors[2]); a.style.setProperty("--c4", g.colors[3]);
       a.innerHTML = `
@@ -37,9 +41,12 @@
   }
 
   async function refresh(u) {
-    user = u; renderAccount(u);
-    try { progress = u ? await BGC.completions() : new Map(); } catch (e) { progress = new Map(); }
+    user = u;
+    if (PROFILE) renderProfile(PROFILE); else renderAccount(u);
+    const who = PROFILE ? OWNER : u && u.id;
+    try { progress = who ? await BGC.completions(who) : new Map(); } catch (e) { progress = new Map(); }
     cache = null; draw();
+    if (PROFILE) return;
     const seen = {};
     games.forEach((g) => { seen[g.slug] = u ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug); });
     localStorage.setItem("bgc-cache:home", JSON.stringify(seen));

@@ -8,6 +8,10 @@ window.GamePage = { async init(cfg) {
   let sessions = [];          // [{ id, date, note, ids }]; an achievement is done when a session lists it
   const isDone = id => sessions.some(s => s.ids.includes(id));
   let sessionsError = '';
+  // ?profile=<username>: show that account's progress, read-only (no logging, no editing).
+  const PROFILE = new URLSearchParams(location.search).get('profile');
+  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => null) : null;
+  const profileQS = PROFILE ? '?profile=' + encodeURIComponent(PROFILE) : '';
 
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -18,7 +22,7 @@ window.GamePage = { async init(cfg) {
   document.title = (META.name || SLUG) + ' Challenges';
   document.body.insertAdjacentHTML('afterbegin', `${cfg.scene || ''}
     <div class="wrap">
-      <div class="topbar"><a class="back" href="../../index.html">&larr; All games</a><div id="account"></div></div>
+      <div class="topbar"><a class="back" href="../../index.html${profileQS}">&larr; All games</a><div id="account"></div></div>
       <header class="hero"><h1>${cfg.titleHTML || esc(META.title || META.name || SLUG)}</h1><div class="sub">${esc(META.subtitle || '')}</div></header>
       <section class="trail-card" aria-label="Progress">
         <div class="trail-head">
@@ -29,7 +33,7 @@ window.GamePage = { async init(cfg) {
       </section>
       <main id="groups"></main>
       <section class="sessions-card" aria-label="Play sessions">
-        <div class="trail-head"><h2>Sessions</h2><button type="button" class="btn" id="logSession">Log a session</button></div>
+        <div class="trail-head"><h2>Sessions</h2>${PROFILE ? '' : '<button type="button" class="btn" id="logSession">Log a session</button>'}</div>
         <div id="sessionList" class="rows"></div>
       </section>
       <footer>${esc(META.footer || '')}</footer>
@@ -67,13 +71,13 @@ window.GamePage = { async init(cfg) {
   function drawSessions() {
     const box = document.getElementById('sessionList'); box.innerHTML = '';
     if (sessionsError) { box.innerHTML = `<p class="blurb">${esc(sessionsError)}</p>`; return; }
-    if (!sessions.length) { box.innerHTML = '<p class="blurb">No sessions yet. Log one to enter the date, notes and photos once for every achievement you got at the table, or for none.</p>'; return; }
+    if (!sessions.length) { box.innerHTML = PROFILE ? '<p class="blurb">No sessions yet.</p>' : '<p class="blurb">No sessions yet. Log one to enter the date, notes and photos once for every achievement you got at the table, or for none.</p>'; return; }
     byDate().forEach(s => {
       const n = s.ids.length, note = (s.note || '').trim();
       const r = el('div', 'row session', `<span class="txt"><b>${esc(fmtDate(s.date))}</b> · ${n ? n + (n > 1 ? ' achievements' : ' achievement') : 'no achievements'}${note ? ' · ' + esc(note.length > 60 ? note.slice(0, 60) + '…' : note) : ''}</span>`);
       r.tabIndex = 0; r.setAttribute('role', 'button'); r.setAttribute('aria-haspopup', 'dialog');
-      r.addEventListener('click', () => openSession(s));
-      r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); openSession(s); } });
+      r.addEventListener('click', () => showSession(s));
+      r.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); showSession(s); } });
       box.appendChild(r);
     });
   }
@@ -113,8 +117,20 @@ window.GamePage = { async init(cfg) {
       save();
     });
   }
+  // On a profile a session opens read-only: date, notes, achievements and photos.
+  function viewSession(s) {
+    const items = s.ids.map(id => byId.get(id)).filter(Boolean).map(it => `<li>${esc(it.title)}</li>`).join('');
+    BGCModal.open({
+      readOnly: true, owner: OWNER,
+      kicker: 'Play session', title: fmtDate(s.date),
+      detailHTML: (s.note.trim() ? `<p class="m-note-view">${esc(s.note)}</p>` : '') +
+        `<div class="m-label">Achievements</div>${items ? `<ul class="m-ach">${items}</ul>` : '<p class="m-todo">None this time.</p>'}`,
+      photoKey: { slug: SLUG, id: 'session-' + s.id },
+    });
+  }
+  const showSession = s => PROFILE ? viewSession(s) : openSession(s);
   const newSession = ids => ({ id: crypto.randomUUID(), date: BGCStore.today(), note: '', ids });
-  document.getElementById('logSession').onclick = () => openSession(newSession([]));
+  if (!PROFILE) document.getElementById('logSession').onclick = () => openSession(newSession([]));
 
   // Read-only: an achievement shows the sessions that ticked it (date, notes) and their photos.
   function openItem(group, item, i) {
@@ -126,14 +142,14 @@ window.GamePage = { async init(cfg) {
       title: item.title,
       detailHTML: (isCards(group) ? `<div class="m-card">${cfg.detail(item)}</div>` : '') +
         (linked.length ? `<div class="m-label">Done in ${linked.length > 1 ? 'sessions' : 'session'}</div><ul class="m-linked">${list}</ul>`
-          : '<p class="m-todo">Not done yet. Log a session to tick it.</p><button type="button" class="btn m-log">Log a session with this</button>'),
-      signedIn: !!user,
+          : PROFILE ? '<p class="m-todo">Not done yet.</p>' : '<p class="m-todo">Not done yet. Log a session to tick it.</p><button type="button" class="btn m-log">Log a session with this</button>'),
+      signedIn: !!user, owner: OWNER,
       // Photos added to the achievement itself before sessions existed are shown too.
       photoKey: linked.length ? { slug: SLUG, id: item.id } : null,
       extraPhotoKeys: linked.map(s => ({ slug: SLUG, id: 'session-' + s.id })),
     });
     document.querySelectorAll('.bgc-modal .m-link').forEach(b => b.onclick = () => {
-      BGCModal.close(); openSession(sessions.find(s => s.id === b.dataset.sid));
+      BGCModal.close(); showSession(sessions.find(s => s.id === b.dataset.sid));
     });
     const log = document.querySelector('.bgc-modal .m-log');
     if (log) log.onclick = () => { BGCModal.close(); openSession(newSession([item.id])); };
@@ -186,16 +202,20 @@ window.GamePage = { async init(cfg) {
   }
 
   // The last loaded sessions are drawn at once on the next visit (display only), so the page doesn't jump from 0.
-  const CACHE = 'bgc-cache:' + SLUG;
+  const CACHE = PROFILE ? null : 'bgc-cache:' + SLUG;
   async function refresh(u) {
-    user = u; renderAccount(u);
+    user = u;
+    if (PROFILE) renderProfile(PROFILE); else renderAccount(u);
     if (BGCModal.isOpen()) return;   // don't pull the data out from under an open dialog
-    try { sessions = await BGCStore.sessions(SLUG, u); sessionsError = ''; localStorage.setItem(CACHE, JSON.stringify(sessions)); }
-    catch (e) { sessions = []; sessionsError = 'Could not load your sessions: ' + e.message; }
+    try {
+      if (PROFILE && !OWNER) throw new Error(`there is no profile called ${PROFILE}`);
+      sessions = PROFILE ? await BGC.sessions(SLUG, OWNER) : await BGCStore.sessions(SLUG, u); sessionsError = '';
+      if (CACHE) localStorage.setItem(CACHE, JSON.stringify(sessions));
+    } catch (e) { sessions = []; sessionsError = 'Could not load the sessions: ' + e.message; }
     sync(); drawSessions();
     setTimeout(() => document.documentElement.classList.add('ready'), 50);
   }
-  try { sessions = JSON.parse(localStorage.getItem(CACHE)) || []; } catch (e) { sessions = []; }
+  try { sessions = CACHE && JSON.parse(localStorage.getItem(CACHE)) || []; } catch (e) { sessions = []; }
   sync(); drawSessions();
   BGC.onAuthChange(refresh);
   refresh(await BGC.user());

@@ -34,9 +34,16 @@
     onAuthChange(cb) {
       sb.auth.onAuthStateChange(() => window.BGC.user().then(cb));
     },
-    // Map game_slug -> Set(challenge_id) done (listed in a session) for the signed-in user (home page counts).
-    async completions() {
-      const { data, error } = await sb.from("bgc_sessions").select("game_slug, challenge_ids");
+    // Sessions are readable by anyone (public profiles), so every read names whose rows it wants.
+    // User id for a username, or null when there is no such account.
+    async profileId(username) {
+      const { data, error } = await sb.rpc("bgc_profile_id", { uname: username });
+      if (error) throw error;
+      return data;
+    },
+    // Map game_slug -> Set(challenge_id) done (listed in a session) for one user (home page counts).
+    async completions(ownerId) {
+      const { data, error } = await sb.from("bgc_sessions").select("game_slug, challenge_ids").eq("user_id", ownerId);
       if (error) throw error;
       const map = new Map();
       (data || []).forEach((r) => {
@@ -46,9 +53,9 @@
       return map;
     },
     // ---- photos (private bucket, folder per user/game/challenge) ----
-    async photoList(gameSlug, challengeId) {
-      const u = await window.BGC.user();
-      const prefix = `${u.id}/${gameSlug}/${challengeId}`;
+    async photoList(gameSlug, challengeId, ownerId) {
+      const owner = ownerId || (await window.BGC.user()).id;
+      const prefix = `${owner}/${gameSlug}/${challengeId}`;
       const { data, error } = await sb.storage.from("bgc-photos").list(prefix, { limit: 50, sortBy: { column: "created_at", order: "asc" } });
       if (error) throw error;
       const paths = (data || []).filter((o) => /\.jpg$/.test(o.name)).map((o) => `${prefix}/${o.name}`);
@@ -68,9 +75,10 @@
       if (error) throw error;
     },
     // ---- play sessions (date, note, photos, linked challenge ids) ----
-    async sessions(gameSlug) {
+    async sessions(gameSlug, ownerId) {
+      const owner = ownerId || (await window.BGC.user()).id;
       const { data, error } = await sb.from("bgc_sessions")
-        .select("id, played_on, note, challenge_ids").eq("game_slug", gameSlug);
+        .select("id, played_on, note, challenge_ids").eq("game_slug", gameSlug).eq("user_id", owner);
       if (error) throw error;
       return (data || []).map((r) => ({ id: r.id, date: r.played_on, note: r.note, ids: r.challenge_ids || [] }));
     },

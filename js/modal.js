@@ -3,6 +3,7 @@
 //   Editing a play session: entry { date, note }; onChange(entry) on every change; Delete button calls onDelete();
 //   beforePhoto() runs before an upload so the session row exists before its photos.
 //   opts.readOnly (an achievement): no fields, no uploads, photos view-only; extraPhotoKeys adds more photo folders.
+//   opts.owner: whose photos to show (a public profile); otherwise the signed-in user's.
 // Signed-out visitors can use it too (data stays in the browser); they get a note and a sign-in button.
 (function () {
   const dlg = document.createElement("dialog");
@@ -53,15 +54,15 @@
     if (e.key === "ArrowRight") lbShow(lbIdx + 1);
   });
 
-  let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0, extraKeys = [], readOnly = false;
+  let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0, extraKeys = [], readOnly = false, owner = null;
 
   async function loadPhotos() {
     const token = ++photoToken, key = photoKey;
     if (!key) return;
     $(".m-perr").textContent = "";
     try {
-      const own = await BGC.photoList(key.slug, key.id);
-      const extra = (await Promise.all(extraKeys.map((k) => BGC.photoList(k.slug, k.id)))).flat();
+      const own = await BGC.photoList(key.slug, key.id, owner);
+      const extra = (await Promise.all(extraKeys.map((k) => BGC.photoList(k.slug, k.id, owner)))).flat();
       if (token !== photoToken) return;
       const list = own.concat(extra);
       const grid = $(".m-grid"); grid.innerHTML = "";
@@ -135,10 +136,11 @@
       $(".m-detail").innerHTML = opts.detailHTML || "";
       $(".m-saved").textContent = "";
       $(".m-where").innerHTML = "";
-      photoKey = opts.signedIn && opts.photoKey ? opts.photoKey : null; photoToken++; extraKeys = opts.extraPhotoKeys || [];
+      owner = opts.owner || null;
+      photoKey = (opts.signedIn || owner) && opts.photoKey ? opts.photoKey : null; photoToken++; extraKeys = opts.extraPhotoKeys || [];
       $(".m-photos").hidden = !photoKey; $(".m-grid").innerHTML = ""; $(".m-add").hidden = false;
       if (photoKey) loadPhotos();
-      if (!opts.signedIn) {
+      if (!opts.signedIn && !owner) {
         const p = document.createElement("p");
         p.textContent = "Saved in this browser only. Sign in to keep your progress in your account (and to add photos).";
         const b = document.createElement("button");

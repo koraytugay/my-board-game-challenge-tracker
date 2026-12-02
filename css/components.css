@@ -57,6 +57,8 @@
 .m-linked li { display: flex; align-items: baseline; gap: 10px; }
 .m-linked span { white-space: pre-wrap; }
 .m-todo { margin: 0 0 12px; }
+.m-note-view { margin: 0 0 14px; white-space: pre-wrap; }
+.m-ach { margin: 6px 0 0; padding-left: 1.2em; }
 .m-link { font: 700 .9rem var(--font-body, inherit); padding: 4px 12px; border-radius: 999px; cursor: pointer; border: 2px solid var(--done, #43c59e); background: transparent; color: inherit; }
 
 /* photos */
