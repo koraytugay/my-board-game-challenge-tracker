@@ -1,0 +1,43 @@
+/* Harmonies. Palette from the box: sun yellow, the lion's indigo and bright blue, teal, ochre and plum
+   hills. Signature: a band of striped hills on the panels, and the lion's mane as the done stamp. */
+:root {
+  --font-head: 'Josefin Sans', sans-serif; --font-body: 'Montserrat', system-ui, sans-serif;
+  --ink: #22304d; --ink-soft: #5b6377;
+  --accent: #274f73; --on-accent: #fff; --bar-ink: #22304d;
+  --panel: rgba(255, 250, 235, .96); --panel-border: 3px solid #274f73; --panel-radius: 16px; --panel-shadow: 0 0 22px rgba(59, 64, 84, .3);
+  --row-bg: #fffdf5; --row-border: #e3d3a0; --done-bg: #fdf0bf; --done-border: #d08a2a; --modal-bg: #fffaeb;
+  --track-bg: #e9dcb4; --track-fill: #e0a52c; --stop-off: #9c977f; --stop-on: #274f73;
+  --bg-color: #f4d76b; --bg-blur: 4px; --bg-wash: rgba(244, 215, 107, .25); --bg-pos: center;
+  --hills: repeating-linear-gradient(90deg, #274f73 0 18px, #d0a654 18px 24px, #227ca4 24px 40px, #f4d155 40px 44px, #2c7a78 44px 60px, #a67550 60px 66px, #6f5775 66px 90px, #a67550 90px 96px, #2c7a78 96px 112px, #f4d155 112px 116px, #227ca4 116px 132px, #d0a654 132px 138px, #274f73 138px 156px);
+}
+body::before { background-image: url('box.jpg'); }
+
+/* Hero: the logo's white letters with the deep blue edge */
+.hero h1 {
+  font: 600 clamp(2.5rem, 11vw, 6.6rem)/1.1 'Josefin Sans', sans-serif; letter-spacing: .08em; text-indent: .08em; text-transform: uppercase;
+  color: #fff; -webkit-text-stroke: 9px #274f73; paint-order: stroke fill;
+}
+.hero .sub { display: inline-block; margin-top: 10px; padding: 9px 24px 7px; border-radius: 8px; background: #274f73; color: #fff; }
+.trail-head h2, .trail-count, .sign { font-weight: 600; }
+.stop .hex { font-family: var(--font-body); }
+.stop.on .hex { border-color: #f4d155; }
+
+/* Signature: a band of striped hills inside the progress card */
+.trail-card { padding-top: 42px; }
+.trail-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-radius: 12px 12px 0 0; background: var(--hills) center / 156px 100%; }
+
+.paper:nth-of-type(1) { --sect: #274f73; }
+.paper:nth-of-type(2) { --sect: #2c7a78; }
+.paper:nth-of-type(3) { --sect: #a6602a; }
+.paper:nth-of-type(4) { --sect: #6f5775; }
+.paper:nth-of-type(5) { --sect: #1d719a; }
+.sign { border-radius: 10px; padding: 11px 26px 7px; border: solid #f4d155; border-width: 0 10px; }
+.sign .cnt { font-family: var(--font-body); }
+.row .num { font-family: var(--font-body); }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: the lion's blue face ringed by its golden mane */
+.status {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23a6602a'/%3E%3Ccircle cx='24' cy='24' r='19.5' fill='none' stroke='%23f4d155' stroke-width='6' stroke-dasharray='2.4 1.684'/%3E%3Ccircle cx='24' cy='24' r='16' fill='%23227ca4'/%3E%3Cpath d='M16.5 24.5l5.2 5.2 10-11.4' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #274f73; color: #fff; font-weight: 600; }

@@ -102,5 +102,18 @@
       "#6a2fa3",
       "#f2c419"
     ]
+  },
+  {
+    "slug": "harmonies",
+    "name": "Harmonies",
+    "blurb": "Stack tokens into landscapes and find every animal a home.",
+    "box": "games/harmonies/box.jpg",
+    "total": 9,
+    "colors": [
+      "#e0a52c",
+      "#274f73",
+      "#2c7a78",
+      "#a6602a"
+    ]
   }
 ]

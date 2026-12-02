@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "name": "Harmonies",
+  "title": "Harmonies",
+  "subtitle": "Solo Challenges",
+  "progressTitle": "Path to Harmony",
+  "unit": "challenges",
+  "footer": "Solo scoring from the Harmonies rulebook (Johan Benvenuto, Libellud). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo-suns",
+   "title": "Rising Suns",
+   "kind": "list",
+   "blurb": "Solo mode. Your score earns up to 8 suns. Add 1 sun for playing on Side A, and 2 suns for playing without a Nature’s Spirit card or 1 for a Spirit that scores connected groups.",
+   "items": [
+    {
+     "id": "solo-score-40",
+     "title": "Score 40+ points (1 sun)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-70",
+     "title": "Score 70+ points (2 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-90",
+     "title": "Score 90+ points (3 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-110",
+     "title": "Score 110+ points (4 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-130",
+     "title": "Score 130+ points (5 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-140",
+     "title": "Score 140+ points (6 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-150",
+     "title": "Score 150+ points (7 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-score-160",
+     "title": "Score 160+ points (8 suns)",
+     "source": "official"
+    },
+    {
+     "id": "solo-suns-11",
+     "title": "Earn all 11 suns: 160+ points on Side A without a Nature’s Spirit",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Field"
+  },
+  {
+   "at": 4,
+   "name": "River"
+  },
+  {
+   "at": 5,
+   "name": "Forest"
+  },
+  {
+   "at": 7,
+   "name": "Mountain"
+  },
+  {
+   "at": 9,
+   "name": "Harmony"
+  }
+ ]
+}
