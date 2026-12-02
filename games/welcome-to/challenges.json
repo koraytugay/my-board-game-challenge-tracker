@@ -15,13 +15,13 @@
    "blurb": "Beat your own best score. When the Solo card appears every City Plan counts as approved, so the higher score is gone for good.",
    "items": [
     {
-     "id": "solo-plans-before-solo-card",
-     "title": "Fulfil all three City Plans before the Solo card appears",
+     "id": "solo-two-plans-before-solo-card",
+     "title": "Fulfil two City Plans before the Solo card appears",
      "source": "official"
     },
     {
-     "id": "solo-build-every-house",
-     "title": "End the game by building every house on your streets",
+     "id": "solo-fill-two-streets",
+     "title": "Build every house on two of your streets",
      "source": "official"
     },
     {
