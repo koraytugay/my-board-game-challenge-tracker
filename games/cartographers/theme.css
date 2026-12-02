@@ -27,6 +27,9 @@ body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
 /* Signature: the map frame, an inner line with a small square on each corner */
 .trail-card, .paper, .sessions-card { outline: 2px solid #1f4a66; outline-offset: -12px; }
 .paper::after, .trail-card::after, .sessions-card::after { content: ''; position: absolute; inset: 3px; pointer-events: none; --sq: linear-gradient(#1f4a66 0 0); background: var(--sq) left top, var(--sq) right top, var(--sq) left bottom, var(--sq) right bottom; background-size: 10px 10px; background-repeat: no-repeat; }
+/* Challenge panels are map-sheet grid paper inside the frame, in whole squares */
+.paper { isolation: isolate; }
+.paper::before { content: ''; position: absolute; inset: 9px; z-index: -1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0H44V44H0Z' fill='none' stroke='%23e2cb98' stroke-width='.8'/%3E%3C/svg%3E") left top / 44px 44px round; }
 /* Signature: the progress bar is a strip of map grid that fills with terrain tiles.
    --tiles is the challenge total (one tile each); change it when the total changes. */
 .track { --tiles: 22; --tile: calc(100cqw / var(--tiles)); container-type: inline-size; height: auto; border-radius: 0; background: none; box-shadow: 0 0 0 2px #7a5230; }
@@ -42,7 +45,7 @@ body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
 .sign { padding: 9px 36px; border: solid #2a1c24; border-width: 0 9px; border-radius: 9px; }
 .row .num { font-family: var(--font-body); }
 
-@media (max-width: 560px) { .trail-card, .paper, .sessions-card { outline: none; } .paper::after, .trail-card::after, .sessions-card::after { display: none; } }
+@media (max-width: 560px) { .paper::before { inset: 0; } .trail-card, .paper, .sessions-card { outline: none; } .paper::after, .trail-card::after, .sessions-card::after { display: none; } }
 
 /* Done stamp: the gold reputation star */
 .status { transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 1.500L30.800 16 46.500 18 35 29 38 45 24 37.300 10 45 13 29 1.500 18 17.200 16Z' fill='%23f2b632' stroke='%232a1c24' stroke-width='2.200' stroke-linejoin='round'/%3E%3Cpath d='M16 25l6 6 10.500-12' fill='none' stroke='%232a1c24' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
