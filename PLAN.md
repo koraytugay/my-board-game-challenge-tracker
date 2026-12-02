@@ -78,11 +78,25 @@ Signatures today: Cascadia (wood signs, parchment with an inner rim, hex stamp, 
 - **Rows are the default** (number, text, stamp). Use cards only where the game has real cards (scenarios). Emoji/icons only where they **carry information** (Cascadia animals, Calico cats and buttons), never decoration (this was tried on Point Galaxy and rejected as "too much like a toy").
 - **No hover motion** (the owner gets motion-sick). **Symmetry** everywhere (equal shadows and borders on all sides).
 - **Never copy another game's signature** (Calico's stitching on Point Galaxy was rejected). Each page must be unique and resemble its game, but share the skeleton.
-- **Background:** blurred box art plus a wash. **The `url()` must be set in the theme itself** (`body::before { background-image: url('box.jpg'); }`), never through a CSS variable: a relative url inside a custom property resolves next to the shared stylesheet and breaks. Choose `--bg-pos` so the art's own lettering is not behind the page title. **Never use a fading-colour gradient as the page background** (the owner calls it "that AI looking fading colors thing"; a sky-to-forest gradient on Cascadia was rejected as horrible). The background is always real art: a crop of the box art (like Calico's and Cascadia's `bg.jpg`, no lettering in the crop) or an illustrated scene (ROVE's landscape). If the box art really cannot work, use a plain flat colour, not a gradient.
+- **Background:** blurred box art plus a wash. **The `url()` must be set in the theme itself** (`body::before { background-image: url('box.jpg'); }`), never through a CSS variable: a relative url inside a custom property resolves next to the shared stylesheet and breaks. Choose `--bg-pos` so the art's own lettering is not behind the page title. **Never use a fading-colour gradient as the page background** (the owner calls it "that AI looking fading colors thing"; a sky-to-forest gradient on Cascadia was rejected as horrible). The background is always real art: a crop of the box art (like Calico's and Cascadia's `bg.jpg`, no lettering in the crop) or an illustrated scene (ROVE's landscape, or a hand-written `bg.svg`, see below). If the box art really cannot work, use a plain flat colour, not a gradient.
 - **Box covers inside the page were tried and removed** ("they just do not fit"). They still show on the home cards.
 - Stop labels on the trail must not collide: keep names short, and check at 1200 px wide.
 - Page transitions: cross-document view transition (fade, off for reduced motion) in `css/components.css`; Google Fonts stay on `display=swap` (`optional` was tried and rejected: it often showed a plain fallback font); the home header uses the same column as the game top bar so the account area does not move; progress bars only animate after the first real data (`html.ready`); the last loaded progress is cached in localStorage (`bgc-cache:home`, `bgc-cache:<slug>`, display only) and drawn at once on the next visit.
 - Fonts via Google Fonts links in the page `<head>` (a display font and a body font that fit the game). Palette first: sample the box art, then build.
+
+### Illustrated backgrounds (`bg.svg`): the owner's favourite look
+Unsurmountable and Welcome To... got hand-written flat SVG scenes and the owner loved them ("I LOVE IT"). There is no image generator or external art involved: write a small throwaway Python script (in the scratchpad) that emits `games/<slug>/bg.svg`, view it, adjust, repeat. The SVG is the committed source; edit it or regenerate it.
+
+**When:** the blurred box art leaves ghost lettering behind the title, is too low-resolution, or turns into a vague blob (or a giant cropped figure). Keep real art where it already looks good (Cascadia, Witchcraft!, That's Pretty Clever!); ask before replacing a background the owner has not complained about.
+
+**Recipe**
+1. Look at the box art (and card photos if given). Pick 3-5 recognisable motifs and take the colours from the box and the theme tokens. Draw an original scene in that spirit; do not trace logos or lettering.
+2. Canvas: `viewBox='0 0 1600 1200'` with `preserveAspectRatio='xMidYMax slice'` (anchored to the bottom, fills any screen).
+3. Style: flat shapes only, **no gradients**, no blur; depth from layers (pale and small far away, saturated and large near), a consistent outline colour if the game's art has one, two-tone shading for volume.
+4. Composition: the top middle (behind the title and subtitle) stays calm. Panels cover the middle 1100 px, so put the big characterful things in the outer ~200 px at each side and along the bottom. Keep the Sign in button and back link clear.
+5. Theme: `body::before { background-image: url('bg.svg'); }` with `--bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;` (remove any extra `filter` on `body::before`). Delete an unused `bg.jpg`; keep `box.jpg` for the home card.
+6. **Give the footer a solid pill** (background + contrasting text) and check any other text that sits directly on the scene (top bar).
+7. Verify with screenshots of the SVG alone, the page at 1500x900, and a **tall full page** (1200x2300) so the footer is seen; also a narrow one (500x900). View every PNG.
 
 ## 6. Challenge-writing agreement
 
