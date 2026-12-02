@@ -25,7 +25,8 @@ body {
 .wrap { width: min(1100px, 100% - 32px); margin: 0 auto; padding-bottom: 60px; }
 
 /* header */
-.site-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 4vw, 40px); }
+/* Same column and spacing as the game pages' top bar, so the account area stays put between pages */
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: min(1100px, 100% - 32px); margin: 0 auto; padding-top: 16px; }
 .brand { font-family: var(--font-head); font-weight: 700; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
 #account { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 
