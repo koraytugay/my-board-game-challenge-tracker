@@ -115,5 +115,18 @@
       "#2c7a78",
       "#a6602a"
     ]
+  },
+  {
+    "slug": "onirim",
+    "name": "Onirim",
+    "blurb": "Find every door before the dream runs out.",
+    "box": "games/onirim/box.jpg",
+    "total": 18,
+    "colors": [
+      "#3b70ae",
+      "#232148",
+      "#2474b1",
+      "#c22f3f"
+    ]
   }
 ]

@@ -1,0 +1,156 @@
+{
+ "meta": {
+  "name": "Onirim",
+  "title": "Onirim",
+  "subtitle": "The Labyrinth of Dreams",
+  "progressTitle": "Dreamwalker",
+  "unit": "challenges",
+  "footer": "Expansions, variants and difficulty levels from the Onirim rulebooks (Shadi Torbey, art by Élise Plessis, Z-Man Games / inPatience). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "doors",
+   "title": "The Eight Doors",
+   "kind": "list",
+   "blurb": "Get all eight Door cards on the table before the deck runs out. With two players, each Dreamwalker needs one Door of every colour.",
+   "items": [
+    {
+     "id": "win-solo",
+     "title": "Win the basic game solo",
+     "source": "official"
+    },
+    {
+     "id": "win-two-players",
+     "title": "Win the basic game with two players",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "expansions",
+   "title": "The Expansions",
+   "kind": "list",
+   "blurb": "Win with one expansion added to the basic game, meeting its own victory condition too.",
+   "items": [
+    {
+     "id": "exp-book-of-steps",
+     "title": "Win with The Book of Steps Lost and Found",
+     "source": "official"
+    },
+    {
+     "id": "exp-glyphs",
+     "title": "Win with The Glyphs",
+     "source": "official"
+    },
+    {
+     "id": "exp-dreamcatchers",
+     "title": "Win with The Dreamcatchers",
+     "source": "official"
+    },
+    {
+     "id": "exp-towers",
+     "title": "Win with The Towers",
+     "source": "official"
+    },
+    {
+     "id": "exp-happy-dreams",
+     "title": "Win with Happy Dreams and Dark Premonitions",
+     "source": "official"
+    },
+    {
+     "id": "exp-crossroads",
+     "title": "Win with Crossroads and Dead Ends",
+     "source": "official"
+    },
+    {
+     "id": "exp-door-to-the-oniverse",
+     "title": "Win with The Door to the Oniverse",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "title": "Harder Variants",
+   "kind": "list",
+   "blurb": "The rulebook’s more difficult version of an expansion.",
+   "items": [
+    {
+     "id": "variant-lost-steps",
+     "title": "Win with The Lost Steps (Book of Steps, spells cost 6, 9 and 12)",
+     "source": "official"
+    },
+    {
+     "id": "variant-impending-overload",
+     "title": "Win with Impending Overload (Dreamcatchers, no Failsafe Books)",
+     "source": "official"
+    },
+    {
+     "id": "variant-scatter-the-ruins",
+     "title": "Win with Scatter the Ruins (Towers, an Alignment gives no protection)",
+     "source": "official"
+    },
+    {
+     "id": "variant-darker-premonitions-5",
+     "title": "Win with Darker Premonitions (5 Dark Premonitions at the start)",
+     "source": "official"
+    },
+    {
+     "id": "variant-darker-premonitions-6",
+     "title": "Win with Darker Premonitions (6 Dark Premonitions at the start)",
+     "source": "official"
+    },
+    {
+     "id": "variant-intersections",
+     "title": "Win with Intersections (Crossroads, played only as the second card of a series)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "incubus",
+   "title": "The Little Incubus",
+   "kind": "list",
+   "blurb": "The basic game with the Little Incubus and no expansions.",
+   "items": [
+    {
+     "id": "incubus-new-dreamwalker",
+     "title": "Win as a New Dreamwalker",
+     "source": "official"
+    },
+    {
+     "id": "incubus-apprentice-dreamwalker",
+     "title": "Win as an Apprentice Dreamwalker",
+     "source": "official"
+    },
+    {
+     "id": "incubus-true-dreamwalker",
+     "title": "Win as a True Dreamwalker",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 4,
+   "name": "Library"
+  },
+  {
+   "at": 7,
+   "name": "Garden"
+  },
+  {
+   "at": 11,
+   "name": "Aquarium"
+  },
+  {
+   "at": 14,
+   "name": "Observatory"
+  },
+  {
+   "at": 18,
+   "name": "Oniverse"
+  }
+ ]
+}

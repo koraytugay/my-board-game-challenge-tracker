@@ -1,0 +1,49 @@
+/* Onirim. Palette from the box: midnight indigo, crayon blues, the black Nightmare and chunky white letters,
+   plus the four Door colours. Signature: a labyrinth border on the progress card, arched Door section labels,
+   and an opened Door as the done stamp. */
+:root {
+  --font-head: 'Bowlby One', sans-serif; --font-body: 'Alegreya Sans', system-ui, sans-serif;
+  --ink: #f1f3ff; --ink-soft: #b4bde4;
+  --accent: #2474b1; --on-accent: #fff; --bar-ink: #fff;
+  --panel: rgba(27, 24, 66, .95); --panel-border: 3px solid #0d0b13; --panel-radius: 10px; --panel-shadow: 0 0 0 2px #3b70ae;
+  --row-bg: #282c68; --row-border: #3f4a96; --done-bg: #24447f; --done-border: #7cc7ea; --modal-bg: #232148;
+  --track-bg: #3a3f7d; --track-fill: #4aa6d8; --stop-off: #4c5194; --stop-on: #2474b1;
+  --bg-color: #232148; --bg-pos: center top; --bg-blur: 4px; --bg-wash: rgba(20, 16, 60, .25);
+  --maze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='20'%3E%3Cpath d='M0 18H20V10H12M48 18H28V10H36M4 13V3H44V13M24 3V18' fill='none' stroke='%234aa6d8' stroke-width='3'/%3E%3C/svg%3E");
+}
+body::before { background-image: url('bg.jpg'); }
+.auth-dialog, .bgc-modal { color: var(--ink); }
+
+/* Hero: the box's chunky white letters cut out of black, on a blue edge */
+.hero h1 {
+  font: 400 clamp(2.8rem, 12vw, 7rem)/1.1 'Bowlby One', sans-serif; letter-spacing: .03em; text-transform: uppercase;
+  color: #fff; /* round outline: text-stroke leaves spikes on the R and M */
+  text-shadow: 7px 0px 0 #0d0b13, 6px 3px 0 #0d0b13, 5px 5px 0 #0d0b13, 3px 6px 0 #0d0b13, 0px 7px 0 #0d0b13, -3px 6px 0 #0d0b13, -5px 5px 0 #0d0b13, -6px 3px 0 #0d0b13, -7px 0px 0 #0d0b13, -6px -3px 0 #0d0b13, -5px -5px 0 #0d0b13, -3px -6px 0 #0d0b13, 0px -7px 0 #0d0b13, 3px -6px 0 #0d0b13, 5px -5px 0 #0d0b13, 6px -3px 0 #0d0b13;
+}
+.hero .sub { display: inline-block; padding: 7px 22px; background: #0d0b13; color: #8fd3f2; font: 700 1rem 'Alegreya Sans', sans-serif; }
+.trail-head h2, .trail-count { color: #8fd3f2; }
+.stop .hex { font-family: var(--font-body); font-weight: 800; }
+.stop.on .hex { border-color: #8fd3f2; }
+
+/* Signature: labyrinth walls along the top of the progress card */
+.trail-card { padding-top: 48px; }
+.trail-card::before { content: ''; position: absolute; left: 22px; right: 22px; top: 14px; height: 20px; background: var(--maze) center / 48px 20px round; }
+
+/* Section labels: arched doors in the four Door colours */
+.paper:nth-of-type(1) { --sect: #2474b1; }
+.paper:nth-of-type(2) { --sect: #c22f3f; }
+.paper:nth-of-type(3) { --sect: #2f8a4c; }
+.paper:nth-of-type(4) { --sect: #8d5a2e; }
+.sign { padding: 12px 34px 8px; border: 3px solid #0d0b13; border-radius: 26px 26px 0 0; box-shadow: 0 0 0 2px var(--sect); }
+.sign .cnt { font-weight: 800; }
+.row .num { color: #8fd3f2; font-family: var(--font-body); font-weight: 800; }
+
+/* Done stamp: an arched Door in the section colour */
+.status { transform: none; }
+.status::before { content: ''; position: absolute; inset: 1px 7px; border: 3px solid #f1f3ff; border-radius: 17px 17px 2px 2px; background: var(--sect, #2474b1); }
+.status::after {
+  content: ''; position: absolute; inset: 13px 12px 9px; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; background: #0d0b13; color: #f1f3ff; }
