@@ -5,7 +5,7 @@
   dlg.innerHTML = `
     <form method="dialog" id="authForm">
       <h2 id="authTitle">Sign in</h2>
-      <label>Username<input name="u" autocomplete="username" autocapitalize="none" required></label>
+      <label>Username<input name="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
       <label>Password<input name="p" type="password" autocomplete="current-password" minlength="6" required></label>
       <p class="auth-err" id="authErr" role="alert"></p>
       <div class="auth-actions">

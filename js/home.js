@@ -11,11 +11,9 @@
 
   function draw() {
     grid.innerHTML = "";
-    let doneAll = 0, totalAll = 0;
     games.forEach((g) => {
       const ids = user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
       const done = ids.filter((id) => counted.get(g.slug).has(id)).length;
-      doneAll += done; totalAll += g.total;
       const a = document.createElement("a");
       a.className = "game-card" + (done >= g.total ? " complete" : "");
       a.href = `games/${g.slug}/index.html`;
@@ -33,8 +31,6 @@
       a.querySelector(".count").textContent = done ? `${done} / ${g.total} done${done >= g.total ? " ★" : ""}` : `${g.total} challenges`;
       grid.appendChild(a);
     });
-    const tot = document.getElementById("total");
-    tot.textContent = `${doneAll} of ${totalAll} challenges done` + (user ? "" : " · saved in this browser. Sign in to keep it in your account.");
   }
 
   async function refresh(u) {
