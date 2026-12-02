@@ -2,7 +2,7 @@
 
 This is the source of truth for any agent or person continuing the work. Read it fully first. `FUTURE.md` holds parked ideas and Supabase caveats (nothing there is decided). To add a game, use the **`/new-game` skill** (`.claude/skills/new-game/SKILL.md`).
 
-**Status:** the site is live and in **development mode**: there is no real user data yet, so ids, tables and pages can still be changed freely. Seven pieces exist: home page, accounts, challenge modal with date/notes/photos, a shared page engine, a shared design base, and six game pages (Cascadia, Calico, ROVE, Cyberion, Destinies, Point Galaxy).
+**Status:** the site is live with **real user data**: challenge ids and game slugs are permanent (progress is keyed by them), and database changes must preserve existing rows. Seven pieces exist: home page, accounts, challenge modal with date/notes/photos, a shared page engine, a shared design base, and six game pages (Cascadia, Calico, ROVE, Cyberion, Destinies, Point Galaxy).
 
 ## 1. What this is
 

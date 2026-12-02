@@ -8,4 +8,4 @@ Standing rules from the owner:
 - **Never use gradient/fading-colour page backgrounds.** Use real art (box-art crop) or an illustrated scene.
 - No hover motion. Symmetric shapes. Never copy another game's signature look.
 - Challenges must be real achievements that are easy to verify afterwards; fewer is fine. Propose custom challenges as a numbered list and wait for the owner's picks.
-- The site is in development mode with no real data, so anything may be changed.
+- The site has real user data. Never rename or remove a challenge id (progress is stored by game slug + challenge id); reword titles in place instead. Database changes must keep existing rows.
