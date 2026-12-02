@@ -8,11 +8,14 @@
   })));
   let progress = new Map();
   let user = null;
+  // Last known done ids per game, drawn at once (display only) until the real data arrives.
+  let cache = null;
+  try { cache = JSON.parse(localStorage.getItem("bgc-cache:home")); } catch (e) {}
 
   function draw() {
     grid.innerHTML = "";
     games.forEach((g) => {
-      const ids = user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
+      const ids = cache ? cache[g.slug] || [] : user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
       const done = ids.filter((id) => counted.get(g.slug).has(id)).length;
       const a = document.createElement("a");
       a.className = "game-card" + (done >= g.total ? " complete" : "");
@@ -36,7 +39,11 @@
   async function refresh(u) {
     user = u; renderAccount(u);
     try { progress = u ? await BGC.completions() : new Map(); } catch (e) { progress = new Map(); }
-    draw();
+    cache = null; draw();
+    const seen = {};
+    games.forEach((g) => { seen[g.slug] = u ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug); });
+    localStorage.setItem("bgc-cache:home", JSON.stringify(seen));
+    setTimeout(() => document.documentElement.classList.add("ready"), 50);
   }
   draw();
   BGC.onAuthChange(refresh);

@@ -66,7 +66,8 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: v
 .trail-count { font: 400 1.8rem var(--font-head); color: var(--accent); }
 .trail-count small { font: 600 1rem var(--font-body); color: var(--ink-soft); }
 .track { position: relative; height: 16px; border-radius: 99px; background: var(--track-bg, #ddd); margin: 0 18px; }
-.track-fill { height: 100%; width: 0; border-radius: 99px; transition: width .5s; background: var(--track-fill, var(--accent)); background-repeat: no-repeat; }
+.track-fill { height: 100%; width: 0; border-radius: 99px; background: var(--track-fill, var(--accent)); background-repeat: no-repeat; }
+.ready .track-fill { transition: width .5s; }
 .stop { position: absolute; top: 50%; transform: translate(-50%, -50%); text-align: center; }
 .stop .hex { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; font: 700 .95rem var(--font-head); color: var(--stop-ink, #fff); background: var(--stop-off, #999); border: 3px solid var(--track-bg, #ddd); }
 .stop.on .hex { background: var(--stop-on, var(--accent)); }

@@ -185,13 +185,18 @@ window.GamePage = { async init(cfg) {
     if (cfg.onSync) cfg.onSync(n, TOTAL);
   }
 
+  // The last loaded sessions are drawn at once on the next visit (display only), so the page doesn't jump from 0.
+  const CACHE = 'bgc-cache:' + SLUG;
   async function refresh(u) {
     user = u; renderAccount(u);
     if (BGCModal.isOpen()) return;   // don't pull the data out from under an open dialog
-    try { sessions = await BGCStore.sessions(SLUG, u); sessionsError = ''; } catch (e) { sessions = []; sessionsError = 'Could not load your sessions: ' + e.message; }
+    try { sessions = await BGCStore.sessions(SLUG, u); sessionsError = ''; localStorage.setItem(CACHE, JSON.stringify(sessions)); }
+    catch (e) { sessions = []; sessionsError = 'Could not load your sessions: ' + e.message; }
     sync(); drawSessions();
+    setTimeout(() => document.documentElement.classList.add('ready'), 50);
   }
-  sync();
+  try { sessions = JSON.parse(localStorage.getItem(CACHE)) || []; } catch (e) { sessions = []; }
+  sync(); drawSessions();
   BGC.onAuthChange(refresh);
   refresh(await BGC.user());
 } };
