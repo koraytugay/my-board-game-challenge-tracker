@@ -179,6 +179,20 @@ window.GamePage = { async init(cfg) {
   });
   if (cfg.onTrail) cfg.onTrail(stops);
 
+  // When the stop names would run into each other (narrow screens), they move into a list under the track.
+  const trailCard = stops.closest('.trail-card');
+  trailCard.appendChild(el('ul', 'stop-list', DATA.trail.map(s => `<li class="stop-item" data-at="${s.at}"><b>${s.at}</b> ${esc(s.name)}</li>`).join('')));
+  function fitTrail() {
+    trailCard.classList.remove('crowded');
+    const boxes = [...stops.querySelectorAll('.lbl')].map(l => l.getBoundingClientRect());
+    // a theme may hide the names on phones (zero width): list them then too
+    trailCard.classList.toggle('crowded', boxes.some((b, i) => !b.width || (i && b.left < boxes[i - 1].right + 6)));
+  }
+  fitTrail();
+  addEventListener('resize', fitTrail);
+  document.fonts.ready.then(fitTrail);
+  document.fonts.addEventListener('loadingdone', fitTrail);
+
   function sync() {
     document.querySelectorAll('[data-id]').forEach(n => {
       const on = isDone(n.dataset.id);
@@ -197,7 +211,7 @@ window.GamePage = { async init(cfg) {
     const fill = document.getElementById('fill');
     fill.style.width = (n / TOTAL * 100) + '%';
     fill.style.backgroundSize = (n ? 100 * TOTAL / n : 100) + '% 100%';
-    document.querySelectorAll('.stop').forEach(s => s.classList.toggle('on', n >= +s.dataset.at));
+    document.querySelectorAll('.stop, .stop-item').forEach(s => s.classList.toggle('on', n >= +s.dataset.at));
     if (cfg.onSync) cfg.onSync(n, TOTAL);
   }
 
