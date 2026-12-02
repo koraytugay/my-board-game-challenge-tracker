@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "name": "Cartographers",
+  "title": "Cartographers",
+  "subtitle": "A Roll Player Tale",
+  "progressTitle": "Mapping Nalos",
+  "unit": "challenges",
+  "footer": "Solo titles and map sheets from the Cartographers rulebook (Jordy Adan, art by Lucas Ribeiro, Thunderworks Games). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo-titles",
+   "title": "Queen's Titles",
+   "kind": "list",
+   "blurb": "Solo mode. Your rating is your score minus the total of the numbers in the lower corners of the four scoring cards in play.",
+   "items": [
+    {
+     "id": "solo-apprentice-surveyor",
+     "title": "Earn the title Apprentice Surveyor: rating 0 or higher",
+     "source": "official"
+    },
+    {
+     "id": "solo-journeyman-topographer",
+     "title": "Earn the title Journeyman Topographer: rating 10 or higher",
+     "source": "official"
+    },
+    {
+     "id": "solo-master-mapsmith",
+     "title": "Earn the title Master Mapsmith: rating 20 or higher",
+     "source": "official"
+    },
+    {
+     "id": "solo-legendary-cartographer",
+     "title": "Earn the title Legendary Cartographer: rating 30 or higher",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "wastelands",
+   "title": "The Wastelands",
+   "kind": "list",
+   "blurb": "Solo mode on side B of the map sheet.",
+   "items": [
+    {
+     "id": "solo-wastelands",
+     "title": "Earn the title Apprentice Surveyor or better on the wastelands side (B)",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Spring"
+  },
+  {
+   "at": 2,
+   "name": "Summer"
+  },
+  {
+   "at": 4,
+   "name": "Fall"
+  },
+  {
+   "at": 5,
+   "name": "Winter"
+  }
+ ]
+}

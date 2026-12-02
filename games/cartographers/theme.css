@@ -1,0 +1,48 @@
+/* Cartographers. Palette from the box: dusk teal sky, the logo's gold, parchment, dark plum, and the terrain
+   colours (forest, village, farm, water, monster). Signature: a band of terrain tiles on the progress card,
+   the rulebook's square-cornered map frame on panels, scroll section labels, a gold reputation star stamp. */
+:root {
+  --font-head: 'Metamorphous', Georgia, serif; --font-body: 'Alegreya', Georgia, serif;
+  --ink: #2a1c24; --ink-soft: #6b5544;
+  --accent: #1f4a66; --on-accent: #fbefd2; --bar-ink: #fbefd2;
+  --panel: rgba(246, 232, 200, .97); --panel-border: 3px solid #1f4a66; --panel-radius: 0; --panel-shadow: 0 0 24px rgba(42, 28, 36, .5);
+  --row-bg: #fdf5df; --row-border: #d6b982; --done-bg: #f8dfa0; --done-border: #c8912a; --modal-bg: #f8ecd0;
+  --track-bg: #dcc294; --track-fill: #c8912a; --stop-off: #97806a; --stop-on: #1f4a66;
+  --bg-color: #1f4a66; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: dusk over Nalos (mountains, lake, castle, pines), a goblin and an ink pot on the map */
+body::before { background-image: url('bg.svg'); }
+body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
+.topbar .back, .topbar .btn.ghost { padding: 6px 14px; border-radius: 6px; background: #14344a; color: #fbefd2; }
+.topbar .btn:not(.ghost) { background: #c8912a; color: #2a1c24; }
+
+/* Hero: the box's gold lettering with a dark plum edge, the subtitle between two rules */
+.hero h1 { font: 400 clamp(2.2rem, 9.4vw, 6.2rem)/1.15 'Metamorphous', serif; text-transform: uppercase; color: #f2b632; -webkit-text-stroke: 9px #2a1c24; paint-order: stroke fill; }
+.hero .sub { display: flex; justify-content: center; align-items: center; gap: 22px; color: #fff; font-weight: 400; }
+.hero .sub::before, .hero .sub::after { content: ''; width: min(180px, 12vw); height: 3px; background: #fff; }
+.trail-head h2 { font-size: 1.6rem; }
+.stop .hex { font-family: var(--font-body); }
+.stop.on .hex { border-color: #f2b632; }
+
+/* Signature: the map frame, an inner line with a small square on each corner */
+.trail-card, .paper, .sessions-card { outline: 2px solid #1f4a66; outline-offset: -12px; }
+.paper::after, .trail-card::after, .sessions-card::after { content: ''; position: absolute; inset: 3px; pointer-events: none; --sq: linear-gradient(#1f4a66 0 0); background: var(--sq) left top, var(--sq) right top, var(--sq) left bottom, var(--sq) right bottom; background-size: 10px 10px; background-repeat: no-repeat; }
+/* Signature: a band of terrain tiles across the progress card */
+.trail-card { padding-top: 74px; }
+.trail-card::before { content: ''; position: absolute; left: 24px; right: 24px; top: 24px; height: 34px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='34'%3E%3Cpath d='M1 1h32v32H1z' fill='%233c7a3f'/%3E%3Cpath d='M35 1h32v32H35z' fill='%238f2c22'/%3E%3Cpath d='M69 1h32v32H69z' fill='%23c0903a'/%3E%3Cpath d='M103 1h32v32h-32z' fill='%232f72a4'/%3E%3Cpath d='M137 1h32v32h-32z' fill='%236a3a86'/%3E%3Cg fill='none' stroke='%23f4e6c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='17' cy='13' r='6'/%3E%3Cpath d='M17 19v8M51 8l9 9h-4v9H46v-9h-4zM74 18l10-10M76 27l19-19M86 27l10-10M108 11q4.500-5 9 0t9 0M108 18q4.500-5 9 0t9 0M108 25q4.500-5 9 0t9 0M144 9l5 4h8l5-4q1 10-4 14l-5 4-5-4q-5-4-4-14z'/%3E%3C/g%3E%3C/svg%3E") left / 170px 34px round no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #1f4a66; }
+.paper:nth-of-type(2) { --sect: #8f2c22; }
+.paper:nth-of-type(3) { --sect: #3c7a3f; }
+.paper:nth-of-type(4) { --sect: #6a3a86; }
+.paper:nth-of-type(5) { --sect: #94651c; }
+/* scroll labels: a rolled end on each side */
+.sign { padding: 9px 36px; border: solid #2a1c24; border-width: 0 9px; border-radius: 9px; }
+.row .num { font-family: var(--font-body); }
+
+@media (max-width: 560px) { .trail-card, .paper, .sessions-card { outline: none; } .paper::after, .trail-card::after, .sessions-card::after { display: none; } }
+
+/* Done stamp: the gold reputation star */
+.status { transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 1.500L30.800 16 46.500 18 35 29 38 45 24 37.300 10 45 13 29 1.500 18 17.200 16Z' fill='%23f2b632' stroke='%232a1c24' stroke-width='2.200' stroke-linejoin='round'/%3E%3Cpath d='M16 25l6 6 10.500-12' fill='none' stroke='%232a1c24' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 6px; background: #14344a; color: #fbefd2; }
+.sign .cnt, .row .num, .stop .hex, .trail-count small { font-variant-numeric: lining-nums; }
