@@ -5,7 +5,7 @@
   "subtitle": "Solo Challenges",
   "progressTitle": "Path to Harmony",
   "unit": "challenges",
-  "footer": "Solo scoring from the Harmonies rulebook (Johan Benvenuto, Libellud). Sign in to track your progress."
+  "footer": "Solo scoring from the Harmonies rulebook (Johan Benvenuto, Libellud); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -60,27 +60,88 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "landscapes",
+   "title": "Landscapes",
+   "kind": "list",
+   "blurb": "Solo mode. Check each Landscape line on your scoresheet at the end of the game.",
+   "items": [
+    {
+     "id": "landscape-trees-20",
+     "title": "Score 20+ points from Trees",
+     "source": "custom"
+    },
+    {
+     "id": "landscape-mountains-20",
+     "title": "Score 20+ points from Mountains",
+     "source": "custom"
+    },
+    {
+     "id": "landscape-fields-20",
+     "title": "Score 20+ points from Fields",
+     "source": "custom"
+    },
+    {
+     "id": "landscape-buildings-20",
+     "title": "Score 20+ points from Buildings",
+     "source": "custom"
+    },
+    {
+     "id": "landscape-river-19",
+     "title": "Score 19+ points from your River (Side A)",
+     "source": "custom"
+    },
+    {
+     "id": "landscape-islands-4",
+     "title": "Form 4 or more Islands (Side B)",
+     "source": "custom"
+    },
+    {
+     "id": "landscape-total-50",
+     "title": "Score 50+ points from Landscapes in total",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Animals",
+   "kind": "list",
+   "blurb": "Solo mode. A card is complete once its last cube is on your board.",
+   "items": [
+    {
+     "id": "animals-complete-3",
+     "title": "Complete 3 Animal cards",
+     "source": "custom"
+    },
+    {
+     "id": "animals-score-60",
+     "title": "Score 60+ points from Animal cards",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 2,
+   "at": 4,
    "name": "Field"
   },
   {
-   "at": 4,
+   "at": 7,
    "name": "River"
   },
   {
-   "at": 5,
+   "at": 11,
    "name": "Forest"
   },
   {
-   "at": 7,
+   "at": 14,
    "name": "Mountain"
   },
   {
-   "at": 9,
+   "at": 18,
    "name": "Harmony"
   }
  ]
