@@ -33,7 +33,7 @@
 .m-extra { display: flex; flex-direction: column; gap: 12px; }
 .m-extra[hidden], .m-hint[hidden] { display: none; }
 .m-extra label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: .9rem; }
-.m-extra input, .m-extra textarea { font: 400 1rem var(--font-body, inherit); padding: 9px 12px; border: 2px solid var(--line, #d9d2ea); border-radius: 10px; background: #fff; color: inherit; }
+.m-extra input, .m-extra textarea { font: 400 1rem var(--font-body, inherit); padding: 9px 12px; border: 2px solid var(--line, #d9d2ea); border-radius: 10px; background: #fff; color: #2a2140; }
 .m-extra input[type=date] { align-self: flex-start; }
 .m-extra textarea { resize: vertical; }
 .m-foot { display: flex; align-items: center; gap: 14px; }
@@ -42,6 +42,18 @@
 .m-hint, .m-where { margin: 0; font-size: .85rem; opacity: .7; }
 .m-where { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .m-where p { margin: 0; }
+
+/* session dialog: achievement checklist, delete button, links from a challenge to its sessions */
+.s-pick { display: flex; flex-direction: column; gap: 10px; }
+.s-group { margin: 0; padding: 8px 12px 10px; border: 2px solid var(--line, #d9d2ea); border-radius: 10px; }
+.s-group legend { padding: 0 6px; font-weight: 700; font-size: .85rem; }
+.s-item { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; cursor: pointer; }
+.s-item input { flex: none; width: 18px; height: 18px; accent-color: var(--done, #43c59e); }
+.s-item small { margin-left: auto; padding-left: 8px; white-space: nowrap; opacity: .65; }
+.m-delete { margin-left: auto; font: 700 .9rem var(--font-body, inherit); padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 2px solid #c0213a; background: transparent; color: #c0213a; }
+.m-delete[hidden], .m-toggle[hidden] { display: none; }
+.m-linked { font-size: .9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.m-link { font: 700 .9rem var(--font-body, inherit); padding: 4px 12px; border-radius: 999px; cursor: pointer; border: 2px solid var(--done, #43c59e); background: transparent; color: inherit; }
 
 /* photos */
 .m-photos { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }

@@ -80,6 +80,27 @@
       const { error } = await sb.storage.from("bgc-photos").remove([path]);
       if (error) throw error;
     },
+    // ---- play sessions (date, note, photos, linked challenge ids) ----
+    async sessions(gameSlug) {
+      const { data, error } = await sb.from("bgc_sessions")
+        .select("id, played_on, note, challenge_ids").eq("game_slug", gameSlug);
+      if (error) throw error;
+      return (data || []).map((r) => ({ id: r.id, date: r.played_on, note: r.note, ids: r.challenge_ids || [] }));
+    },
+    async saveSession(gameSlug, s) {
+      const { error } = await sb.from("bgc_sessions").upsert(
+        { id: s.id, game_slug: gameSlug, played_on: s.date || window.BGCStore.today(), note: s.note || "", challenge_ids: s.ids });
+      if (error) throw error;
+    },
+    async removeSession(gameSlug, id) {
+      const photos = await window.BGC.photoList(gameSlug, "session-" + id);
+      if (photos.length) {
+        const { error } = await sb.storage.from("bgc-photos").remove(photos.map((p) => p.path));
+        if (error) throw error;
+      }
+      const { error } = await sb.from("bgc_sessions").delete().eq("id", id);
+      if (error) throw error;
+    },
     async removeEntry(gameSlug, challengeId) {
       const { error } = await sb.from("bgc_completions").delete()
         .eq("game_slug", gameSlug).eq("challenge_id", challengeId);

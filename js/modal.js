@@ -1,6 +1,8 @@
 // Challenge detail dialog, shared by all game pages. Styled with CSS variables from the game's theme.
 // BGCModal.open({ title, kicker, detailHTML, entry, signedIn, photoKey: {slug, id} | null, onChange })
 //   entry: { done, date, note } or undefined; onChange(entry | null) is called on every change (null = nothing recorded).
+//   Session mode (opts.session): label "Date played", no done toggle, a Delete button (opts.onDelete),
+//   and opts.beforePhoto() runs before an upload so the session row exists before its photos.
 // Signed-out visitors can use it too (data stays in the browser); they get a note and a sign-in button.
 (function () {
   const dlg = document.createElement("dialog");
@@ -11,7 +13,7 @@
     <div class="m-body">
       <div class="m-detail"></div>
       <div class="m-extra">
-        <label>Date completed<input type="date" class="m-date"></label>
+        <label><span class="m-dlabel">Date completed</span><input type="date" class="m-date"></label>
         <label>Notes<textarea class="m-note" rows="4" placeholder="How did it go? Anything to remember…"></textarea></label>
       </div>
       <div class="m-photos" hidden>
@@ -20,7 +22,7 @@
         <label class="btn ghost m-add">Add photo<input type="file" accept="image/*" hidden></label>
         <p class="m-perr" role="alert"></p>
       </div>
-      <div class="m-foot"><button type="button" class="m-toggle"></button><span class="m-saved" aria-live="polite"></span></div>
+      <div class="m-foot"><button type="button" class="m-toggle"></button><button type="button" class="m-delete">Delete session</button><span class="m-saved" aria-live="polite"></span></div>
       <div class="m-where"></div>
     </div>`;
   document.body.appendChild(dlg);
@@ -84,6 +86,7 @@
     label.classList.add("busy"); btn.textContent = "Shrinking and uploading…";
     try {
       const blob = await BGCPhotos.shrink(file);
+      if (cur && cur.beforePhoto) await cur.beforePhoto();
       await BGC.photoAdd(photoKey.slug, photoKey.id, blob);
       await loadPhotos();
     } catch (err) { $(".m-perr").textContent = err.message; }
@@ -122,14 +125,22 @@
   $(".m-date").onchange = () => { dirty = true; flush(); };
   $(".m-note").oninput = () => { dirty = true; $(".m-saved").textContent = ""; clearTimeout(timer); timer = setTimeout(flush, 700); };
   $(".m-note").onblur = () => { if (cur) flush(); };
+  $(".m-delete").onclick = async () => {
+    if (!cur || !cur.onDelete) return;
+    const fn = cur.onDelete; dirty = false; clearTimeout(timer);
+    if (await fn()) { cur = null; dlg.close(); }
+  };
   $(".m-close").onclick = () => dlg.close();
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { if (cur) flush(); cur = null; });
+  // A dialog reopened right after close() still gets the old close event: ignore it then.
+  dlg.addEventListener("close", () => { if (dlg.open) return; if (cur) flush(); cur = null; });
 
   window.BGCModal = {
     open(opts) {
       dirty = false;
-      cur = { entry: opts.entry, onChange: opts.onChange, signedIn: !!opts.signedIn };
+      cur = { entry: opts.entry, onChange: opts.onChange, signedIn: !!opts.signedIn, beforePhoto: opts.beforePhoto, onDelete: opts.onDelete };
+      $(".m-toggle").hidden = !!opts.session; $(".m-delete").hidden = !opts.onDelete;
+      $(".m-dlabel").textContent = opts.session ? "Date played" : "Date completed";
       $(".m-kicker").textContent = opts.kicker || "";
       $(".m-title").textContent = opts.title;
       $(".m-detail").innerHTML = opts.detailHTML || "";
@@ -150,5 +161,6 @@
       dlg.showModal();
     },
     isOpen: () => dlg.open,
+    close: () => { if (cur) flush(); cur = null; dlg.close(); },
   };
 })();

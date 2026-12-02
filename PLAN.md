@@ -25,12 +25,13 @@ Priorities: (1) each game page **resembles its game**, with the colour palette t
 
 ## 3. Supabase
 
-SQL the owner has run, in order: `supabase/setup.sql`, `002_details.sql`, `003_done_flag.sql`, `004_photos.sql`.
+SQL the owner has run, in order: `supabase/setup.sql`, `002_details.sql`, `003_done_flag.sql`, `004_photos.sql`. **`005_sessions.sql` (play sessions) must be run before sessions work for signed-in users**; until then the Sessions panel shows a load error and the rest of the page works.
 
 - Table `public.bgc_completions`, key `(user_id, game_slug, challenge_id)`. Columns: `user_id` (default `auth.uid()`, references `auth.users`, cascade delete), `game_slug`, `challenge_id`, `completed_at`, `completed_on date null`, `note text`, `done boolean default true`. RLS: read, insert, update, delete own rows only.
+- Table `public.bgc_sessions` (005): `id uuid` (made in the browser), `user_id`, `game_slug`, `played_on date`, `note`, `challenge_ids text[]` (zero or more), `created_at`; RLS own rows only. A play session holds one date, note and photo set for any number of challenges. Ticking a challenge in a session marks it done in `bgc_completions` with the session date (only if not already done); changing the session date moves the dates of linked challenges that still had the old date; unticking or deleting a session leaves challenges done. Session photos: `<user id>/<game>/session-<id>/<timestamp>.jpg` (existing bucket policies cover them). Signed out: localStorage `bgc-sessions:<slug>`.
 - Private storage bucket `bgc-photos`, RLS by folder `<user id>/<game>/<challenge>/<timestamp>.jpg`, 2 MB limit, image/jpeg only. Shared 1 GB free storage with the owner's other app.
 - Photos are resized in the browser first (`js/photos.js`: longest side 2000 px, JPEG quality 0.9 lowered if above 1.5 MB, floor 0.5); max 6 per challenge; lightbox viewer with prev/next, arrow keys, Esc.
-- `js/backend.js` is the **only** file that talks to Supabase. API: `signUp`, `signIn`, `signOut`, `user()`, `onAuthChange`, `completions()` (done rows, for the home page), `entries(slug)`, `saveEntry`, `removeEntry`, `photoList`, `photoAdd`, `photoRemove`. `js/store.js` picks account vs localStorage.
+- `js/backend.js` is the **only** file that talks to Supabase. API: `signUp`, `signIn`, `signOut`, `user()`, `onAuthChange`, `completions()` (done rows, for the home page), `entries(slug)`, `saveEntry`, `removeEntry`, `photoList`, `photoAdd`, `photoRemove`, `sessions(slug)`, `saveSession(slug, s)`, `removeSession(slug, id)`. `js/store.js` picks account vs localStorage.
 - To wipe this site's data (owner-run SQL): `delete from public.bgc_completions; delete from auth.users where email like '%@bgc-tracker.app';` plus emptying the `bgc-photos` bucket in the dashboard.
 
 ## 4. Code structure
