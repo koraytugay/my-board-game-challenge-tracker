@@ -8,9 +8,9 @@
   --panel: rgba(255, 249, 228, .97); --panel-border: 3px solid #a8802c; --panel-radius: 12px; --panel-shadow: 0 0 24px rgba(58, 36, 87, .35);
   --row-bg: #fffdf3; --row-border: #e4d3a0; --done-bg: #fbeab2; --done-border: #a8802c; --modal-bg: #fff9e4;
   --track-bg: #ecdfb4; --track-fill: #a8802c; --stop-off: #a99bb4; --stop-on: #3a2457;
-  --bg-color: #fdf4d2; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+  --bg-color: #fdf6de; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-/* Background: an illustrated fan of eras (balloon, biplane, Ferris wheel, pyramid, viking ship, motorcar,
+/* Background: a pale fan of eras (balloon, biplane, Ferris wheel, pyramid, viking ship, rocket,
    the brass watch and three travellers) */
 body::before { background-image: url('bg.svg'); }
 .topbar .back, .topbar .btn.ghost { padding: 6px 14px; border-radius: 99px; background: #3a2457; color: #fdf4d2; }
