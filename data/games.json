@@ -154,5 +154,18 @@
       "#47685d",
       "#3d8291"
     ]
+  },
+  {
+    "slug": "aerion",
+    "name": "Aerion",
+    "blurb": "Roll the dice and build a dream fleet before the cards run out.",
+    "box": "games/aerion/box.jpg",
+    "total": 18,
+    "colors": [
+      "#a53277",
+      "#4b3172",
+      "#2f8fd0",
+      "#e8a23a"
+    ]
   }
 ]

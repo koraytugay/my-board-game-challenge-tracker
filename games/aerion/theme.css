@@ -1,0 +1,44 @@
+/* Aerion. Palette from the box: violet sky, magenta, the kite-beast's blue, cream clouds and the logo's
+   flame red and gold. Signature: the winged burning "O" of the logo, a string of pennants on the progress
+   card, swallow-tailed sail labels, and a small winged flame as the done stamp. */
+:root {
+  --font-head: 'Bangers', sans-serif; --font-body: 'Nunito Sans', system-ui, sans-serif;
+  --ink: #2e1c45; --ink-soft: #66557c;
+  --accent: #a53277; --on-accent: #fff; --bar-ink: #fff;
+  --panel: rgba(252, 244, 238, .96); --panel-border: 3px solid #2e1c45; --panel-radius: 18px; --panel-shadow: 0 0 24px rgba(46, 28, 69, .45);
+  --row-bg: #fffaf6; --row-border: #dcc6dc; --done-bg: #fbe3ee; --done-border: #a53277; --modal-bg: #fcf4ee;
+  --track-bg: #e6d5e4; --track-fill: #a53277; --stop-off: #9a8aa8; --stop-on: #4b3172;
+  --bg-color: #8a5698; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated sky (the blue kite-beast, dream airships, clouds, pink lightning, dice) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #2e1c45; }
+
+/* Hero: the logo's tall white letters, with the winged burning O */
+.hero h1 { font: 400 clamp(4rem, 17vw, 9.6rem)/1.15 'Bangers', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; -webkit-text-stroke: 9px #2e1c45; paint-order: stroke fill; }
+.hero .orb { display: inline-block; width: .82em; height: .82em; margin: 0 .02em; vertical-align: -.07em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 46C14 40 10 24 16 10C22 22 28 24 32 24C30 14 36 6 44 2C42 14 48 18 50 20C52 18 58 14 56 2C64 6 70 14 68 24C72 24 78 22 84 10C90 24 86 40 70 46Z' fill='%23d63a3a' stroke='%232e1c45' stroke-width='3'/%3E%3Cpath d='M2 58H30M6 70H32M14 82H36M98 58H70M94 70H68M86 82H64' stroke='%23e8a23a' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='62' r='27' fill='none' stroke='%232e1c45' stroke-width='19'/%3E%3Ccircle cx='50' cy='62' r='27' fill='none' stroke='white' stroke-width='13'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hero .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero .sub { display: inline-block; padding: 8px 24px; border-radius: 99px; background: #2e1c45; color: #fff; font: 800 .85rem var(--font-body); }
+.trail-head h2 { font-size: 1.9rem; }
+.trail-count { font-size: 2.2rem; }
+.stop .hex { font-family: var(--font-body); font-weight: 800; }
+.stop.on .hex { border-color: #f4cf4a; }
+
+/* Signature: a string of pennants across the top of the progress card */
+.trail-card { padding-top: 50px; }
+.trail-card::before { content: ''; position: absolute; left: 24px; right: 24px; top: 10px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26'%3E%3Cpath d='M0 3H120' stroke='%232e1c45' stroke-width='2'/%3E%3Cpath d='M5 3H35L20 24Z' fill='%23a53277'/%3E%3Cpath d='M45 3H75L60 24Z' fill='%232f8fd0'/%3E%3Cpath d='M85 3H115L100 24Z' fill='%23e8a23a'/%3E%3C/svg%3E") center / 120px 26px round no-repeat; background-repeat: round no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #4b3172; }
+.paper:nth-of-type(2) { --sect: #1f6fae; }
+.paper:nth-of-type(3) { --sect: #a53277; }
+.paper:nth-of-type(4) { --sect: #3f7a4a; }
+.paper:nth-of-type(5) { --sect: #b0482e; }
+.sign { padding: 10px 38px 6px; font-size: 1.7rem; letter-spacing: .08em; clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%, 18px 50%); }
+.sign .cnt { font-size: .85rem; }
+.row .num { font-family: var(--font-body); }
+.row .txt { font-weight: 600; }
+.row.session .txt b { font-size: 1.2rem; letter-spacing: .04em; }
+
+/* Done stamp: the winged flame */
+.status { transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M1 18H13M2 26H13M5 34H15M47 18H35M46 26H35M43 34H33' stroke='%23e8a23a' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 14C10 10 10 5 12 2C15 7 18 7 19 7C19 4 21 2 24 1C27 2 29 4 29 7C30 7 33 7 36 2C38 5 38 10 34 14Z' fill='%23d63a3a'/%3E%3Ccircle cx='24' cy='28' r='17' fill='%23a53277' stroke='%232e1c45' stroke-width='2'/%3E%3Cpath d='M16 28.5l5.5 5.5 10.5-12' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 12px; background: #2e1c45; color: #fcf4ee; }

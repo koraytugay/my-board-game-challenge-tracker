@@ -1,0 +1,148 @@
+{
+ "meta": {
+  "name": "Aerion",
+  "title": "Aerion",
+  "subtitle": "Shipwright of the Oniverse",
+  "progressTitle": "The Shipyard",
+  "unit": "challenges",
+  "footer": "Modes, difficulty levels and expansions from the Aerion rulebook (Shadi Torbey, art by Élise Plessis, Z-Man Games / inPatience). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "fleet",
+   "title": "Build the Fleet",
+   "kind": "list",
+   "blurb": "The base game: complete all six Ships before the cards run out.",
+   "items": [
+    {
+     "id": "base-solo",
+     "title": "Win the base game solo",
+     "source": "official"
+    },
+    {
+     "id": "base-two-players",
+     "title": "Win the base game with two players",
+     "source": "official"
+    },
+    {
+     "id": "pixies-return-1",
+     "title": "Win with 1 Pixie returned to the box (start with 2)",
+     "source": "official"
+    },
+    {
+     "id": "pixies-return-2",
+     "title": "Win with 2 Pixies returned to the box (start with 1)",
+     "source": "official"
+    },
+    {
+     "id": "pixies-return-3",
+     "title": "Win with all 3 Pixies returned to the box",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "expansions",
+   "title": "The Expansions",
+   "kind": "list",
+   "blurb": "Win with the expansion added, meeting its own victory condition too.",
+   "items": [
+    {
+     "id": "exp-flagship",
+     "title": "Win with The Flagship",
+     "source": "official"
+    },
+    {
+     "id": "exp-hourglasses",
+     "title": "Win with The Hourglasses",
+     "source": "official"
+    },
+    {
+     "id": "exp-stone-clouds",
+     "title": "Win with The Stone Clouds",
+     "source": "official"
+    },
+    {
+     "id": "exp-piers",
+     "title": "Win with The Piers",
+     "source": "official"
+    },
+    {
+     "id": "exp-eggs",
+     "title": "Win with the Hammer Bird Eggs",
+     "source": "official"
+    },
+    {
+     "id": "exp-hellkite",
+     "title": "Win with The Hellkite",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "harder",
+   "title": "Rougher Skies",
+   "kind": "list",
+   "blurb": "The rulebook’s harder variant of each expansion.",
+   "items": [
+    {
+     "id": "flagship-expand-factory",
+     "title": "Win The Flagship with Expand the Factory",
+     "source": "official"
+    },
+    {
+     "id": "hourglasses-short-on-time",
+     "title": "Win The Hourglasses with Short on Time",
+     "source": "official"
+    },
+    {
+     "id": "stone-clouds-flock",
+     "title": "Win The Stone Clouds with The Flock",
+     "source": "official"
+    },
+    {
+     "id": "stone-clouds-pinned-down",
+     "title": "Win The Stone Clouds with Pinned Down!",
+     "source": "official"
+    },
+    {
+     "id": "piers-no-debt",
+     "title": "Win The Piers with No Debt Policy",
+     "source": "official"
+    },
+    {
+     "id": "eggs-fragile-shells",
+     "title": "Win the Hammer Bird Eggs with Fragile Shells",
+     "source": "official"
+    },
+    {
+     "id": "hellkite-fortress",
+     "title": "Win The Hellkite with The Impregnable Fortress",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 4,
+   "name": "Apprentice"
+  },
+  {
+   "at": 7,
+   "name": "Rigger"
+  },
+  {
+   "at": 11,
+   "name": "Shipwright"
+  },
+  {
+   "at": 14,
+   "name": "Captain"
+  },
+  {
+   "at": 18,
+   "name": "Archont"
+  }
+ ]
+}
