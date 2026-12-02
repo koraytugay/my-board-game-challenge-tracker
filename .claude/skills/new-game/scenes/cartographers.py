@@ -31,15 +31,8 @@ for i in range(34):
 v.P('M0 925C300 890 560 960 860 935S1340 890 1600 925V1200H0Z','#b5a232')
 v.P('M0 975C280 940 540 1010 820 985S1300 945 1600 975V1200H0Z','#93892c')
 v.end()
-# the parchment map along the bottom
-TOP='M-20 950 L60 920 L180 934 L320 908 L470 924 L640 902 L800 920 L960 900 L1130 922 L1280 906 L1430 930 L1540 916 L1620 942'
-v.P(TOP+'V1220H-20Z',PAR,f"stroke='{LINE}' stroke-width='8' stroke-linejoin='round'")
-# the grid ends at the inner edge of the thick border (half its 8 px stroke)
-v.a(f"<clipPath id='m'><path d='{TOP}V1220H-20Z' transform='translate(0 5)'/></clipPath><g clip-path='url(#m)'>")
-for x in range(0,1620,60): v.P(f'M{x} 880V1200','none',"stroke='#b8935c' stroke-width='2'")
-for y in (960,1020,1080,1140): v.P(f'M0 {y}H1600','none',"stroke='#b8935c' stroke-width='2'")
-for x,y,f in [(480,1080,'#3c7a3f'),(540,1080,'#3c7a3f'),(540,1140,'#3c7a3f'),(660,1140,'#8f2c22'),(720,1140,'#8f2c22'),(720,1080,'#8f2c22'),(840,1080,'#2f72a4'),(900,1080,'#2f72a4'),(900,1140,'#2f72a4'),(1020,1140,'#c0903a'),(1080,1140,'#c0903a'),(1080,1080,'#c0903a'),(1200,1080,'#6a3a86')]:
-    y-=60
+# one terrain tile in a 60x60 grid square
+def tile(v,x,y,f):
     v.R(x+3,y+3,54,54,f,"rx='5'")
     cx,cy=x+30,y+30; w="stroke='#f4e6c4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'"
     if f=='#3c7a3f': v.C(cx,cy-6,11,'none',w); v.P(f'M{cx} {cy+5}v14','none',w)
@@ -48,6 +41,15 @@ for x,y,f in [(480,1080,'#3c7a3f'),(540,1080,'#3c7a3f'),(540,1140,'#3c7a3f'),(66
         for d in (-12,2,16): v.P(f'M{cx-18} {cy+d}q9 -9 18 0t18 0','none',w)
     elif f=='#c0903a': v.P(f'M{x+10} {y+34}l24 -24M{x+14} {y+50}l36 -36M{x+30} {y+52}l22 -22','none',w)
     else: v.P(f'M{cx-17} {cy-16}l9 8h16l9 -8q2 20 -8 28l-9 8 -9 -8q-10 -8 -8 -28Z','none',w)
+# the parchment map along the bottom
+TOP='M-20 950 L60 920 L180 934 L320 908 L470 924 L640 902 L800 920 L960 900 L1130 922 L1280 906 L1430 930 L1540 916 L1620 942'
+v.P(TOP+'V1220H-20Z',PAR,f"stroke='{LINE}' stroke-width='8' stroke-linejoin='round'")
+# the grid ends at the inner edge of the thick border (half its 8 px stroke)
+v.a(f"<clipPath id='m'><path d='{TOP}V1220H-20Z' transform='translate(0 5)'/></clipPath><g clip-path='url(#m)'>")
+for x in range(0,1620,60): v.P(f'M{x} 880V1200','none',"stroke='#b8935c' stroke-width='2'")
+for y in (960,1020,1080,1140): v.P(f'M0 {y}H1600','none',"stroke='#b8935c' stroke-width='2'")
+for x,y,f in [(480,1080,'#3c7a3f'),(540,1080,'#3c7a3f'),(540,1140,'#3c7a3f'),(660,1140,'#8f2c22'),(720,1140,'#8f2c22'),(720,1080,'#8f2c22'),(840,1080,'#2f72a4'),(900,1080,'#2f72a4'),(900,1140,'#2f72a4'),(1020,1140,'#c0903a'),(1080,1140,'#c0903a'),(1080,1080,'#c0903a'),(1200,1080,'#6a3a86')]:
+    tile(v,x,y-60,f)
 v.end()
 # ink pot and red quill, right edge
 v.g(f"transform='translate(1500 1080)' stroke='{INK}' stroke-width='5' stroke-linejoin='round'")
@@ -55,3 +57,14 @@ v.P('M-10 -40C-40 -150 -20 -260 70 -320C60 -230 60 -130 4 -40Z','#b0382e'); v.P(
 v.P('M-30 -170l26 10M-32 -120l22 4M58 -200l-34 22M46 -140l-30 18','none',"stroke='#6a1f1c' stroke-width='4'")
 v.P('M-84 80L-64 0H64L84 80Z','#6c7488'); v.P('M0 0H64L84 80H20Z','#535a70'); v.a("<ellipse cx='0' cy='-6' rx='48' ry='20' fill='#98a0b4'/><ellipse cx='0' cy='-8' rx='28' ry='10' fill='#1c1a2c'/>"); v.end()
 v.save('cartographers')
+# the tile clusters on the challenge panels: one 10x3 square view per panel, p1-p5
+# (two rows where the panel's blurb is one line)
+KEY=dict(F='#3c7a3f',V='#8f2c22',A='#c0903a',W='#2f72a4',M='#6a3a86')
+PANELS=[('..FFF...VV','.FFFF..VVV','...F....V.'),('AAA....MM.','.AAA..MMMM'),('.WWWW..FF.','WWWW.FFFF.'),('VVV.....AA','VVVV...AAA','.V......A.'),('WWW..FFFF.','.WWW..FFFF')]
+c=S('none'); c.o=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 900'>"]
+for n,rows in enumerate(PANELS):
+    c.a(f"<view id='p{n+1}' viewBox='0 {n*180} 600 180'/>")
+    for r,row in enumerate(rows):
+        for q,ch in enumerate(row):
+            if ch!='.': tile(c,q*60,n*180+r*60,KEY[ch])
+open(R_+'cartographers/clusters.svg','w').write(''.join(c.o)+'</svg>')
