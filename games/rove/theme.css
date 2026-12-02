@@ -29,7 +29,7 @@
 .planet { width: .74em; height: .74em; border-radius: 50%; margin: 0 .02em; border: 3px solid #f5d9df; background: linear-gradient(170deg, transparent 54%, #f5d9df 54% 60%, transparent 60% 70%, #f5d9df 70% 75%, transparent 75%), var(--rose); }
 .hero .sub { margin-top: 8px; font: 800 clamp(.8rem, 2.4vw, 1.15rem) 'Nunito Sans', sans-serif; letter-spacing: .14em; color: var(--plum); }
 
-.trail-card, .paper { padding: 28px 30px 32px; margin-bottom: 30px; }
+.trail-card, .paper { padding: 30px; margin-bottom: 30px; }
 .trail-head h2, .sign { margin: 0; font: 400 1.6rem 'Righteous', sans-serif; letter-spacing: .04em; color: var(--rose); text-transform: uppercase; }
 .trail-count { color: var(--plum); font-size: 1.8rem; }
 .trail-count small { font: 400 .95rem 'Nunito Sans', sans-serif; color: #7a6880; }
@@ -73,7 +73,7 @@
 
 footer { color: var(--plum-deep); position: relative; }
 footer::before { content: ''; position: absolute; inset: -6px -12px 28px; background: rgba(244, 206, 178, .7); border-radius: 10px; z-index: -1; }
-@media (max-width: 560px) { .trail-card, .paper { padding: 22px 16px 26px; } .stop .hex { width: 28px; height: 28px; border-width: 3px; font-size: .7rem; } .stop .lbl { display: none; } }
+@media (max-width: 560px) { .trail-card, .paper { padding: 24px 16px; } .stop .hex { width: 28px; height: 28px; border-width: 3px; font-size: .7rem; } .stop .lbl { display: none; } }
 .trail-card { padding-bottom: 70px; }
 .trail-head { margin-bottom: 40px; }
 @media (max-width: 560px) { .trail-card { padding-bottom: 40px; } }

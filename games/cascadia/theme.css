@@ -43,7 +43,7 @@ body { font-family: 'Lora', Georgia, serif; }
 /* Panels: parchment with an inner rim */
 .trail-card, .paper { outline: 3px solid var(--paper); outline-offset: -9px; }
 .paper { background-image: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .5), transparent 40%); }
-.sign { margin: -56px 0 8px -8px; background: var(--wood); color: #fdf6e8; font-weight: 700; letter-spacing: .08em; padding: 10px 24px; border-radius: 4px 12px 5px 14px; box-shadow: 0 5px 0 rgba(0, 0, 0, .22); transform: rotate(-1.4deg); }
+.sign { margin: 0 0 12px -8px; background: var(--wood); color: #fdf6e8; font-weight: 700; letter-spacing: .08em; padding: 10px 24px; border-radius: 4px 12px 5px 14px; box-shadow: 0 5px 0 rgba(0, 0, 0, .22); transform: rotate(-1.4deg); }
 .sign .cnt { font-weight: 400; opacity: .8; }
 .blurb { font-style: italic; }
 

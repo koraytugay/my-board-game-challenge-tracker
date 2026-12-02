@@ -37,7 +37,7 @@ body::before { background-image: url('bg.jpg'); inset: 0; }
 .paper:nth-of-type(1) { --sect: var(--q-orange); }
 .paper:nth-of-type(2) { --sect: var(--q-teal); }
 .paper:nth-of-type(3) { --sect: var(--q-pink); }
-.sign { margin: -58px 0 8px; padding: 4px 26px 6px; border-radius: 999px; font: 700 2.1rem 'Amatic SC', cursive; letter-spacing: .08em; }
+.sign { margin: 0 0 14px; padding: 4px 26px 6px; border-radius: 999px; font: 700 2.1rem 'Amatic SC', cursive; letter-spacing: .08em; }
 .sign .cnt { font: 800 .9rem 'Nunito', sans-serif; letter-spacing: .04em; }
 
 /* Scenario cards */
