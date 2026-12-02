@@ -28,11 +28,11 @@ window.GamePage = { async init(cfg) {
         </div>
         <div class="track"><div class="track-fill" id="fill"></div><div id="stops"></div></div>
       </section>
+      <main id="groups"></main>
       <section class="sessions-card" aria-label="Play sessions">
         <div class="trail-head"><h2>Sessions</h2><button type="button" class="btn" id="logSession">Log a session</button></div>
         <div id="sessionList" class="rows"></div>
       </section>
-      <main id="groups"></main>
       <footer>${esc(META.footer || '')}</footer>
     </div>
     <div id="toast" role="status"></div>`);
