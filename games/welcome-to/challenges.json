@@ -82,52 +82,52 @@
    "items": [
     {
      "id": "aaa-architect-1",
-     "title": "Beat AAA architect 1",
+     "title": "Beat Architect #1",
      "source": "official"
     },
     {
      "id": "aaa-architect-2",
-     "title": "Beat AAA architect 2",
+     "title": "Beat Architect #2",
      "source": "official"
     },
     {
      "id": "aaa-architect-3",
-     "title": "Beat AAA architect 3",
+     "title": "Beat Architect #3",
      "source": "official"
     },
     {
      "id": "aaa-architect-4",
-     "title": "Beat AAA architect 4",
+     "title": "Beat Architect #4",
      "source": "official"
     },
     {
      "id": "aaa-architect-5",
-     "title": "Beat AAA architect 5",
+     "title": "Beat Architect #5",
      "source": "official"
     },
     {
      "id": "aaa-architect-6",
-     "title": "Beat AAA architect 6",
+     "title": "Beat Architect #6",
      "source": "official"
     },
     {
      "id": "aaa-alex",
-     "title": "Beat AAA architect Alex",
+     "title": "Beat Alex",
      "source": "official"
     },
     {
      "id": "aaa-ann",
-     "title": "Beat AAA architect Ann",
+     "title": "Beat Ann",
      "source": "official"
     },
     {
      "id": "aaa-alan",
-     "title": "Beat AAA architect Alan",
+     "title": "Beat Alan",
      "source": "official"
     },
     {
      "id": "aaa-ben",
-     "title": "Beat AAA architect Ben",
+     "title": "Beat Ben",
      "source": "official"
     }
    ]
