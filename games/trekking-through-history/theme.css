@@ -1,0 +1,43 @@
+/* Trekking Through History. Palette from the box: cream, the logo's deep plum, brass, and the era colours
+   of the fan (orange, teal, rose, green, blue). Signature: clock-dial ticks on the progress card, tour-ticket
+   section labels with punched sides, and a brass pocket watch as the done stamp. */
+:root {
+  --font-head: 'Playfair Display', Georgia, serif; --font-body: 'Karla', system-ui, sans-serif;
+  --ink: #33224c; --ink-soft: #6a5c7c;
+  --accent: #3a2457; --on-accent: #fdf4d2; --bar-ink: #fff;
+  --panel: rgba(255, 249, 228, .97); --panel-border: 3px solid #a8802c; --panel-radius: 12px; --panel-shadow: 0 0 24px rgba(58, 36, 87, .35);
+  --row-bg: #fffdf3; --row-border: #e4d3a0; --done-bg: #fbeab2; --done-border: #a8802c; --modal-bg: #fff9e4;
+  --track-bg: #ecdfb4; --track-fill: #a8802c; --stop-off: #a99bb4; --stop-on: #3a2457;
+  --bg-color: #fdf4d2; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated fan of eras (balloon, biplane, Ferris wheel, pyramid, viking ship, motorcar,
+   the brass watch and three travellers) */
+body::before { background-image: url('bg.svg'); }
+.topbar .back, .topbar .btn.ghost { padding: 6px 14px; border-radius: 99px; background: #3a2457; color: #fdf4d2; }
+
+/* Hero: the logo's stacked plum lettering */
+.hero h1 { font: 900 clamp(2.9rem, 11vw, 6rem)/.95 'Playfair Display', serif; text-transform: uppercase; color: #3a2457; -webkit-text-stroke: 10px #fdf4d2; paint-order: stroke fill; }
+.hero h1 span { display: block; }
+.hero .t2 { font-size: .52em; letter-spacing: .14em; }
+.hero .sub { display: inline-block; margin-top: 16px; padding: 8px 24px; border-radius: 99px; background: #3a2457; color: #fdf4d2; font: 800 .85rem var(--font-body); }
+.stop .hex { font-family: var(--font-body); font-weight: 800; }
+.stop.on .hex { border-color: #e0b44c; }
+
+/* Signature: clock-dial ticks across the top of the progress card */
+.trail-card { padding-top: 44px; }
+.trail-card::before { content: ''; position: absolute; left: 24px; right: 24px; top: 12px; height: 16px; background: repeating-linear-gradient(90deg, #3a2457 0 3px, transparent 3px 60px) center top / 100% 16px no-repeat, repeating-linear-gradient(90deg, #a8802c 0 2px, transparent 2px 12px) center top / 100% 9px no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #3a2457; }
+.paper:nth-of-type(2) { --sect: #247a74; }
+.paper:nth-of-type(3) { --sect: #b23f57; }
+.paper:nth-of-type(4) { --sect: #2a6e9a; }
+.paper:nth-of-type(5) { --sect: #b2641f; }
+/* tour tickets: a half circle punched out of each side */
+.sign { padding: 11px 36px 9px; font-weight: 700; font-size: 1.35rem; background: radial-gradient(circle at 0 50%, transparent 11px, var(--sect) 11.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 11px, var(--sect) 11.5px) right / 51% 100% no-repeat; }
+.sign .cnt { font-size: .85rem; }
+.row .num { font-family: var(--font-head); }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a brass pocket watch */
+.status { transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='20' y='1' width='8' height='7' rx='2' fill='%23a8802c'/%3E%3Ccircle cx='24' cy='27' r='20' fill='%23e0b44c' stroke='%233a2457' stroke-width='2'/%3E%3Ccircle cx='24' cy='27' r='14.5' fill='%233a2457'/%3E%3Cpath d='M16.5 27.5l5.2 5.2 9.8-11.2' fill='none' stroke='%23fdf4d2' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #3a2457; color: #fdf4d2; }

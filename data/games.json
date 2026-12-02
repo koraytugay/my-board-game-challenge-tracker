@@ -167,5 +167,18 @@
       "#2f8fd0",
       "#e8a23a"
     ]
+  },
+  {
+    "slug": "trekking-through-history",
+    "name": "Trekking Through History",
+    "blurb": "Hop through time and keep your trek in order.",
+    "box": "games/trekking-through-history/box.jpg",
+    "total": 1,
+    "colors": [
+      "#a8802c",
+      "#3a2457",
+      "#247a74",
+      "#d4546c"
+    ]
   }
 ]
