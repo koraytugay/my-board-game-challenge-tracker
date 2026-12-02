@@ -5,7 +5,7 @@
   "subtitle": "Wayback Tours",
   "progressTitle": "Your Itinerary",
   "unit": "challenges",
-  "footer": "Time Warps from the Trekking Through History box (Charlie Bink, art by Eric Hibbeler, Underdog Games). Sign in to track your progress."
+  "footer": "Time Warps from the Trekking Through History box (Charlie Bink, art by Eric Hibbeler, Underdog Games); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -20,11 +20,73 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "score",
+   "title": "Final Scoring",
+   "kind": "list",
+   "blurb": "Check the score track and your Crystal Tank after the third day.",
+   "items": [
+    {
+     "id": "score-80",
+     "title": "Score 80 or more points in total",
+     "source": "custom"
+    },
+    {
+     "id": "score-100",
+     "title": "Score 100 or more points in total",
+     "source": "custom"
+    },
+    {
+     "id": "win-5-crystals-unspent",
+     "title": "Win with 5 or more Time Crystals unspent",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "journey",
+   "title": "The Journey",
+   "kind": "list",
+   "blurb": "Check your Treks and your last Itinerary at the end of the game.",
+   "items": [
+    {
+     "id": "trek-7-cards",
+     "title": "Finish with a Trek of 7 or more cards",
+     "source": "custom"
+    },
+    {
+     "id": "win-no-ancestors",
+     "title": "Win without any Ancestor cards",
+     "source": "custom"
+    },
+    {
+     "id": "day-3-itinerary-full",
+     "title": "Fill your whole Itinerary on Day III",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
    "at": 1,
+   "name": "Departure"
+  },
+  {
+   "at": 3,
+   "name": "Day I"
+  },
+  {
+   "at": 4,
+   "name": "Day II"
+  },
+  {
+   "at": 6,
+   "name": "Day III"
+  },
+  {
+   "at": 7,
    "name": "Home Again"
   }
  ]
