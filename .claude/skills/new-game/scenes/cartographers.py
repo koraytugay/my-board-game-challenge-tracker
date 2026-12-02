@@ -57,13 +57,12 @@ v.P('M-10 -40C-40 -150 -20 -260 70 -320C60 -230 60 -130 4 -40Z','#b0382e'); v.P(
 v.P('M-30 -170l26 10M-32 -120l22 4M58 -200l-34 22M46 -140l-30 18','none',"stroke='#6a1f1c' stroke-width='4'")
 v.P('M-84 80L-64 0H64L84 80Z','#6c7488'); v.P('M0 0H64L84 80H20Z','#535a70'); v.a("<ellipse cx='0' cy='-6' rx='48' ry='20' fill='#98a0b4'/><ellipse cx='0' cy='-8' rx='28' ry='10' fill='#1c1a2c'/>"); v.end()
 v.save('cartographers')
-# the tile clusters on the challenge panels: one 10x3 square view per panel, p1-p5
-# (two rows where the panel's blurb is one line)
+# the tile clusters on the challenge panels: one view per panel, p1-p5, 5 squares wide, 2 or 3 tall
 KEY=dict(F='#3c7a3f',V='#8f2c22',A='#c0903a',W='#2f72a4',M='#6a3a86')
-PANELS=[('..FFF...VV','.FFFF..VVV','...F....V.'),('AAA....MM.','.AAA..MMMM'),('.WWWW..FF.','WWWW.FFFF.'),('VVV.....AA','VVVV...AAA','.V......A.'),('WWW..FFFF.','.WWW..FFFF')]
-c=S('none'); c.o=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 900'>"]
+PANELS=[('.FFFF','FFFF.'),('.MM..','MMM..','.M...'),('WWWW.','.WWWW'),('VVV..','VVVVV'),('.AAA.','AAA..')]
+c=S('none'); c.o=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 900'>"]
 for n,rows in enumerate(PANELS):
-    c.a(f"<view id='p{n+1}' viewBox='0 {n*180} 600 180'/>")
+    c.a(f"<view id='p{n+1}' viewBox='0 {n*180} 300 {len(rows)*60}'/>")
     for r,row in enumerate(rows):
         for q,ch in enumerate(row):
             if ch!='.': tile(c,q*60,n*180+r*60,KEY[ch])

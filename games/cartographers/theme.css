@@ -27,16 +27,17 @@ body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
 /* Signature: the map frame, an inner line with a small square on each corner */
 .trail-card, .paper, .sessions-card { outline: 2px solid #1f4a66; outline-offset: -12px; }
 .paper::after, .trail-card::after, .sessions-card::after { content: ''; position: absolute; inset: 3px; pointer-events: none; --sq: linear-gradient(#1f4a66 0 0); background: var(--sq) left top, var(--sq) right top, var(--sq) left bottom, var(--sq) right bottom; background-size: 10px 10px; background-repeat: no-repeat; }
-/* Challenge panels are map-sheet grid paper inside the frame, with two terrain clusters at the top right
-   (clusters.svg, hidden where the text needs the room). 24 squares across; the last row may be cut by the frame. */
+/* Challenge panels are map-sheet grid paper inside the frame, 24 squares across, with one terrain cluster
+   each in free space (clusters.svg, hidden where the text needs the room). --cx: square it starts at,
+   --ch: its rows, --cy: its height, which also shifts the grid so the two stay aligned. */
 .paper { isolation: isolate; container-type: inline-size; }
-.paper::before { --sq: calc((100cqw + 46px) / 24); content: ''; position: absolute; inset: 9px; z-index: -1; background: var(--cl, none) right top / calc(var(--sq) * 10) calc(var(--sq) * 3) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M0 0H44V44H0Z' fill='none' stroke='%23e2cb98' stroke-width='.8'/%3E%3C/svg%3E") left top / var(--sq) var(--sq); }
+.paper::before { --sq: calc((100cqw + 46px) / 24); content: ''; position: absolute; inset: 9px; z-index: -1; background: var(--cl, none) left calc(var(--sq) * var(--cx, 0)) var(--cy, top 0px) / calc(var(--sq) * 5) calc(var(--sq) * var(--ch, 2)) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M0 0H44V44H0Z' fill='none' stroke='%23e2cb98' stroke-width='.8'/%3E%3C/svg%3E") left 0px var(--cy, top 0px) / var(--sq) var(--sq); }
 @media (min-width: 1140px) {
-  .paper:nth-of-type(1) { --cl: url('clusters.svg#p1'); }
-  .paper:nth-of-type(2) { --cl: url('clusters.svg#p2'); }
-  .paper:nth-of-type(3) { --cl: url('clusters.svg#p3'); }
-  .paper:nth-of-type(4) { --cl: url('clusters.svg#p4'); }
-  .paper:nth-of-type(5) { --cl: url('clusters.svg#p5'); }
+  .paper:nth-of-type(1) { --cl: url('clusters.svg#p1'); --cx: 12; --ch: 2; --cy: bottom 10px; }
+  .paper:nth-of-type(2) { --cl: url('clusters.svg#p2'); --cx: 18; --ch: 3; --cy: top 58px; }
+  .paper:nth-of-type(3) { --cl: url('clusters.svg#p3'); --cx: 13; --ch: 2; --cy: top 22px; }
+  .paper:nth-of-type(4) { --cl: url('clusters.svg#p4'); --cx: 15; --ch: 2; --cy: top 36px; }
+  .paper:nth-of-type(5) { --cl: url('clusters.svg#p5'); --cx: 14; --ch: 2; --cy: bottom 10px; }
 }
 /* Signature: the progress bar is a strip of map grid that fills with terrain tiles.
    --tiles is the challenge total (one tile each); change it when the total changes. */
