@@ -45,7 +45,7 @@ body {
 .game-card h2 { font-family: var(--font-head); margin: 0 0 4px; font-size: 1.7rem; color: var(--c2); }
 .game-card p { margin: 0 0 12px; min-height: 2.6em; }
 .meter { height: 12px; background: #0001; border-radius: 99px; overflow: hidden; }
-.meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--c1), var(--c3)); border-radius: 99px; transition: width .4s; }
+.meter i { display: block; height: 100%; background: var(--c1); border-radius: 99px; transition: width .4s; }
 .count { margin-top: 6px; font-weight: 700; font-size: .9rem; }
 .game-card.complete::after { content: "★"; position: absolute; top: 8px; right: 12px; font-size: 2rem; color: var(--accent-3); text-shadow: 0 2px 0 #0004; }
 
