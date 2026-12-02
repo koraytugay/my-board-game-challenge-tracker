@@ -5,7 +5,7 @@
   "subtitle": "Shipwright of the Oniverse",
   "progressTitle": "The Shipyard",
   "unit": "challenges",
-  "footer": "Modes, difficulty levels and expansions from the Aerion rulebook (Shadi Torbey, art by Élise Plessis, Z-Man Games / inPatience). Sign in to track your progress."
+  "footer": "Modes, difficulty levels and expansions from the Aerion rulebook (Shadi Torbey, art by Élise Plessis, Z-Man Games / inPatience); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -121,27 +121,73 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "thrifty",
+   "title": "Fair Winds",
+   "kind": "list",
+   "blurb": "Check what is left when your last Ship takes flight.",
+   "items": [
+    {
+     "id": "base-all-pixies-unspent",
+     "title": "Win the base game with all 3 Pixies unspent",
+     "source": "custom"
+    },
+    {
+     "id": "cards-left-10",
+     "title": "Win with 10 or more cards left in the decks and Display",
+     "source": "custom"
+    },
+    {
+     "id": "eggs-4-unused",
+     "title": "Win the Hammer Bird Eggs with 4 or more Eggs unused",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "storms",
+   "title": "Grand Voyages",
+   "kind": "list",
+   "blurb": "Expansions combined, meeting every victory condition of the ones you mix.",
+   "items": [
+    {
+     "id": "combo-two-expansions",
+     "title": "Win with two expansions combined",
+     "source": "custom"
+    },
+    {
+     "id": "combo-three-expansions",
+     "title": "Win with three expansions combined",
+     "source": "custom"
+    },
+    {
+     "id": "combo-all-six-expansions",
+     "title": "Win with all six expansions combined",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 4,
+   "at": 5,
    "name": "Apprentice"
   },
   {
-   "at": 7,
+   "at": 10,
    "name": "Rigger"
   },
   {
-   "at": 11,
+   "at": 14,
    "name": "Shipwright"
   },
   {
-   "at": 14,
+   "at": 19,
    "name": "Captain"
   },
   {
-   "at": 18,
+   "at": 24,
    "name": "Archont"
   }
  ]
