@@ -5,7 +5,7 @@
   "subtitle": "A Roll Player Tale",
   "progressTitle": "Mapping Nalos",
   "unit": "challenges",
-  "footer": "Solo titles and map sheets from the Cartographers rulebook (Jordy Adan, art by Lucas Ribeiro, Thunderworks Games). Sign in to track your progress."
+  "footer": "Solo titles and map sheets from the Cartographers rulebook (Jordy Adan, art by Lucas Ribeiro, Thunderworks Games); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -46,25 +46,71 @@
      "id": "solo-wastelands",
      "title": "Earn the title Apprentice Surveyor or better on the wastelands side (B)",
      "source": "official"
+    },
+    {
+     "id": "solo-wastelands-legendary",
+     "title": "Earn the title Legendary Cartographer on the wastelands side (B)",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "title": "The Finished Map",
+   "kind": "list",
+   "blurb": "Solo or with others. Check your map sheet at the end of the game.",
+   "items": [
+    {
+     "id": "all-five-mountains",
+     "title": "Surround all five mountains on the wilderness side (A)",
+     "source": "custom"
+    },
+    {
+     "id": "all-ruins-filled",
+     "title": "Fill every ruins space on your map",
+     "source": "custom"
+    },
+    {
+     "id": "no-empty-next-to-monster",
+     "title": "Finish with no empty space next to a monster space",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "reputation",
+   "title": "Reputation",
+   "kind": "list",
+   "blurb": "Solo or with others. Check the score boxes on your map sheet.",
+   "items": [
+    {
+     "id": "edict-20-in-a-season",
+     "title": "Score 20 or more stars from one edict in a single season",
+     "source": "custom"
+    },
+    {
+     "id": "score-100",
+     "title": "Score 100 or more stars in total",
+     "source": "custom"
     }
    ]
   }
  ],
  "trail": [
   {
-   "at": 1,
+   "at": 2,
    "name": "Spring"
   },
   {
-   "at": 2,
+   "at": 5,
    "name": "Summer"
   },
   {
-   "at": 4,
+   "at": 8,
    "name": "Fall"
   },
   {
-   "at": 5,
+   "at": 11,
    "name": "Winter"
   }
  ]
