@@ -7,9 +7,10 @@
   --panel: rgba(255, 255, 255, .95); --panel-border: 2px solid rgba(255, 255, 255, .9); --panel-radius: 14px; --panel-shadow: 0 8px 28px rgba(30, 8, 70, .3);
   --row-bg: #fbf8ff; --row-border: #d9cdee; --done-bg: #f0e6ff; --done-border: #5b2a9e; --modal-bg: #fbf8ff;
   --track-bg: #e4d9f5; --track-fill: linear-gradient(90deg, #2ea3df, #6cbf3f, #f08a3c, #e0509a); --stop-off: #fff; --stop-ink: #6a5a85; --stop-on: #5b2a9e;
-  --bg-color: #4a1d8f; --bg-pos: center bottom; --bg-blur: 5px; --bg-wash: linear-gradient(180deg, rgba(60, 20, 120, .55), rgba(100, 30, 120, .2));
+  --bg-color: #4b2189; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-body::before { background-image: url('bg.jpg'); }
+/* Background: an illustrated galaxy (flat banded planets, a rocket, the box's faint line icons) */
+body::before { background-image: url('bg.svg'); }
 .stop .hex { font-weight: 600; }
 .stop.on .hex { color: #fff; }
 
@@ -37,4 +38,4 @@ body::before { background-image: url('bg.jpg'); }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7a24a'/%3E%3Cstop offset='1' stop-color='%23e0509a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='rotate(-18 16 16)'%3E%3Cpath d='M1 16A15 5 0 0 1 31 16' fill='none' stroke='%23b58be6' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='url(%23g)'/%3E%3Cpath d='M1 16A15 5 0 0 0 31 16' fill='none' stroke='%23d9c2f5' stroke-width='2'/%3E%3C/g%3E%3Cpath d='M11.5 16.5l3.6 3.6 6-7.2' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-footer { color: #fff; }
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 14px; background: #2a0c4f; color: #fff; }

@@ -14,9 +14,10 @@
   --row-bg: #fffaf0; --row-border: #c0541d; --done-bg: #fdf2d4; --done-border: #6b2629; --modal-bg: #f1e9cf;
   --track-bg: #d6c6a0; --track-fill: repeating-linear-gradient(90deg, #c0541d 0 16px, #e07a2c 16px 32px); --stop-off: #988f7a; --stop-on: #f0b429;
   --cog: polygon(88.2% 38.1%, 99.3% 41.5%, 99.3% 58.5%, 88.2% 61.9%, 87.9% 62.8%, 94.9% 72.1%, 84.9% 85.8%, 73.9% 82.1%, 73.1% 82.7%, 73.3% 94.2%, 57.1% 99.5%, 50.5% 90.0%, 49.5% 90.0%, 42.9% 99.5%, 26.7% 94.2%, 26.9% 82.7%, 26.1% 82.1%, 15.1% 85.8%, 5.1% 72.1%, 12.1% 62.8%, 11.8% 61.9%, 0.7% 58.5%, 0.7% 41.5%, 11.8% 38.1%, 12.1% 37.2%, 5.1% 27.9%, 15.1% 14.2%, 26.1% 17.9%, 26.9% 17.3%, 26.7% 5.8%, 42.9% 0.5%, 49.5% 10.0%, 50.5% 10.0%, 57.1% 0.5%, 73.3% 5.8%, 73.1% 17.3%, 73.9% 17.9%, 84.9% 14.2%, 94.9% 27.9%, 87.9% 37.2%);
-  --bg-color: #f1e9cf; --bg-blur: 9px; --bg-wash: rgba(241, 233, 207, .72);
+  --bg-color: #ded8c8; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-body::before { background-image: url('box.jpg'); filter: blur(9px) saturate(1.1); }
+/* Background: an illustrated factory floor (the Devious Cog, gears, organ pipes, cables, belt, Robots) */
+body::before { background-image: url('bg.svg'); }
 
 .hero h1 { font: 400 clamp(2.8rem, 12vw, 7rem)/1 'Saira Stencil One', sans-serif; letter-spacing: .06em; color: #fffaf0; -webkit-text-stroke: 5px #6b2629; paint-order: stroke fill; }
 .hero .sub { display: inline-block; padding: 6px 22px; border-radius: 6px; background: #6b2629; color: #f1e9cf; font: 400 .95rem 'Saira Stencil One', sans-serif; }
@@ -50,3 +51,4 @@ body::before { background-image: url('box.jpg'); filter: blur(9px) saturate(1.1)
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5 10-11' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 72% no-repeat;
 }
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 6px; background: #6b2629; color: #f1e9cf; }

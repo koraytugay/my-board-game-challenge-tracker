@@ -7,10 +7,11 @@
   --panel: rgba(255, 250, 235, .96); --panel-border: 3px solid #274f73; --panel-radius: 16px; --panel-shadow: 0 0 22px rgba(59, 64, 84, .3);
   --row-bg: #fffdf5; --row-border: #e3d3a0; --done-bg: #fdf0bf; --done-border: #d08a2a; --modal-bg: #fffaeb;
   --track-bg: #e9dcb4; --track-fill: #e0a52c; --stop-off: #9c977f; --stop-on: #274f73;
-  --bg-color: #f4d76b; --bg-blur: 4px; --bg-wash: rgba(244, 215, 107, .25); --bg-pos: center;
+  --bg-color: #f6db6e; --bg-blur: 0px; --bg-wash: transparent; --bg-pos: center bottom;
   --hills: repeating-linear-gradient(90deg, #274f73 0 18px, #d0a654 18px 24px, #227ca4 24px 40px, #f4d155 40px 44px, #2c7a78 44px 60px, #a67550 60px 66px, #6f5775 66px 90px, #a67550 90px 96px, #2c7a78 96px 112px, #f4d155 112px 116px, #227ca4 116px 132px, #d0a654 132px 138px, #274f73 138px 156px);
 }
-body::before { background-image: url('box.jpg'); }
+/* Background: an illustrated sunrise valley (rays, mountains, tree hills, striped river, the blue lion) */
+body::before { background-image: url('bg.svg'); }
 
 /* Hero: the logo's white letters with the deep blue edge */
 .hero h1 {
