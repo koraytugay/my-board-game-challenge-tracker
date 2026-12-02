@@ -86,7 +86,7 @@ Signatures today: Cascadia (wood signs, parchment with an inner rim, hex stamp, 
 - Fonts via Google Fonts links in the page `<head>` (a display font and a body font that fit the game). Palette first: sample the box art, then build.
 
 ### Illustrated backgrounds (`bg.svg`): the owner's favourite look
-Unsurmountable and Welcome To... got hand-written flat SVG scenes and the owner loved them ("I LOVE IT"), then asked for more: Cyberion, Harmonies and Point Galaxy have them too. There is no image generator or external art involved: write a small throwaway Python script (in the scratchpad) that emits `games/<slug>/bg.svg`, view it, adjust, repeat. The SVG is the committed source; edit it or regenerate it.
+Unsurmountable and Welcome To... got hand-written flat SVG scenes and the owner loved them ("I LOVE IT"), then asked for more: Cyberion, Harmonies and Point Galaxy have them too. There is no image generator or external art involved: write a small throwaway Python script (in the scratchpad) that emits `games/<slug>/bg.svg`, view it, adjust, repeat. **The generator scripts are kept in `.claude/skills/new-game/scenes/<slug>.py`** (helpers in `lib.py`; they are drawing sources, not a build step). To change a scene, edit its script, run it, and commit script and `bg.svg` together; never hand-edit the one-line SVG. For a new game, start from the closest existing script.
 
 **When:** this is now the default for every game. After seeing them all, the owner loved every drawn scene, including the ones replacing good painted box art ("I LOVE ALL OF THEM"). Eleven games use `bg.svg`; ROVE has its own scene in `page.js`. `box.jpg` stays as the real art on the home card.
 
@@ -98,6 +98,18 @@ Unsurmountable and Welcome To... got hand-written flat SVG scenes and the owner 
 5. Theme: `body::before { background-image: url('bg.svg'); }` with `--bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;` (remove any extra `filter` on `body::before`). Delete an unused `bg.jpg`; keep `box.jpg` for the home card.
 6. **Give the footer a solid pill** (background + contrasting text) and check any other text that sits directly on the scene (top bar).
 7. Verify with screenshots of the SVG alone, the page at 1500x900, and a **tall full page** (1200x2300) so the footer is seen; also a narrow one (500x900). View every PNG.
+
+**Where things actually show** (viewBox units; learned by trial)
+- At 1500x900 only y from about 220 to 1200 is visible, and the panels hide roughly x 230-1370. A character meant to be seen must sit inside x 0-230 or 1370-1600, with its **face** there, not just its body (the elk, the Beast and the witches all had to be moved after the first screenshot).
+- The sky behind the title is about x 450-1150, y 220-480. The Sign in button is around x 1230-1320, y 240-280: no moon, sun, cloud or cables there.
+- Tall and phone-width windows show only the middle (about x 500-1100, zoomed in), so give the bottom middle something too.
+
+**Technique**
+- Layer order: flat sky, big soft circles or rays in near-sky colours, far shapes, mid shapes (repeat small trees or houses in a loop), ground bands as wavy paths, then characters in front.
+- Characters are simple shapes in a `<g transform>` function (`door()`, `witch()`, `house()`), reused with scale and flip. Use `random.seed(n)` so reruns give the same picture.
+- Volume comes from a second flat darker shape; patterns inside a shape use a `clipPath`.
+- **A broken SVG shows as a plain background colour with no error** (a repeated attribute such as two `fill`s did this). Run `xmllint --noout games/*/bg.svg`.
+- Your own judgement of "the painted box art is better" was wrong for this owner: draw the scene and let them compare before committing a replacement.
 
 ## 6. Challenge-writing agreement
 
