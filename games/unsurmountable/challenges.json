@@ -5,7 +5,7 @@
   "subtitle": "Solo Expeditions",
   "progressTitle": "The Ascent",
   "unit": "climbs",
-  "footer": "Difficulty levels from the Unsurmountable rules (Scott Almes, art by Christy Johnson, Button Shy). Sign in to track your progress."
+  "footer": "Difficulty levels from the Unsurmountable rules (Scott Almes, art by Christy Johnson, Button Shy); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -40,27 +40,91 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "helicopter",
+   "title": "No Rescue",
+   "kind": "list",
+   "blurb": "Reach the peak with the Rescue Helicopter card still unused.",
+   "items": [
+    {
+     "id": "no-helicopter",
+     "title": "Win without using the Rescue Helicopter",
+     "source": "custom"
+    },
+    {
+     "id": "no-helicopter-level-3",
+     "title": "Win at Level III or higher without the Rescue Helicopter",
+     "source": "custom"
+    },
+    {
+     "id": "no-helicopter-level-5",
+     "title": "Win at Level V without the Rescue Helicopter",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "supplies",
+   "title": "Travel Light",
+   "kind": "list",
+   "blurb": "Check the deck and the two face-up piles when the game ends.",
+   "items": [
+    {
+     "id": "card-left-in-deck",
+     "title": "Win with at least 1 card still in the deck",
+     "source": "custom"
+    },
+    {
+     "id": "three-or-fewer-discards",
+     "title": "Win with 3 or fewer cards in the discard pile",
+     "source": "custom"
+    },
+    {
+     "id": "nothing-removed",
+     "title": "Win with no cards removed from the game, Helicopter included",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "terrain",
+   "title": "On the Mountain",
+   "kind": "list",
+   "blurb": "Check your finished Mountain.",
+   "items": [
+    {
+     "id": "path-through-yeti",
+     "title": "Win with your path running through the Yeti card",
+     "source": "custom"
+    },
+    {
+     "id": "no-camp-cards",
+     "title": "Win with no Camp cards on the Mountain",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 1,
+   "at": 3,
    "name": "Trailhead"
   },
   {
-   "at": 2,
+   "at": 5,
    "name": "Foothills"
   },
   {
-   "at": 3,
+   "at": 8,
    "name": "Ridge"
   },
   {
-   "at": 4,
+   "at": 10,
    "name": "Cliffs"
   },
   {
-   "at": 5,
+   "at": 13,
    "name": "Summit"
   }
  ]
