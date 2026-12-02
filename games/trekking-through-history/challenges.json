@@ -5,9 +5,37 @@
   "subtitle": "Wayback Tours",
   "progressTitle": "Your Itinerary",
   "unit": "challenges",
-  "footer": "Time Warps from the Trekking Through History box (Charlie Bink, art by Eric Hibbeler, Underdog Games); the other challenges are custom. Sign in to track your progress."
+  "footer": "Time Warps and solo difficulty levels from the Trekking Through History box (Charlie Bink, art by Eric Hibbeler, Underdog Games); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
+  {
+   "id": "solo",
+   "title": "Solo Tour",
+   "kind": "list",
+   "blurb": "Outscore the Historian, the automated rival of solo mode.",
+   "items": [
+    {
+     "id": "solo-easy",
+     "title": "Beat the Historian on Easy",
+     "source": "official"
+    },
+    {
+     "id": "solo-medium",
+     "title": "Beat the Historian on Medium",
+     "source": "official"
+    },
+    {
+     "id": "solo-hard",
+     "title": "Beat the Historian on Hard",
+     "source": "official"
+    },
+    {
+     "id": "solo-extreme",
+     "title": "Beat the Historian on Extreme",
+     "source": "official"
+    }
+   ]
+  },
   {
    "id": "time-warps",
    "title": "Time Warps",
@@ -70,23 +98,23 @@
  ],
  "trail": [
   {
-   "at": 1,
+   "at": 2,
    "name": "Departure"
   },
   {
-   "at": 3,
+   "at": 4,
    "name": "Day I"
   },
   {
-   "at": 4,
+   "at": 7,
    "name": "Day II"
   },
   {
-   "at": 6,
+   "at": 9,
    "name": "Day III"
   },
   {
-   "at": 7,
+   "at": 11,
    "name": "Home Again"
   }
  ]
