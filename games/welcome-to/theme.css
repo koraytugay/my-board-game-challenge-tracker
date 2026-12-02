@@ -8,9 +8,10 @@
   --panel: rgba(252, 246, 230, .97); --panel-border: 4px solid #2f8f8d; --panel-radius: 14px; --panel-shadow: 0 10px 26px rgba(70, 50, 20, .25);
   --row-bg: #fffaf0; --row-border: #dccfa9; --done-bg: #fbe6d4; --done-border: #c8302e; --modal-bg: #fcf6e6;
   --track-bg: #e6dab8; --track-fill: #c8302e; --stop-off: #c9bb96; --stop-on: #c8302e;
-  --bg-color: #efe1bd; --bg-blur: 5px; --bg-wash: rgba(247, 238, 214, .72);
+  --bg-color: #f3e8c9; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-body::before { background-image: url('bg.jpg'); }
+/* Background: an illustrated 1950s street in the box's colours (houses, palms, picket fence, finned cars) */
+body::before { background-image: url('bg.svg'); }
 .bgc-modal { border-color: #2f8f8d; }
 .m-title { font-weight: 400; }
 .auth-dialog h2 { font-weight: 400; }
