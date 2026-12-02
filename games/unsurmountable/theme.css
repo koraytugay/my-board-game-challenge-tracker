@@ -1,0 +1,46 @@
+/* Unsurmountable. Palette from the box: snow, the logo's navy, the climber's orange jacket, tan rock
+   and pine green. Signature: a snowcapped ridge along the progress card, summit-shaped section labels,
+   and an orange tent as the done stamp. */
+:root {
+  --font-head: 'Amatic SC', sans-serif; --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --ink: #272f48; --ink-soft: #555e74;
+  --accent: #2e3652; --on-accent: #fff; --bar-ink: #272f48;
+  --panel: rgba(253, 254, 254, .96); --panel-border: 3px solid #2e3652; --panel-radius: 14px; --panel-shadow: 0 0 22px rgba(46, 54, 82, .25);
+  --row-bg: #f2f8f9; --row-border: #cbdade; --done-bg: #fde8d3; --done-border: #e57f2c; --modal-bg: #f7fbfc;
+  --track-bg: #d6e2e5; --track-fill: #ee8a35; --stop-off: #8b95a3; --stop-on: #2e3652;
+  --bg-color: #e5f0f2; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+  --ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cpath d='M0 30L30 4 46 18 60 10 74 18 90 4 120 30Z' fill='%232e3652'/%3E%3Cpath d='M30 4L39 12 34 11 30 15 26 11 21 12ZM90 4L99 12 94 11 90 15 86 11 81 12ZM60 10L67 14 63 14 60 17 57 14 53 14Z' fill='white'/%3E%3C/svg%3E");
+}
+/* Background: an illustrated slope in the box's style (snow peaks, pines, tan rocks, the navy path) */
+body::before { background-image: url('bg.svg'); }
+
+/* Hero: the box logo, a little peak above navy letters on a white sticker edge, underlined */
+.hero h1 { font: 700 clamp(2.9rem, 13.5vw, 8.2rem)/1 'Amatic SC', sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #2e3652; -webkit-text-stroke: 12px #fff; paint-order: stroke fill; }
+.hero h1::before { content: ''; display: block; width: 150px; height: 66px; margin: 0 auto -4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44'%3E%3Cpath d='M12 42L40 8 45 12 50 2 55 12 60 8 88 42Z' fill='%232e3652' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M50 6L59 20 54 18 50 25 46 18 41 20Z' fill='white'/%3E%3Cpath d='M4 44l5-12 5 12zM14 44l4-9 4 9zM78 44l4-9 4 9zM86 44l5-12 5 12z' fill='%232e3652'/%3E%3C/svg%3E") center / contain no-repeat; }
+.hero h1::after { content: ''; display: block; width: min(660px, 92%); height: 8px; margin: 10px auto 0; border-radius: 99px; background: #2e3652; box-shadow: 0 0 0 4px #fff; }
+.hero .sub { display: inline-block; margin-top: 18px; padding: 8px 24px 6px; border-radius: 99px; background: #2e3652; color: #fff; font: 700 .85rem var(--font-body); }
+.trail-head h2, .sessions-card .trail-head h2 { font-size: 2.2rem; }
+.trail-count { font-size: 2.4rem; }
+.stop .hex { font-family: var(--font-body); }
+.stop.on .hex { border-color: #ee8a35; }
+
+/* Signature: a snowcapped ridge along the top of the progress card */
+.trail-card { padding-top: 54px; }
+.trail-card::before { content: ''; position: absolute; left: 20px; right: 20px; top: 8px; height: 30px; background: var(--ridge) center bottom / 120px 30px round no-repeat; border-bottom: 3px solid #2e3652; }
+
+.paper:nth-of-type(1) { --sect: #2e3652; }
+.paper:nth-of-type(2) { --sect: #47685d; }
+.paper:nth-of-type(3) { --sect: #3d8291; }
+.paper:nth-of-type(4) { --sect: #a8652f; }
+.sign { padding: 8px 44px 5px; font-size: 1.9rem; clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 100%, 0 100%); }
+.sign .cnt { font-size: .9rem; }
+.row .num { font-family: var(--font-body); }
+.row .txt { font-weight: 600; }
+.row.session .txt b { font-size: 1.4rem; }
+
+/* Done stamp: the orange camp tent */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4L47 43H1Z' fill='%23ee8a35' stroke='%232e3652' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 30l6 6 11-13' fill='none' stroke='white' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #2e3652; color: #fff; }

@@ -141,5 +141,18 @@
       "#e8a72a",
       "#a12f38"
     ]
+  },
+  {
+    "slug": "unsurmountable",
+    "name": "Unsurmountable",
+    "blurb": "Shift the paths, mind the yeti, and make it to the peak.",
+    "box": "games/unsurmountable/box.jpg",
+    "total": 5,
+    "colors": [
+      "#ee8a35",
+      "#2e3652",
+      "#47685d",
+      "#3d8291"
+    ]
   }
 ]

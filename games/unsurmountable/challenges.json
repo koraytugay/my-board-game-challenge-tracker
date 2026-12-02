@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "name": "Unsurmountable",
+  "title": "Unsurmountable",
+  "subtitle": "Solo Expeditions",
+  "progressTitle": "The Ascent",
+  "unit": "climbs",
+  "footer": "Difficulty levels from the Unsurmountable rules (Scott Almes, art by Christy Johnson, Button Shy). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "levels",
+   "title": "Difficulty Levels",
+   "kind": "list",
+   "blurb": "Each level keeps every restriction of the levels below it. Check features and climbers on your finished Mountain.",
+   "items": [
+    {
+     "id": "level-1",
+     "title": "Win at Level I: fill the Mountain and trace a path to the peak",
+     "source": "official"
+    },
+    {
+     "id": "level-2",
+     "title": "Win at Level II: start with a Base Camp of 4 cards",
+     "source": "official"
+    },
+    {
+     "id": "level-3",
+     "title": "Win at Level III: no feature repeats within a row",
+     "source": "official"
+    },
+    {
+     "id": "level-4",
+     "title": "Win at Level IV: no feature repeats on an outer slope",
+     "source": "official"
+    },
+    {
+     "id": "level-5",
+     "title": "Win at Level V: fewer than 4 climbers along your path",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Trailhead"
+  },
+  {
+   "at": 2,
+   "name": "Foothills"
+  },
+  {
+   "at": 3,
+   "name": "Ridge"
+  },
+  {
+   "at": 4,
+   "name": "Cliffs"
+  },
+  {
+   "at": 5,
+   "name": "Summit"
+  }
+ ]
+}
