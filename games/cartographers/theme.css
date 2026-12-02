@@ -10,7 +10,7 @@
   --track-bg: #dcc294; --track-fill: #c8912a; --stop-off: #97806a; --stop-on: #1f4a66;
   --bg-color: #1f4a66; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
 }
-/* Background: dusk over Nalos (mountains, lake, castle, pines), a goblin and an ink pot on the map */
+/* Background: dusk over Nalos (mountains, lake, castle, pines), an ink pot and quill on the map */
 body::before { background-image: url('bg.svg'); }
 body { font-size: 1.12rem; font-variant-numeric: lining-nums; }
 .topbar .back, .topbar .btn.ghost { padding: 6px 14px; border-radius: 6px; background: #14344a; color: #fbefd2; }
