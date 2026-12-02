@@ -5,7 +5,7 @@
   "subtitle": "Protect Wildegrens",
   "progressTitle": "The Coven’s Path",
   "unit": "challenges",
-  "footer": "Trial settings and tales from the Witchcraft! rulebook and Tales of Wildegrens (David Thompson, Roger Tankersley & Trevor Benjamin, art by Albert Monteys, Salt & Pepper Games / 25th Century Games). Sign in to track your progress."
+  "footer": "Trial settings and tales from the Witchcraft! rulebook and Tales of Wildegrens (David Thompson, Roger Tankersley & Trevor Benjamin, art by Albert Monteys, Salt & Pepper Games / 25th Century Games); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -111,27 +111,60 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "strong-case",
+   "title": "A Strong Case",
+   "kind": "list",
+   "blurb": "The standard game, any setting: be found Innocent, then check the table.",
+   "items": [
+    {
+     "id": "innocent-no-lost-souls",
+     "title": "Innocent with no card in the Lost Souls pile",
+     "source": "custom"
+    },
+    {
+     "id": "innocent-no-failed-mission",
+     "title": "Innocent without failing a Mission",
+     "source": "custom"
+    },
+    {
+     "id": "innocent-all-nine-missions",
+     "title": "Innocent with all 9 Missions overcome",
+     "source": "custom"
+    },
+    {
+     "id": "innocent-persuasion-2-above",
+     "title": "Innocent with every Juror’s Persuasion at least 2 above their Conviction",
+     "source": "custom"
+    },
+    {
+     "id": "innocent-jail-5-witches",
+     "title": "Innocent with 5+ Witches in the Jail pile",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 3,
+   "at": 4,
    "name": "Unease"
   },
   {
-   "at": 6,
+   "at": 8,
    "name": "Concern"
   },
   {
-   "at": 10,
+   "at": 13,
    "name": "Terror"
   },
   {
-   "at": 13,
+   "at": 17,
    "name": "Trial"
   },
   {
-   "at": 16,
+   "at": 21,
    "name": "Innocent"
   }
  ]
