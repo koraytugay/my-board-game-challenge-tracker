@@ -5,7 +5,7 @@
   "subtitle": "★ Solo Architect Challenges ★",
   "progressTitle": "Your Perfect Home",
   "unit": "achievements",
-  "footer": "Solo rules and advanced City Plans from the Welcome To... rulebook (Blue Cocker Games / Deep Water Games; designed by Benoit Turpin)."
+  "footer": "Solo rules and advanced City Plans from the Welcome To... rulebook (Blue Cocker Games / Deep Water Games; designed by Benoit Turpin); AAA architects from the New Solo Game by Alexis Allard."
  },
  "groups": [
   {
@@ -73,27 +73,85 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "aaa",
+   "title": "Beat the AAA",
+   "kind": "list",
+   "blurb": "The New Solo Game: score more than the architect you chose. Lower numbers are easier.",
+   "items": [
+    {
+     "id": "aaa-architect-1",
+     "title": "Beat AAA architect 1",
+     "source": "official"
+    },
+    {
+     "id": "aaa-architect-2",
+     "title": "Beat AAA architect 2",
+     "source": "official"
+    },
+    {
+     "id": "aaa-architect-3",
+     "title": "Beat AAA architect 3",
+     "source": "official"
+    },
+    {
+     "id": "aaa-architect-4",
+     "title": "Beat AAA architect 4",
+     "source": "official"
+    },
+    {
+     "id": "aaa-architect-5",
+     "title": "Beat AAA architect 5",
+     "source": "official"
+    },
+    {
+     "id": "aaa-architect-6",
+     "title": "Beat AAA architect 6",
+     "source": "official"
+    },
+    {
+     "id": "aaa-alex",
+     "title": "Beat AAA architect Alex",
+     "source": "official"
+    },
+    {
+     "id": "aaa-ann",
+     "title": "Beat AAA architect Ann",
+     "source": "official"
+    },
+    {
+     "id": "aaa-alan",
+     "title": "Beat AAA architect Alan",
+     "source": "official"
+    },
+    {
+     "id": "aaa-ben",
+     "title": "Beat AAA architect Ben",
+     "source": "official"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 2,
+   "at": 4,
    "name": "Intern"
   },
   {
-   "at": 4,
+   "at": 8,
    "name": "Surveyor"
   },
   {
-   "at": 6,
+   "at": 12,
    "name": "Foreman"
   },
   {
-   "at": 8,
+   "at": 16,
    "name": "Architect"
   },
   {
-   "at": 10,
+   "at": 20,
    "name": "Best Architect"
   }
  ]
