@@ -1,9 +1,8 @@
 // Challenge detail dialog, shared by all game pages. Styled with CSS variables from the game's theme.
-// BGCModal.open({ title, kicker, detailHTML, entry, signedIn, photoKey: {slug, id} | null, onChange })
-//   entry: { done, date, note } or undefined; onChange(entry | null) is called on every change (null = nothing recorded).
-//   extraPhotoKeys: [{slug, id}] whose photos are shown view-only after the item's own (a challenge's sessions).
-//   Session mode (opts.session): label "Date played", no done toggle, a Delete button (opts.onDelete),
-//   and opts.beforePhoto() runs before an upload so the session row exists before its photos.
+// BGCModal.open({ title, kicker, detailHTML, entry, signedIn, photoKey: {slug, id} | null, onChange, onDelete, beforePhoto })
+//   Editing a play session: entry { date, note }; onChange(entry) on every change; Delete button calls onDelete();
+//   beforePhoto() runs before an upload so the session row exists before its photos.
+//   opts.readOnly (an achievement): no fields, no uploads, photos view-only; extraPhotoKeys adds more photo folders.
 // Signed-out visitors can use it too (data stays in the browser); they get a note and a sign-in button.
 (function () {
   const dlg = document.createElement("dialog");
@@ -14,7 +13,7 @@
     <div class="m-body">
       <div class="m-detail"></div>
       <div class="m-extra">
-        <label><span class="m-dlabel">Date completed</span><input type="date" class="m-date"></label>
+        <label>Date played<input type="date" class="m-date"></label>
         <label>Notes<textarea class="m-note" rows="4" placeholder="How did it go? Anything to remember…"></textarea></label>
       </div>
       <div class="m-photos" hidden>
@@ -23,7 +22,7 @@
         <label class="btn ghost m-add">Add photo<input type="file" accept="image/*" hidden></label>
         <p class="m-perr" role="alert"></p>
       </div>
-      <div class="m-foot"><button type="button" class="m-toggle"></button><button type="button" class="m-delete">Delete session</button><span class="m-saved" aria-live="polite"></span></div>
+      <div class="m-foot"><button type="button" class="m-delete">Delete session</button><span class="m-saved" aria-live="polite"></span></div>
       <div class="m-where"></div>
     </div>`;
   document.body.appendChild(dlg);
@@ -54,7 +53,7 @@
     if (e.key === "ArrowRight") lbShow(lbIdx + 1);
   });
 
-  let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0, extraKeys = [];
+  let cur = null, timer = null, dirty = false, photoKey = null, photoToken = 0, extraKeys = [], readOnly = false;
 
   async function loadPhotos() {
     const token = ++photoToken, key = photoKey;
@@ -62,24 +61,24 @@
     $(".m-perr").textContent = "";
     try {
       const own = await BGC.photoList(key.slug, key.id);
-      // Photos of linked sessions show after the challenge's own, view-only (removed from the session).
       const extra = (await Promise.all(extraKeys.map((k) => BGC.photoList(k.slug, k.id)))).flat();
       if (token !== photoToken) return;
-      const list = own.concat(extra.map((p) => ({ ...p, session: true })));
+      const list = own.concat(extra);
       const grid = $(".m-grid"); grid.innerHTML = "";
       list.forEach((p, idx) => {
         const f = document.createElement("figure");
-        f.innerHTML = '<button type="button" class="m-view" aria-label="View photo"><img alt="Challenge photo" loading="lazy"></button>' +
-          (p.session ? '<span class="m-from">Session</span>' : '<button type="button" class="m-rm" aria-label="Remove photo">×</button>');
+        f.innerHTML = '<button type="button" class="m-view" aria-label="View photo"><img alt="Photo" loading="lazy"></button>' +
+          (readOnly ? '' : '<button type="button" class="m-rm" aria-label="Remove photo">×</button>');
         f.querySelector("img").src = p.url;
         f.querySelector(".m-view").onclick = () => openLightbox(list, idx);
-        if (!p.session) f.querySelector(".m-rm").onclick = async () => {
+        if (!readOnly) f.querySelector(".m-rm").onclick = async () => {
           if (!confirm("Remove this photo?")) return;
           try { await BGC.photoRemove(p.path); loadPhotos(); } catch (e) { $(".m-perr").textContent = "Could not remove: " + e.message; }
         };
         grid.appendChild(f);
       });
-      $(".m-add").hidden = own.length >= BGCPhotos.MAX_PER_CHALLENGE;
+      $(".m-add").hidden = readOnly || own.length >= BGCPhotos.MAX_PER_CHALLENGE;
+      $(".m-photos").hidden = readOnly && !list.length;
     } catch (e) { if (token === photoToken) $(".m-perr").textContent = "Could not load photos: " + e.message; }
   }
 
@@ -99,34 +98,19 @@
   };
 
   function paint() {
-    const done = !!(cur.entry && cur.entry.done);
-    $(".m-toggle").textContent = done ? "✓ Done (click to undo)" : "Mark as done";
-    $(".m-toggle").classList.toggle("on", done);
-    $(".m-toggle").setAttribute("aria-pressed", done);
     $(".m-date").value = (cur.entry && cur.entry.date) || ""; $(".m-note").value = (cur.entry && cur.entry.note) || "";
   }
 
-  // Read the fields into an entry; null when there is nothing worth keeping.
-  function collect(done) {
-    const e = { done, date: $(".m-date").value, note: $(".m-note").value };
-    return e.done || e.date || e.note.trim() ? e : null;
-  }
+  const collect = () => ({ date: $(".m-date").value, note: $(".m-note").value });
   function emit(entry) {
     dirty = false; cur.entry = entry || undefined; cur.onChange(entry);
     $(".m-saved").textContent = "Saved";
   }
   function flush() {
     if (timer) { clearTimeout(timer); timer = null; }
-    if (cur && dirty) emit(collect(!!(cur.entry && cur.entry.done)));
+    if (cur && dirty) emit(collect());
   }
 
-  $(".m-toggle").onclick = () => {
-    if (timer) { clearTimeout(timer); timer = null; }
-    const becoming = !(cur.entry && cur.entry.done);
-    if (becoming && !$(".m-date").value) $(".m-date").value = BGCStore.today();
-    emit(collect(becoming));
-    paint();
-  };
   $(".m-date").onchange = () => { dirty = true; flush(); };
   $(".m-note").oninput = () => { dirty = true; $(".m-saved").textContent = ""; clearTimeout(timer); timer = setTimeout(flush, 700); };
   $(".m-note").onblur = () => { if (cur) flush(); };
@@ -144,8 +128,8 @@
     open(opts) {
       dirty = false;
       cur = { entry: opts.entry, onChange: opts.onChange, signedIn: !!opts.signedIn, beforePhoto: opts.beforePhoto, onDelete: opts.onDelete };
-      $(".m-toggle").hidden = !!opts.session; $(".m-delete").hidden = !opts.onDelete;
-      $(".m-dlabel").textContent = opts.session ? "Date played" : "Date completed";
+      readOnly = !!opts.readOnly;
+      $(".m-extra").hidden = readOnly; $(".m-delete").hidden = !opts.onDelete; $(".m-foot").hidden = readOnly;
       $(".m-kicker").textContent = opts.kicker || "";
       $(".m-title").textContent = opts.title;
       $(".m-detail").innerHTML = opts.detailHTML || "";

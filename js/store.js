@@ -1,47 +1,40 @@
 // Storage for game pages: the account (Supabase) when signed in, this browser's localStorage when not.
 // The two are separate: signing in does not copy browser data into the account.
+// Play sessions are the record: an achievement is done when a session lists it.
 (function () {
-  const key = (slug) => "bgc:" + slug;
-  const readLocal = (slug) => {
-    try { return JSON.parse(localStorage.getItem(key(slug)) || "{}"); } catch (e) { return {}; }
-  };
-  const writeLocal = (slug, obj) => {
-    try { localStorage.setItem(key(slug), JSON.stringify(obj)); } catch (e) { throw new Error("This browser would not let me save."); }
-  };
+  const sKey = (slug) => "bgc-sessions:" + slug;
+  const read = (k, empty) => { try { return JSON.parse(localStorage.getItem(k) || empty); } catch (e) { return JSON.parse(empty); } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { throw new Error("This browser would not let me save."); } };
+
+  // Browser sessions for a game. Achievements marked done before sessions existed (bgc:<slug>, kept as is)
+  // each become a session of their own the first time they are read.
+  function localSessions(slug) {
+    const list = read(sKey(slug), "[]");
+    const listed = new Set(list.flatMap((s) => s.ids));
+    const old = Object.entries(read("bgc:" + slug, "{}")).filter(([id, e]) => e && e.done && !listed.has(id));
+    if (old.length) {
+      old.forEach(([id, e]) => list.push({ id: crypto.randomUUID(), date: e.date || window.BGCStore.today(), note: e.note || "", ids: [id] }));
+      write(sKey(slug), list);
+    }
+    return list;
+  }
 
   window.BGCStore = {
     today() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     },
-    // -> Map challenge_id -> { done, date, note }
-    async load(slug, user) {
-      if (user) return BGC.entries(slug);
-      return new Map(Object.entries(readLocal(slug)));
-    },
-    // entry === null removes the row (nothing recorded for this challenge).
-    async save(slug, id, entry, user) {
-      if (user) return entry ? BGC.saveEntry(slug, id, entry) : BGC.removeEntry(slug, id);
-      const o = readLocal(slug);
-      if (entry) o[id] = entry; else delete o[id];
-      writeLocal(slug, o);
-    },
-    // Play sessions: [{ id, date, note, ids }]. Signed out they live under bgc-sessions:<slug>.
-    async sessions(slug, user) {
-      if (user) return BGC.sessions(slug);
-      try { return JSON.parse(localStorage.getItem("bgc-sessions:" + slug) || "[]"); } catch (e) { return []; }
-    },
+    // -> [{ id, date, note, ids }]
+    async sessions(slug, user) { return user ? BGC.sessions(slug) : localSessions(slug); },
     async saveSession(slug, s, user) {
       if (user) return BGC.saveSession(slug, s);
-      const list = (await this.sessions(slug, null)).filter((x) => x.id !== s.id).concat([s]);
-      try { localStorage.setItem("bgc-sessions:" + slug, JSON.stringify(list)); } catch (e) { throw new Error("This browser would not let me save."); }
+      write(sKey(slug), localSessions(slug).filter((x) => x.id !== s.id).concat([s]));
     },
     async removeSession(slug, id, user) {
       if (user) return BGC.removeSession(slug, id);
-      const list = (await this.sessions(slug, null)).filter((x) => x.id !== id);
-      localStorage.setItem("bgc-sessions:" + slug, JSON.stringify(list));
+      write(sKey(slug), localSessions(slug).filter((x) => x.id !== id));
     },
-    // Ids of challenges marked done in this browser (for the home page when signed out).
-    localDoneIds(slug) { return Object.entries(readLocal(slug)).filter(([, e]) => e && e.done).map(([id]) => id); },
+    // Ids of achievements done in this browser (for the home page when signed out).
+    localDoneIds(slug) { return [...new Set(localSessions(slug).flatMap((s) => s.ids))]; },
   };
 })();

@@ -27,9 +27,6 @@
 .m-close { border: 0; background: transparent; color: inherit; font-size: 2rem; line-height: 1; cursor: pointer; padding: 0 4px; }
 .m-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
 .m-detail:empty { display: none; }
-.m-toggle { align-self: flex-start; font: 700 1rem var(--font-body, inherit); padding: 10px 22px; border-radius: 999px; cursor: pointer;
-  border: 2.5px solid var(--done, #43c59e); background: transparent; color: var(--done, #43c59e); }
-.m-toggle.on { background: var(--done, #43c59e); color: #fff; }
 .m-extra { display: flex; flex-direction: column; gap: 12px; }
 .m-extra[hidden], .m-hint[hidden] { display: none; }
 .m-extra label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: .9rem; }
@@ -51,8 +48,11 @@
 .s-item input { flex: none; width: 18px; height: 18px; accent-color: var(--done, #43c59e); }
 .s-item small { margin-left: auto; padding-left: 8px; white-space: nowrap; opacity: .65; }
 .m-delete { margin-left: auto; font: 700 .9rem var(--font-body, inherit); padding: 8px 16px; border-radius: 999px; cursor: pointer; border: 2px solid #c0213a; background: transparent; color: #c0213a; }
-.m-delete[hidden], .m-toggle[hidden] { display: none; }
-.m-linked { font-size: .9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.m-delete[hidden] { display: none; }
+.m-linked { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.m-linked li { display: flex; align-items: baseline; gap: 10px; }
+.m-linked span { white-space: pre-wrap; }
+.m-todo { margin: 0 0 12px; }
 .m-link { font: 700 .9rem var(--font-body, inherit); padding: 4px 12px; border-radius: 999px; cursor: pointer; border: 2px solid var(--done, #43c59e); background: transparent; color: inherit; }
 
 /* photos */
@@ -64,7 +64,6 @@
 .m-grid figure { position: relative; margin: 0; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #0001; }
 .m-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .m-rm { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0; }
-.m-from { position: absolute; left: 4px; bottom: 4px; padding: 2px 8px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; }
 .m-add { cursor: pointer; }
 .m-add.busy { opacity: .6; pointer-events: none; }
 .m-perr { margin: 0; color: #c0213a; font-weight: 700; font-size: .85rem; }

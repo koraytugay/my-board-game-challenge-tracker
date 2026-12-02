@@ -34,29 +34,16 @@
     onAuthChange(cb) {
       sb.auth.onAuthStateChange(() => window.BGC.user().then(cb));
     },
-    // Map game_slug -> Set(challenge_id) for the signed-in user (used for home page counts).
+    // Map game_slug -> Set(challenge_id) done (listed in a session) for the signed-in user (home page counts).
     async completions() {
-      const { data, error } = await sb.from("bgc_completions").select("game_slug, challenge_id").eq("done", true);
+      const { data, error } = await sb.from("bgc_sessions").select("game_slug, challenge_ids");
       if (error) throw error;
       const map = new Map();
       (data || []).forEach((r) => {
         if (!map.has(r.game_slug)) map.set(r.game_slug, new Set());
-        map.get(r.game_slug).add(r.challenge_id);
+        (r.challenge_ids || []).forEach((id) => map.get(r.game_slug).add(id));
       });
       return map;
-    },
-    // Map challenge_id -> { date, note } for one game.
-    async entries(gameSlug) {
-      const { data, error } = await sb.from("bgc_completions")
-        .select("challenge_id, done, completed_on, note").eq("game_slug", gameSlug);
-      if (error) throw error;
-      return new Map((data || []).map((r) => [r.challenge_id, { done: r.done, date: r.completed_on || "", note: r.note }]));
-    },
-    async saveEntry(gameSlug, challengeId, entry) {
-      const { error } = await sb.from("bgc_completions").upsert(
-        { game_slug: gameSlug, challenge_id: challengeId, done: !!entry.done, completed_on: entry.date || null, note: entry.note || "" },
-        { onConflict: "user_id,game_slug,challenge_id" });
-      if (error) throw error;
     },
     // ---- photos (private bucket, folder per user/game/challenge) ----
     async photoList(gameSlug, challengeId) {
@@ -99,11 +86,6 @@
         if (error) throw error;
       }
       const { error } = await sb.from("bgc_sessions").delete().eq("id", id);
-      if (error) throw error;
-    },
-    async removeEntry(gameSlug, challengeId) {
-      const { error } = await sb.from("bgc_completions").delete()
-        .eq("game_slug", gameSlug).eq("challenge_id", challengeId);
       if (error) throw error;
     },
   };

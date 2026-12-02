@@ -4,10 +4,9 @@ window.GamePage = { async init(cfg) {
   const counted = new Set(DATA.groups.filter(g => g.counts !== false).flatMap(g => g.items.map(i => i.id)));
   const TOTAL = Math.max(...DATA.trail.map(s => s.at));
   const byId = new Map();
-  let entries = new Map();   // id -> { done, date, note }
-  const isDone = id => !!(entries.get(id) && entries.get(id).done);
   let user = null;
-  let sessions = [];          // [{ id, date, note, ids }]
+  let sessions = [];          // [{ id, date, note, ids }]; an achievement is done when a session lists it
+  const isDone = id => sessions.some(s => s.ids.includes(id));
   let sessionsError = '';
 
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
@@ -62,22 +61,6 @@ window.GamePage = { async init(cfg) {
     return r;
   }
 
-  function persist(id, entry) {
-    const before = entries.get(id);
-    if (entry) entries.set(id, entry); else entries.delete(id);
-    sync();
-    BGCStore.save(SLUG, id, entry, user).catch(err => {
-      if (before) entries.set(id, before); else entries.delete(id);
-      sync(); toast('Could not save: ' + (err.message || err));
-    });
-    // Sessions only list done achievements: undoing one takes it out of every session that lists it.
-    if (!(entry && entry.done)) sessions.filter(x => x.ids.includes(id)).forEach(x => {
-      x.ids = x.ids.filter(k => k !== id);
-      BGCStore.saveSession(SLUG, x, user).catch(err => toast('Could not update the session: ' + (err.message || err)));
-      drawSessions();
-    });
-  }
-
   const fmtDate = d => d ? new Date(d + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : 'No date';
   const byDate = () => [...sessions].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
@@ -95,65 +78,65 @@ window.GamePage = { async init(cfg) {
     });
   }
 
-  // One date, note and photo set for a play session; ticking a challenge here marks it done on the session's date.
+  // One date, note and photo set for a play session. Ticking an achievement here is the only way to mark it done;
+  // deleting the session un-does what no other session lists.
   function openSession(s) {
     let saved = sessions.some(x => x.id === s.id);
     // shortcut: writes are not rolled back on failure, only reported; add rollback if saves start failing in practice.
     const save = () => {
       if (!saved) { saved = true; sessions.push(s); }
-      drawSessions();
+      drawSessions(); sync();
       return BGCStore.saveSession(SLUG, s, user).catch(err => toast('Could not save the session: ' + (err.message || err)));
     };
+    if (!saved && s.ids.length) save();   // opened from an achievement with it ticked: keep it even if nothing else changes
     const pick = DATA.groups.map(g => `<fieldset class="s-group"><legend>${esc(g.title)}</legend>${g.items.map(it =>
-      `<label class="s-item"><input type="checkbox" value="${esc(it.id)}"${s.ids.includes(it.id) ? ' checked' : ''}><span>${esc(it.title)}</span>${isDone(it.id) && !s.ids.includes(it.id) ? '<small>already done</small>' : ''}</label>`).join('')}</fieldset>`).join('');
+      `<label class="s-item"><input type="checkbox" value="${esc(it.id)}"${s.ids.includes(it.id) ? ' checked' : ''}><span>${esc(it.title)}</span>${isDone(it.id) && !s.ids.includes(it.id) ? '<small>done before</small>' : ''}</label>`).join('')}</fieldset>`).join('');
     BGCModal.open({
-      session: true,
       kicker: 'Play session',
       title: saved ? fmtDate(s.date) : 'New session',
       detailHTML: `<div class="s-pick"><div class="m-label">Achievements from this session</div>${pick}</div>`,
-      entry: { done: false, date: s.date, note: s.note },
+      entry: { date: s.date, note: s.note },
       signedIn: !!user,
       photoKey: { slug: SLUG, id: 'session-' + s.id },
       beforePhoto: () => saved ? null : save(),
       onDelete: async () => {
         if (!saved) return true;
-        if (!confirm('Delete this session and its photos? Its achievements stay marked done.')) return false;
+        if (!confirm('Delete this session and its photos? Achievements it ticked are no longer done, unless another session ticked them too.')) return false;
         try { await BGCStore.removeSession(SLUG, s.id, user); } catch (e) { toast('Could not delete: ' + (e.message || e)); return false; }
-        sessions = sessions.filter(x => x.id !== s.id); drawSessions(); return true;
+        sessions = sessions.filter(x => x.id !== s.id); drawSessions(); sync(); return true;
       },
-      onChange: e => {
-        const old = s.date;
-        s.date = (e && e.date) || BGCStore.today(); s.note = (e && e.note) || '';
-        // Move the dates of achievements this session marked, so they follow the session.
-        if (old !== s.date) s.ids.forEach(id => { const c = entries.get(id); if (c && c.done && c.date === old) persist(id, { ...c, date: s.date }); });
-        save();
-      },
+      onChange: e => { s.date = e.date || BGCStore.today(); s.note = e.note; save(); },
     });
     document.querySelectorAll('.bgc-modal .s-item input').forEach(cb => cb.onchange = () => {
       const id = cb.value;
       s.ids = cb.checked ? [...s.ids, id] : s.ids.filter(x => x !== id);
-      if (cb.checked && !isDone(id)) { const c = entries.get(id) || {}; persist(id, { done: true, date: s.date, note: c.note || '' }); }
       save();
     });
   }
-  document.getElementById('logSession').onclick = () => openSession({ id: crypto.randomUUID(), date: BGCStore.today(), note: '', ids: [] });
+  const newSession = ids => ({ id: crypto.randomUUID(), date: BGCStore.today(), note: '', ids });
+  document.getElementById('logSession').onclick = () => openSession(newSession([]));
 
+  // Read-only: an achievement shows the sessions that ticked it (date, notes) and their photos.
   function openItem(group, item, i) {
     const linked = byDate().filter(s => s.ids.includes(item.id));
+    const list = linked.map(s => `<li><button type="button" class="m-link" data-sid="${s.id}">${esc(fmtDate(s.date))}</button>${s.note.trim() ? `<span>${esc(s.note)}</span>` : ''}</li>`).join('');
     BGCModal.open({
+      readOnly: true,
       kicker: group.title,
       title: item.title,
       detailHTML: (isCards(group) ? `<div class="m-card">${cfg.detail(item)}</div>` : '') +
-        (linked.length ? `<div class="m-linked">Logged in session: ${linked.map(s => `<button type="button" class="m-link" data-sid="${s.id}">${esc(fmtDate(s.date))}</button>`).join(' ')}</div>` : ''),
-      entry: entries.get(item.id),
+        (linked.length ? `<div class="m-label">Done in ${linked.length > 1 ? 'sessions' : 'session'}</div><ul class="m-linked">${list}</ul>`
+          : '<p class="m-todo">Not done yet. Log a session to tick it.</p><button type="button" class="btn m-log">Log a session with this</button>'),
       signedIn: !!user,
-      photoKey: { slug: SLUG, id: item.id },
+      // Photos added to the achievement itself before sessions existed are shown too.
+      photoKey: linked.length ? { slug: SLUG, id: item.id } : null,
       extraPhotoKeys: linked.map(s => ({ slug: SLUG, id: 'session-' + s.id })),
-      onChange: e => persist(item.id, e),
     });
     document.querySelectorAll('.bgc-modal .m-link').forEach(b => b.onclick = () => {
       BGCModal.close(); openSession(sessions.find(s => s.id === b.dataset.sid));
     });
+    const log = document.querySelector('.bgc-modal .m-log');
+    if (log) log.onclick = () => { BGCModal.close(); openSession(newSession([item.id])); };
   }
 
   function bind(node, group, item, i) {
@@ -192,7 +175,7 @@ window.GamePage = { async init(cfg) {
       const k = g.items.filter(i => isDone(i.id)).length;
       document.querySelector(`[data-cnt="${g.id}"]`).textContent = `${k} / ${g.items.length}`;
     });
-    const n = [...entries.keys()].filter(id => isDone(id) && counted.has(id)).length;
+    const n = [...counted].filter(isDone).length;
     document.getElementById('doneCount').textContent = n;
     document.getElementById('totalCount').textContent = TOTAL;
     const fill = document.getElementById('fill');
@@ -205,7 +188,6 @@ window.GamePage = { async init(cfg) {
   async function refresh(u) {
     user = u; renderAccount(u);
     if (BGCModal.isOpen()) return;   // don't pull the data out from under an open dialog
-    try { entries = await BGCStore.load(SLUG, u); } catch (e) { entries = new Map(); toast('Could not load your progress: ' + e.message); }
     try { sessions = await BGCStore.sessions(SLUG, u); sessionsError = ''; } catch (e) { sessions = []; sessionsError = 'Could not load your sessions: ' + e.message; }
     sync(); drawSessions();
   }
