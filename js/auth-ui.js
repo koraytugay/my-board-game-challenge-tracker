@@ -55,11 +55,11 @@
     } else slot.querySelector("#in").onclick = () => openAuth("in");
   }
   window.renderAccount = render;
-  // Viewing someone's public profile: say whose it is, and link back to your own progress (same page, no ?profile).
+  // Viewing someone's public profile: say whose it is.
   window.renderProfile = (name) => {
     const slot = document.getElementById("account");
     if (!slot) return;
-    slot.innerHTML = `<span class="who">Viewing <b></b></span> <a class="btn ghost" href="${location.pathname}">My progress</a>`;
+    slot.innerHTML = `<span class="who">Viewing <b></b></span>`;
     slot.querySelector("b").textContent = name;
   };
 })();
