@@ -1,0 +1,42 @@
+/* Project L. Palette from the box: black, the extruded L's cyan face and deep-blue side, white pixel lettering,
+   plus the piece colours (yellow, green, orange, violet) used on the labels.
+   Signature: wide-spaced pixel title with a solid extruded "L", a row of polyomino pieces on the progress card,
+   section labels ringed in deep blue, and an extruded L-piece done stamp. */
+:root {
+  --font-head: 'Silkscreen', monospace; --font-body: 'Chakra Petch', system-ui, sans-serif;
+  --ink: #e8f4fa; --ink-soft: #93b4c4;
+  --accent: #0f8ab5; --on-accent: #fff; --bar-ink: #e8f4fa;
+  --panel: #0d1720; --panel-border: 2px solid #0f8ab5; --panel-radius: 4px; --panel-shadow: 0 0 0 6px #03344a;
+  --row-bg: #111f2b; --row-border: #1f3a4d; --done-bg: #0f3346; --done-border: #5cc8ee; --modal-bg: #0d1720;
+  --track-bg: #1b2c39; --track-fill: #0f8ab5; --stop-off: #3a5568; --stop-on: #5cc8ee;
+  --bg-color: #000309; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated workbench of extruded polyomino pieces and white and black puzzle cards */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #0f8ab5; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 2px; background: #0d1720; color: #e8f4fa; border: 2px solid #0f8ab5; }
+
+/* Hero: wide pixel letters like the box, the L as a solid extruded block */
+.hero h1 { font: 400 clamp(1.8rem, 7vw, 4rem)/1.1 'Silkscreen', monospace; letter-spacing: .5em; margin-right: -.5em; color: #fff; }
+.hero .sub { color: #93b4c4; letter-spacing: .3em; text-transform: uppercase; font: 600 .95rem var(--font-body); }
+
+/* Signature: the pieces, level 1 to 4, along the top of the progress card */
+.trail-card { padding-top: 58px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 14px; width: 300px; max-width: calc(100% - 40px); height: 32px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='32'%3E%3Cg stroke='%23000309' stroke-width='1.5'%3E%3Crect x='8' y='16' width='14' height='14' fill='%23f2c230'/%3E%3Cpath d='M44 16h28v14H44Z' fill='%2342b96a'/%3E%3Cpath d='M94 2h14v28H94Zm14 14h14v14h-14Z' fill='%23f08a2c'/%3E%3Cpath d='M144 16h56v14h-56Z' fill='%230f8ab5'/%3E%3Cpath d='M222 2h14v28h28v-14h-14V2Z' fill='%239b6ee0'/%3E%3Cpath d='M272 2h14v14h14v14h-28Z' fill='%23e04a5a'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #0f8ab5; }
+.paper:nth-of-type(2) { --sect: #f08a2c; }
+.paper:nth-of-type(3) { --sect: #42b96a; }
+.sign { border: 0; border-radius: 0; box-shadow: 0 0 0 4px #03344a; padding: 8px 24px; font-size: 1.2rem; letter-spacing: .08em; }
+.row { border-radius: 2px; }
+.row .num { font-family: var(--font-head); color: #5cc8ee; }
+.row .txt { font-weight: 500; }
+
+/* Done stamp: an extruded L-piece with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 4h12v26h20v14H10Z' fill='%2303344a' transform='translate(3 3)'/%3E%3Cpath d='M10 4h12v26h20v14H10Z' fill='%230f8ab5' stroke='%235cc8ee' stroke-width='1.5'/%3E%3Cpath d='M14 34l5 5 10-10' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 2px; background: #0d1720; color: #93b4c4; border: 2px solid #0f8ab5; }
+.hero h1 .ell { color: #0f8ab5; }

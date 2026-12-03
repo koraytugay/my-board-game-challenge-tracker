@@ -258,5 +258,18 @@
       "#8fd3d3",
       "#e8338a"
     ]
+  },
+  {
+    "slug": "project-l",
+    "name": "Project L",
+    "blurb": "Fill the puzzles, grow your pieces, outpace the mastermind.",
+    "box": "games/project-l/box.jpg",
+    "total": 8,
+    "colors": [
+      "#0f8ab5",
+      "#0b1620",
+      "#5cc8ee",
+      "#f2c230"
+    ]
   }
 ]

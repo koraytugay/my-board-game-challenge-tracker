@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "name": "Project L",
+  "title": "Project L",
+  "subtitle": "Solo variant",
+  "progressTitle": "Pieces in Place",
+  "unit": "achievements",
+  "footer": "Difficulty levels from the Project L solo variant (Michal Mikeš, Jan Soukal & Adam Španěl, Boardcubator); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "The Artificial Mastermind",
+   "kind": "list",
+   "blurb": "Solo variant: the opponent starts with 6, 3 or 0 pieces in its supply. Ties go to the opponent.",
+   "items": [
+    {
+     "id": "beat-standard",
+     "title": "Beat the opponent on Standard (6 pieces)",
+     "source": "official"
+    },
+    {
+     "id": "beat-challenging",
+     "title": "Beat the opponent on Challenging (3 pieces)",
+     "source": "official"
+    },
+    {
+     "id": "beat-unbeatable",
+     "title": "Beat the opponent on Unbeatable (0 pieces)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Clean Solutions",
+   "kind": "list",
+   "blurb": "Read them off your victory point pile and supply at the end.",
+   "items": [
+    {
+     "id": "standard-by-10",
+     "title": "Beat Standard by 10+ points",
+     "source": "custom"
+    },
+    {
+     "id": "challenging-no-finishing",
+     "title": "Beat Challenging without a Finishing Touch",
+     "source": "custom"
+    },
+    {
+     "id": "challenging-nothing-unfinished",
+     "title": "Beat Challenging with no unfinished puzzle left in front of you",
+     "source": "custom"
+    },
+    {
+     "id": "four-black",
+     "title": "Complete 4+ black puzzles in a winning game",
+     "source": "custom"
+    },
+    {
+     "id": "ten-puzzles",
+     "title": "Complete 10+ puzzles in a winning game",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Level 1"
+  },
+  {
+   "at": 3,
+   "name": "Level 2"
+  },
+  {
+   "at": 5,
+   "name": "Level 3"
+  },
+  {
+   "at": 6,
+   "name": "Level 4"
+  },
+  {
+   "at": 8,
+   "name": "Master"
+  }
+ ]
+}
