@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "name": "Point City",
+  "title": "Point City",
+  "subtitle": "Solo against the AI",
+  "progressTitle": "City Limits",
+  "unit": "achievements",
+  "footer": "The AI levels from the Point City solo rules (Molly Johnson, Robert Melvin & Shawn Stankewich, art by Dylan Mangini, Flatout Games / AEG); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "ai",
+   "title": "Beat the AI Opponent",
+   "kind": "list",
+   "blurb": "Solo mode: the AI drafts at the crossing of the two Market tokens. Start on Easy and work your way up.",
+   "items": [
+    {
+     "id": "beat-easy",
+     "title": "Beat the Easy AI",
+     "source": "official"
+    },
+    {
+     "id": "beat-medium",
+     "title": "Beat the Medium AI",
+     "source": "official"
+    },
+    {
+     "id": "beat-hard",
+     "title": "Beat the Hard AI",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "scores",
+   "title": "City Planner",
+   "kind": "list",
+   "blurb": "Your solo score: building points plus Civic Tokens.",
+   "items": [
+    {
+     "id": "score-50",
+     "title": "Score 50+ points",
+     "source": "custom"
+    },
+    {
+     "id": "score-60",
+     "title": "Score 60+ points",
+     "source": "custom"
+    },
+    {
+     "id": "score-70",
+     "title": "Score 70+ points",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Zoning Feats",
+   "kind": "list",
+   "blurb": "Read them off your finished City.",
+   "items": [
+    {
+     "id": "hard-by-10",
+     "title": "Beat the Hard AI by 10+ points",
+     "source": "custom"
+    },
+    {
+     "id": "hard-4-civic",
+     "title": "Beat the Hard AI with 4+ Civic Tokens",
+     "source": "custom"
+    },
+    {
+     "id": "hard-no-civic",
+     "title": "Beat the Hard AI without a Civic Token",
+     "source": "custom"
+    },
+    {
+     "id": "medium-all-types-3",
+     "title": "Beat the Medium AI with 3+ permanent resources of each of the four types",
+     "source": "custom"
+    },
+    {
+     "id": "hard-12-buildings",
+     "title": "Beat the Hard AI with 12+ Buildings in your City",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Lot"
+  },
+  {
+   "at": 4,
+   "name": "Block"
+  },
+  {
+   "at": 6,
+   "name": "Street"
+  },
+  {
+   "at": 8,
+   "name": "District"
+  },
+  {
+   "at": 11,
+   "name": "Skyline"
+  }
+ ]
+}

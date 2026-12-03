@@ -245,5 +245,18 @@
       "#f9c48a",
       "#7f8f2c"
     ]
+  },
+  {
+    "slug": "point-city",
+    "name": "Point City",
+    "blurb": "Draft two, build one, and keep the AI out of your block.",
+    "box": "games/point-city/box.jpg",
+    "total": 11,
+    "colors": [
+      "#2b3a73",
+      "#2b3a73",
+      "#8fd3d3",
+      "#e8338a"
+    ]
   }
 ]
