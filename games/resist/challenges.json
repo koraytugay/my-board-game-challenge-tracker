@@ -4,8 +4,8 @@
   "title": "Resist!",
   "subtitle": "The Spanish Maquis against Franco",
   "progressTitle": "The Resistance",
-  "unit": "victories",
-  "footer": "Results and the draft variant from the Resist! rulebook (Trevor Benjamin, Roger Tankersley & David Thompson, art by Albert Monteys, Salt & Pepper Games). Sign in to track your progress."
+  "unit": "challenges",
+  "footer": "Results, the draft variant and the scenarios from Resist! (Trevor Benjamin, Roger Tankersley & David Thompson, art by Albert Monteys, Salt & Pepper Games); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -48,27 +48,121 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "scenarios",
+   "title": "Standalone Scenarios",
+   "kind": "list",
+   "blurb": "The eight standalone challenges in the Scenario Book, each with its own twist and goal.",
+   "items": [
+    {
+     "id": "scn-1",
+     "title": "Win Scenario 1: All-Out Offensive",
+     "source": "official"
+    },
+    {
+     "id": "scn-2",
+     "title": "Win Standalone Scenario 2",
+     "source": "official"
+    },
+    {
+     "id": "scn-3",
+     "title": "Win Standalone Scenario 3",
+     "source": "official"
+    },
+    {
+     "id": "scn-4",
+     "title": "Win Standalone Scenario 4",
+     "source": "official"
+    },
+    {
+     "id": "scn-5",
+     "title": "Win Standalone Scenario 5",
+     "source": "official"
+    },
+    {
+     "id": "scn-6",
+     "title": "Win Standalone Scenario 6",
+     "source": "official"
+    },
+    {
+     "id": "scn-7",
+     "title": "Win Standalone Scenario 7",
+     "source": "official"
+    },
+    {
+     "id": "scn-8",
+     "title": "Win Standalone Scenario 8",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "historical",
+   "title": "Historical Scenarios",
+   "kind": "list",
+   "blurb": "Three scenarios that follow the Maquis through the years after the Civil War.",
+   "items": [
+    {
+     "id": "historical-1",
+     "title": "Win Historical Scenario 1: Re-invasion of Spain, 1944",
+     "source": "official"
+    },
+    {
+     "id": "historical-2",
+     "title": "Win Historical Scenario 2 (1945–1948)",
+     "source": "official"
+    },
+    {
+     "id": "historical-3",
+     "title": "Win Historical Scenario 3",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "guerrilla-feats",
+   "title": "Guerrilla Feats",
+   "kind": "list",
+   "blurb": "End the resistance with at least a Victory (19+ points), then check the table.",
+   "items": [
+    {
+     "id": "victory-no-failed-mission",
+     "title": "Victory without failing a Mission",
+     "source": "custom"
+    },
+    {
+     "id": "victory-all-era-3",
+     "title": "Victory with all 3 third-era Missions defeated",
+     "source": "custom"
+    },
+    {
+     "id": "victory-8-revealed",
+     "title": "Victory with 8 or fewer Maquis revealed",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 1,
+   "at": 4,
    "name": "Sierra"
   },
   {
-   "at": 2,
+   "at": 8,
    "name": "Village"
   },
   {
-   "at": 3,
+   "at": 11,
    "name": "Town"
   },
   {
-   "at": 4,
+   "at": 15,
    "name": "Spain"
   },
   {
-   "at": 5,
+   "at": 19,
    "name": "Libre"
   }
  ]
