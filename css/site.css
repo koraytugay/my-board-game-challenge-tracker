@@ -52,6 +52,7 @@ body.home::before { content: ''; position: fixed; inset: 0; z-index: -1; backgro
 .site-nav > a:not(.brand) { font-weight: 700; color: var(--ink); }
 .s-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
 .s-filter a { padding: 6px 14px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(60, 42, 24, .15); }
+.s-tile[hidden] { display: none; }
 .s-filter a[aria-current] { background: var(--ink); color: #fff; }
 .s-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
 .s-empty { grid-column: 1 / -1; text-align: center; font-weight: 700; opacity: .75; }

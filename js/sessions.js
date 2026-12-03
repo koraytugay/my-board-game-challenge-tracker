@@ -32,21 +32,21 @@
 
   const photos = (s, who) => who ? BGC.photoList(s.slug, "session-" + s.id, who).catch(() => []) : Promise.resolve([]);
 
+  // Every tile is drawn once; the game pills only hide and show them, so photos never load twice.
   function drawList(all, who) {
-    const shown = GAME ? all.filter((s) => s.slug === GAME) : all;
     const used = games.filter((g) => all.some((s) => s.slug === g.slug));
     main.innerHTML = `
       <section class="intro"><h1>${PROFILE ? esc(PROFILE) + "'s sessions" : "Sessions"}</h1></section>
       <nav class="s-filter" aria-label="Filter by game">
-        <a href="${link({})}"${GAME ? "" : ' aria-current="page"'}>All games</a>
-        ${used.map((g) => `<a href="${link({ game: g.slug })}"${GAME === g.slug ? ' aria-current="page"' : ""}>${esc(g.name)}</a>`).join("")}
+        <a href="${link({})}" data-game="">All games</a>
+        ${used.map((g) => `<a href="${link({ game: g.slug })}" data-game="${g.slug}">${esc(g.name)}</a>`).join("")}
       </nav>
-      <div class="s-grid">${shown.length ? "" : '<p class="s-empty">No sessions yet. Log one from a game page.</p>'}</div>`;
+      <div class="s-grid">${all.length ? "" : '<p class="s-empty">No sessions yet. Log one from a game page.</p>'}</div>`;
     const grid = main.querySelector(".s-grid");
-    shown.forEach(async (s) => {
+    all.forEach(async (s) => {
       const g = gameBy.get(s.slug), n = s.ids.length;
       const a = document.createElement("a");
-      a.className = "s-tile"; a.href = link({ game: s.slug, id: s.id });
+      a.className = "s-tile"; a.dataset.game = s.slug; a.href = link({ game: s.slug, id: s.id });
       a.style.setProperty("--c1", g.colors[0]); a.style.setProperty("--c2", g.colors[1]);
       a.innerHTML = `<div class="art" style="background-image:url('${g.box}')"><span class="pics" hidden></span></div>
         <div class="body"><h2>${esc(g.name)}</h2><b>${esc(fmtDate(s.date))}</b>
@@ -60,6 +60,14 @@
         const c = a.querySelector(".pics"); c.hidden = false; c.textContent = p.length + (p.length > 1 ? " photos" : " photo");
       }
     });
+    const filter = (slug) => {
+      main.querySelectorAll(".s-filter a").forEach((b) => b.toggleAttribute("aria-current", b.dataset.game === slug));
+      main.querySelectorAll(".s-tile").forEach((t) => (t.hidden = !!slug && t.dataset.game !== slug));
+    };
+    main.querySelectorAll(".s-filter a").forEach((b) => (b.onclick = (e) => {
+      e.preventDefault(); filter(b.dataset.game); history.replaceState(null, "", b.href);
+    }));
+    filter(GAME && used.some((g) => g.slug === GAME) ? GAME : "");
   }
 
   async function drawDetail(all, who) {
