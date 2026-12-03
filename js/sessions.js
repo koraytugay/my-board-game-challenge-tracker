@@ -55,6 +55,7 @@
       // The first photo replaces the box art once it loads.
       const p = await photos(s, who);
       if (p.length) {
+        const img = new Image(); img.src = p[0].url; await img.decode().catch(() => {});   // swap only once loaded
         a.querySelector(".art").style.backgroundImage = `url('${p[0].url}')`;
         const c = a.querySelector(".pics"); c.hidden = false; c.textContent = p.length + (p.length > 1 ? " photos" : " photo");
       }
@@ -105,8 +106,13 @@
     show(0);
   }
 
+  // The page's own first call and Supabase's sign-in event both arrive on load: draw once per user.
+  let drawnFor;
   async function refresh(user) {
     if (PROFILE) renderProfile(PROFILE); else renderAccount(user);
+    const key = user ? user.id : "";
+    if (key === drawnFor) return;
+    drawnFor = key;
     if (PROFILE && !OWNER) { main.innerHTML = `<section class="intro"><h1>No profile called ${esc(PROFILE)}</h1></section>`; return; }
     try {
       const { who, all } = await load(user);
