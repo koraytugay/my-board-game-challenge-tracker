@@ -1,0 +1,295 @@
+{
+ "meta": {
+  "name": "For Northwood!",
+  "title": "For Northwood!",
+  "subtitle": "a solo trick-taking game",
+  "progressTitle": "The Great Treaty",
+  "unit": "achievements",
+  "footer": "Medals from the For Northwood! rulebook and the 16 scenarios of its challenge booklet, The Noisy Year (Wil Su, Side Room Games); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "intro",
+   "title": "Introductory Game",
+   "kind": "list",
+   "blurb": "Jacks as your allies, Kings and Queens as the rulers. Visit all eight fiefs once.",
+   "items": [
+    {
+     "id": "intro-bronze",
+     "title": "Bronze, Standard (16+ stars)",
+     "source": "official"
+    },
+    {
+     "id": "intro-silver",
+     "title": "Silver, Advanced (18+ stars)",
+     "source": "official"
+    },
+    {
+     "id": "intro-gold",
+     "title": "Gold, Idealist (all 20 stars)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "title": "Full Game",
+   "kind": "list",
+   "blurb": "All the rulers: one random ally and two random rulers of each suit.",
+   "items": [
+    {
+     "id": "full-bronze",
+     "title": "Bronze, Standard (16+ stars)",
+     "source": "official"
+    },
+    {
+     "id": "full-silver",
+     "title": "Silver, Advanced (18+ stars)",
+     "source": "official"
+    },
+    {
+     "id": "full-gold",
+     "title": "Gold, Idealist (all 20 stars)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "summer",
+   "title": "The Noisy Year: Summer",
+   "kind": "list",
+   "blurb": "Summer in the Noisy Year: debates, poem-fu and an air show. Win with 16+ stars under the special rules; the second star adds the challenge.",
+   "items": [
+    {
+     "id": "summer-1",
+     "title": "Summer 1: Speed D(eb)ating",
+     "source": "official"
+    },
+    {
+     "id": "summer-1-challenge",
+     "title": "Summer 1 with its challenge: Speed D(eb)ating",
+     "source": "official"
+    },
+    {
+     "id": "summer-2",
+     "title": "Summer 2: Poem Fu Panda",
+     "source": "official"
+    },
+    {
+     "id": "summer-2-challenge",
+     "title": "Summer 2 with its challenge: Poem Fu Panda",
+     "source": "official"
+    },
+    {
+     "id": "summer-3",
+     "title": "Summer 3: Do a Barrel Roll",
+     "source": "official"
+    },
+    {
+     "id": "summer-3-challenge",
+     "title": "Summer 3 with its challenge: Do a Barrel Roll",
+     "source": "official"
+    },
+    {
+     "id": "summer-4",
+     "title": "Summer 4: Comedy Central",
+     "source": "official"
+    },
+    {
+     "id": "summer-4-challenge",
+     "title": "Summer 4 with its challenge: Comedy Central",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "fall",
+   "title": "The Noisy Year: Fall",
+   "kind": "list",
+   "blurb": "Fall: shopping, deliveries, a tug of war and a craze. Win with 16+ stars under the special rules; the second star adds the challenge.",
+   "items": [
+    {
+     "id": "fall-1",
+     "title": "Fall 1: Shop Till You Drop",
+     "source": "official"
+    },
+    {
+     "id": "fall-1-challenge",
+     "title": "Fall 1 with its challenge: Shop Till You Drop",
+     "source": "official"
+    },
+    {
+     "id": "fall-2",
+     "title": "Fall 2: Same Day Delivery",
+     "source": "official"
+    },
+    {
+     "id": "fall-2-challenge",
+     "title": "Fall 2 with its challenge: Same Day Delivery",
+     "source": "official"
+    },
+    {
+     "id": "fall-3",
+     "title": "Fall 3: Tug of War",
+     "source": "official"
+    },
+    {
+     "id": "fall-3-challenge",
+     "title": "Fall 3 with its challenge: Tug of War",
+     "source": "official"
+    },
+    {
+     "id": "fall-4",
+     "title": "Fall 4: A Wild Critter Appeared!",
+     "source": "official"
+    },
+    {
+     "id": "fall-4-challenge",
+     "title": "Fall 4 with its challenge: A Wild Critter Appeared!",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "winter",
+   "title": "The Noisy Year: Winter",
+   "kind": "list",
+   "blurb": "Winter: paintball, a race, supplies and video calls. Win with 16+ stars under the special rules; the second star adds the challenge.",
+   "items": [
+    {
+     "id": "winter-1",
+     "title": "Winter 1: Paintball",
+     "source": "official"
+    },
+    {
+     "id": "winter-1-challenge",
+     "title": "Winter 1 with its challenge: Paintball",
+     "source": "official"
+    },
+    {
+     "id": "winter-2",
+     "title": "Winter 2: The Tortoise and the Hare",
+     "source": "official"
+    },
+    {
+     "id": "winter-2-challenge",
+     "title": "Winter 2 with its challenge: The Tortoise and the Hare",
+     "source": "official"
+    },
+    {
+     "id": "winter-3",
+     "title": "Winter 3: Supply Chain",
+     "source": "official"
+    },
+    {
+     "id": "winter-3-challenge",
+     "title": "Winter 3 with its challenge: Supply Chain",
+     "source": "official"
+    },
+    {
+     "id": "winter-4",
+     "title": "Winter 4: Group Chat",
+     "source": "official"
+    },
+    {
+     "id": "winter-4-challenge",
+     "title": "Winter 4 with its challenge: Group Chat",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "spring",
+   "title": "The Noisy Year: Spring",
+   "kind": "list",
+   "blurb": "Spring: the fair, the photo album, Fox, and the Treaty anniversary. Win with 16+ stars under the special rules; the second star adds the challenge.",
+   "items": [
+    {
+     "id": "spring-1",
+     "title": "Spring 1: The Market Fair",
+     "source": "official"
+    },
+    {
+     "id": "spring-1-challenge",
+     "title": "Spring 1 with its challenge: The Market Fair",
+     "source": "official"
+    },
+    {
+     "id": "spring-2",
+     "title": "Spring 2: Photo Album",
+     "source": "official"
+    },
+    {
+     "id": "spring-2-challenge",
+     "title": "Spring 2 with its challenge: Photo Album",
+     "source": "official"
+    },
+    {
+     "id": "spring-3",
+     "title": "Spring 3: The Fox in the Forest",
+     "source": "official"
+    },
+    {
+     "id": "spring-3-challenge",
+     "title": "Spring 3 with its challenge: The Fox in the Forest",
+     "source": "official"
+    },
+    {
+     "id": "spring-4",
+     "title": "Spring 4: For Northwood!",
+     "source": "official"
+    },
+    {
+     "id": "spring-4-challenge",
+     "title": "Spring 4 with its challenge: For Northwood!",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Diplomatic Feats",
+   "kind": "list",
+   "blurb": "Full game, read off the table at the end.",
+   "items": [
+    {
+     "id": "full-gold-no-substitutes",
+     "title": "Gold in the full game without bringing in a friendly ruler",
+     "source": "custom"
+    },
+    {
+     "id": "full-silver-in-order",
+     "title": "Silver in the full game visiting the fiefs in order, 0 to 7",
+     "source": "custom"
+    },
+    {
+     "id": "full-silver-edges",
+     "title": "Full game: win over all four 4-star and 3-star fiefs (0, 1, 6, 7)",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 8,
+   "name": "Summer"
+  },
+  {
+   "at": 16,
+   "name": "Fall"
+  },
+  {
+   "at": 25,
+   "name": "Winter"
+  },
+  {
+   "at": 33,
+   "name": "Spring"
+  },
+  {
+   "at": 41,
+   "name": "Treaty"
+  }
+ ]
+}

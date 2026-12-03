@@ -1,0 +1,45 @@
+/* For Northwood! Palette from the box: peach sky, autumn orange and marigold, olive hills, lion tan, near-black lettering.
+   Signature: the hero inside the box's white speech bubble, the eight fief cards (4-3-2-1-1-2-3-4 stars) on the progress card,
+   season-coloured rounded labels (the Noisy Year's Summer, Fall, Winter, Spring) and a golden crown done stamp. */
+:root {
+  --font-head: 'Gochi Hand', cursive; --font-body: 'Nunito', system-ui, sans-serif;
+  --ink: #3b2a1a; --ink-soft: #6e5a44;
+  --accent: #e9772f; --on-accent: #fff; --bar-ink: #3b2a1a;
+  --panel: #fff6e8; --panel-border: 3px solid #3b2a1a; --panel-radius: 22px; --panel-shadow: 0 0 0 6px #fff6e8, 0 0 0 9px #3b2a1a;
+  --row-bg: #ffffff; --row-border: #f0cfa4; --done-bg: #fff0c2; --done-border: #e9a52f; --modal-bg: #fff6e8;
+  --track-bg: #f6dcb8; --track-fill: #e9772f; --stop-off: #b89a78; --stop-on: #7f8f2c;
+  --bg-color: #ffbf80; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated Northwood autumn (round trees, olive hills, animal rulers, speech bubbles) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #3b2a1a; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #fff; color: #3b2a1a; border: 2px solid #3b2a1a; }
+
+/* Hero: the title in the box's white speech bubble, tail centred below */
+.hero h1 { position: relative; display: inline-block; padding: 10px 46px 6px; border-radius: 48% / 50%; background: #fff; color: #1a120a; font: 400 clamp(2.6rem, 9vw, 5.2rem)/1.05 'Gochi Hand', cursive; text-transform: uppercase; }
+.hero h1::after { content: ''; position: absolute; left: 50%; bottom: -26px; margin-left: -18px; border: 18px solid transparent; border-top: 28px solid #fff; border-bottom: 0; }
+.hero .sub { margin-top: 30px; font: 400 1.6rem 'Gochi Hand', cursive; color: #3b2a1a; }
+
+/* Signature: the eight fief cards with their star values across the top of the progress card */
+.trail-card { padding-top: 66px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 16px; width: 400px; max-width: calc(100% - 40px); height: 40px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='40'%3E%3Crect x='4' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(19.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(31.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(19.0 26) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(31.0 26) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='54' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(69.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(81.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(75.0 26) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='104' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(119.0 20) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(131.0 20) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='154' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(175.0 20) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='204' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(225.0 20) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='254' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(269.0 20) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(281.0 20) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='304' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(319.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(331.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(325.0 26) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Crect x='354' y='2' width='42' height='36' rx='6' fill='%23fffaf0' stroke='%233b2a1a' stroke-width='2'/%3E%3Cpath transform='translate(369.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(381.0 14) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(369.0 26) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3Cpath transform='translate(381.0 26) scale(.6)' d='M0-10L2.9-3.1 10.5-3.1 4.3 1.6 6.5 9 0 4.6-6.5 9-4.3 1.6-10.5-3.1-2.9-3.1Z' fill='%23e9772f'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #e9772f; }
+.paper:nth-of-type(2) { --sect: #b5541c; }
+.paper:nth-of-type(3) { --sect: #d8452f; }
+.paper:nth-of-type(4) { --sect: #d99a1e; }
+.paper:nth-of-type(5) { --sect: #2f9aa8; }
+.paper:nth-of-type(6) { --sect: #5f8a2c; }
+.paper:nth-of-type(7) { --sect: #7a5a3a; }
+.sign { border-radius: 999px; border: 3px solid #3b2a1a; box-shadow: none; padding: 6px 30px; font-size: 1.8rem; }
+.row { border-radius: 14px; }
+.row .num { font-family: var(--font-head); font-size: 1.3rem; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: the ruler's golden crown with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23fff' stroke='%233b2a1a' stroke-width='2.5'/%3E%3Cpath d='M9 34L7 15l10 8 7-12 7 12 10-8-2 19Z' fill='%23fcc93a' stroke='%23e9a52f' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 26l6 5 10-11' fill='none' stroke='%233b2a1a' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 999px; background: #3b2a1a; color: #fff6e8; }

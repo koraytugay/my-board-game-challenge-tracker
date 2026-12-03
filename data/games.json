@@ -232,5 +232,18 @@
       "#527db2",
       "#e0912f"
     ]
+  },
+  {
+    "slug": "for-northwood",
+    "name": "For Northwood!",
+    "blurb": "Talk every ruler round, one trick at a time.",
+    "box": "games/for-northwood/box.jpg",
+    "total": 41,
+    "colors": [
+      "#e9772f",
+      "#3b2a1a",
+      "#f9c48a",
+      "#7f8f2c"
+    ]
   }
 ]
