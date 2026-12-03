@@ -284,5 +284,18 @@
       "#4a4d7a",
       "#f7a531"
     ]
+  },
+  {
+    "slug": "on-tour",
+    "name": "On Tour",
+    "blurb": "Roll two dice, book the venues, and draw the longest route.",
+    "box": "games/on-tour/box.jpg",
+    "total": 12,
+    "colors": [
+      "#eb3613",
+      "#14110f",
+      "#9bca77",
+      "#ffb407"
+    ]
   }
 ]

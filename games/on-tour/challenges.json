@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "name": "On Tour",
+  "title": "On Tour",
+  "subtitle": "A 100-day tour, solo",
+  "progressTitle": "The Setlist",
+  "unit": "achievements",
+  "footer": "The two maps from On Tour (Chad DeShon, art by Anca Gavril, BoardGameTables.com); the rulebook has no solo targets, so the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "maps",
+   "title": "Book the Tour",
+   "kind": "list",
+   "blurb": "The double-sided maps in the box. Fill every state or country, then draw your route.",
+   "items": [
+    {
+     "id": "tour-usa",
+     "title": "Finish a tour of the USA map",
+     "source": "official"
+    },
+    {
+     "id": "tour-europe",
+     "title": "Finish a tour of the Europe map",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "usa",
+   "title": "USA Headliner",
+   "kind": "list",
+   "blurb": "One point per state on your route and one more for each circled number or star on it.",
+   "items": [
+    {
+     "id": "usa-20",
+     "title": "USA: score 20+",
+     "source": "custom"
+    },
+    {
+     "id": "usa-25",
+     "title": "USA: score 25+",
+     "source": "custom"
+    },
+    {
+     "id": "usa-30",
+     "title": "USA: score 30+",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "europe",
+   "title": "Europe Headliner",
+   "kind": "list",
+   "blurb": "The same scoring across the Europe map.",
+   "items": [
+    {
+     "id": "europe-20",
+     "title": "Europe: score 20+",
+     "source": "custom"
+    },
+    {
+     "id": "europe-25",
+     "title": "Europe: score 25+",
+     "source": "custom"
+    },
+    {
+     "id": "europe-30",
+     "title": "Europe: score 30+",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Legendary Tours",
+   "kind": "list",
+   "blurb": "Read them off the finished map.",
+   "items": [
+    {
+     "id": "route-8-circled",
+     "title": "A route with 8+ circled numbers or stars",
+     "source": "custom"
+    },
+    {
+     "id": "usa-all-six-areas",
+     "title": "USA: a route through all six areas",
+     "source": "custom"
+    },
+    {
+     "id": "usa-coast-to-coast",
+     "title": "USA: a route from a West state to an East state",
+     "source": "custom"
+    },
+    {
+     "id": "no-x",
+     "title": "Finish a tour with no X on your map",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Garage"
+  },
+  {
+   "at": 5,
+   "name": "Club"
+  },
+  {
+   "at": 8,
+   "name": "Theatre"
+  },
+  {
+   "at": 10,
+   "name": "Arena"
+  },
+  {
+   "at": 12,
+   "name": "Stadium"
+  }
+ ]
+}

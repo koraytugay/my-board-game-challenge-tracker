@@ -1,0 +1,46 @@
+/* On Tour. Palette from the box: off-white cover, the disc's retro bands (mint, lime, marigold, orange, red), the mint camper van and black script lettering.
+   Signature: a black script title, the disc's bands as a stripe across the top of the progress card, two-tone van-style section labels,
+   and a vinyl record done stamp. */
+:root {
+  --font-head: 'Yellowtail', cursive; --font-body: 'Quicksand', system-ui, sans-serif;
+  --ink: #14110f; --ink-soft: #5a524a;
+  --accent: #eb3613; --on-accent: #fff; --bar-ink: #14110f;
+  --panel: #fffdf6; --panel-border: 3px solid #14110f; --panel-radius: 26px; --panel-shadow: 0 0 0 7px #fffdf6, 0 0 0 10px #8bd28e;
+  --row-bg: #ffffff; --row-border: #d9e8c8; --done-bg: #fff3cc; --done-border: #ffb407; --modal-bg: #fffdf6;
+  --track-bg: #ecf3df; --track-fill: #eb3613; --stop-off: #b5c7a3; --stop-on: #14110f;
+  --bg-color: #fdfefb; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated road trip (the striped sun disc, retro hills, skylines, the mint van, a route of numbered stops) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #14110f; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #fffdf6; color: #14110f; border: 2px solid #14110f; }
+
+/* Hero: black script, like the box */
+.hero h1 { font: 400 clamp(3.4rem, 14vw, 7.5rem)/1 'Yellowtail', cursive; color: #14110f; }
+.hero .sub { display: table; margin: 4px auto 0; padding: 4px 18px; border-radius: 999px; background: #14110f; color: #fffdf6; font: 700 .95rem var(--font-body); letter-spacing: .06em; }
+
+/* Signature: the disc's retro bands across the top of the progress card */
+.trail-card { overflow: hidden; padding-top: 52px; }
+.trail-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 30px;
+  background: linear-gradient(#9bca77 0 20%, #dae581 0 40%, #ffb407 0 60%, #e68909 0 80%, #eb3613 0); }
+
+.paper:nth-of-type(1) { --sect: #3e9a62; }
+.paper:nth-of-type(2) { --sect: #eb3613; }
+.paper:nth-of-type(3) { --sect: #e68909; }
+.paper:nth-of-type(4) { --sect: #2f7f8f; }
+/* two-tone labels like the camper van: cream roof, colour body */
+.sign { border: 3px solid #14110f; border-radius: 22px; box-shadow: none; padding: 14px 30px 6px; font: 400 2rem/1 'Yellowtail', cursive;
+  background: linear-gradient(#fffdf6 0 34%, var(--sect) 0); color: #fff; text-shadow: 0 0 3px #14110f, 0 0 3px #14110f; }
+.sign .cnt { font: 700 .9rem var(--font-body); }
+.row { border-radius: 14px; border-width: 2px; }
+.row .num { font: 400 1.6rem 'Yellowtail', cursive; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a vinyl record with a marigold label and a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2314110f'/%3E%3Ccircle cx='24' cy='24' r='17' fill='none' stroke='%23423a33' stroke-width='1.2'/%3E%3Ccircle cx='24' cy='24' r='13' fill='none' stroke='%23423a33' stroke-width='1.2'/%3E%3Ccircle cx='24' cy='24' r='10' fill='%23ffb407'/%3E%3Cpath d='M19 24l4 4 7-8' fill='none' stroke='%2314110f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 999px; background: #14110f; color: #fffdf6; }
+.stop .hex { font: 700 .9rem var(--font-body); }
+.trail-count b, .trail-head b { font-family: var(--font-body); }
