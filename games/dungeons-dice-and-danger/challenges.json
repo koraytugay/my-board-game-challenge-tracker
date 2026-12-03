@@ -1,0 +1,211 @@
+{
+ "meta": {
+  "name": "Dungeons, Dice & Danger",
+  "title": "Dungeons, Dice & Danger",
+  "subtitle": "Solo Adventures",
+  "progressTitle": "Into the Dungeon",
+  "unit": "achievements",
+  "footer": "Dungeons, the solo score table and the bonus Gems from Dungeons, Dice & Danger (Richard Garfield, art by Cam Kendell, alea / Ravensburger); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "adventures",
+   "title": "The Four Dungeons",
+   "kind": "list",
+   "blurb": "Play solo and defeat every Monster on the sheet before your Life tracker reaches the skull.",
+   "items": [
+    {
+     "id": "clear-annoyed-animals",
+     "title": "Clear Annoyed Animals (Novice)",
+     "source": "official"
+    },
+    {
+     "id": "clear-clumsy-cultists",
+     "title": "Clear Clumsy Cultists (Easy)",
+     "source": "official"
+    },
+    {
+     "id": "clear-puzzled-pyramid",
+     "title": "Clear Puzzled Pyramid (Standard)",
+     "source": "official"
+    },
+    {
+     "id": "clear-defiant-dinosaurs",
+     "title": "Clear Defiant Dinosaurs (Expert)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "solo-score",
+   "title": "How Did You Do?",
+   "kind": "list",
+   "blurb": "The solo score table: Gold, Gems and Monsters, on any dungeon.",
+   "items": [
+    {
+     "id": "score-40",
+     "title": "Score 40+ (not bad!)",
+     "source": "official"
+    },
+    {
+     "id": "score-55",
+     "title": "Score 55+ (a true hero)",
+     "source": "official"
+    },
+    {
+     "id": "score-70",
+     "title": "Score 70+ (taught Indiana Jones his moves)",
+     "source": "official"
+    },
+    {
+     "id": "score-85",
+     "title": "Score 85+ (tales told for centuries)",
+     "source": "official"
+    },
+    {
+     "id": "score-100",
+     "title": "Score 100+ (the Dungeon Master)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "bonus-gems",
+   "title": "Bonus Gems",
+   "kind": "list",
+   "blurb": "Each dungeon has two bonus achievements at the bottom of its sheet.",
+   "items": [
+    {
+     "id": "aa-fists",
+     "title": "Annoyed Animals: visit 5 of the 6 Fist spaces",
+     "source": "official"
+    },
+    {
+     "id": "aa-connect",
+     "title": "Annoyed Animals: connect the left and right Start spaces",
+     "source": "official"
+    },
+    {
+     "id": "cc-mancers",
+     "title": "Clumsy Cultists: defeat both the Pastry Mancer and the Necro Mancer",
+     "source": "official"
+    },
+    {
+     "id": "cc-rubble",
+     "title": "Clumsy Cultists: clear 6 of the 7 Rubble spaces",
+     "source": "official"
+    },
+    {
+     "id": "pp-clouds",
+     "title": "Puzzled Pyramid: visit all 8 Cloud spaces",
+     "source": "official"
+    },
+    {
+     "id": "pp-worms",
+     "title": "Puzzled Pyramid: defeat all 3 Worms",
+     "source": "official"
+    },
+    {
+     "id": "dd-armored",
+     "title": "Defiant Dinosaurs: defeat 3 Armored Dinosaurs",
+     "source": "official"
+    },
+    {
+     "id": "dd-claws",
+     "title": "Defiant Dinosaurs: cross out 6 of the 7 Claw spaces",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Dungeon Feats",
+   "kind": "list",
+   "blurb": "Read them off the finished sheet.",
+   "items": [
+    {
+     "id": "both-bonus-annoyed-animals",
+     "title": "Annoyed Animals: earn both bonus Gems in one game",
+     "source": "custom"
+    },
+    {
+     "id": "both-bonus-clumsy-cultists",
+     "title": "Clumsy Cultists: earn both bonus Gems in one game",
+     "source": "custom"
+    },
+    {
+     "id": "both-bonus-puzzled-pyramid",
+     "title": "Puzzled Pyramid: earn both bonus Gems in one game",
+     "source": "custom"
+    },
+    {
+     "id": "both-bonus-defiant-dinosaurs",
+     "title": "Defiant Dinosaurs: earn both bonus Gems in one game",
+     "source": "custom"
+    },
+    {
+     "id": "score-70-annoyed-animals",
+     "title": "Annoyed Animals: score 70+",
+     "source": "custom"
+    },
+    {
+     "id": "score-70-clumsy-cultists",
+     "title": "Clumsy Cultists: score 70+",
+     "source": "custom"
+    },
+    {
+     "id": "score-70-puzzled-pyramid",
+     "title": "Puzzled Pyramid: score 70+",
+     "source": "custom"
+    },
+    {
+     "id": "score-70-defiant-dinosaurs",
+     "title": "Defiant Dinosaurs: score 70+",
+     "source": "custom"
+    },
+    {
+     "id": "clear-no-life-lost",
+     "title": "Clear a dungeon without losing a Life point",
+     "source": "custom"
+    },
+    {
+     "id": "clear-no-black-die",
+     "title": "Clear a dungeon without using the Black die",
+     "source": "custom"
+    },
+    {
+     "id": "clear-no-chest",
+     "title": "Clear a dungeon without opening a Treasure chest",
+     "source": "custom"
+    },
+    {
+     "id": "dinosaurs-100",
+     "title": "Defiant Dinosaurs: score 100+",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 6,
+   "name": "Torch"
+  },
+  {
+   "at": 12,
+   "name": "Rubble"
+  },
+  {
+   "at": 17,
+   "name": "Monster"
+  },
+  {
+   "at": 23,
+   "name": "Boss"
+  },
+  {
+   "at": 29,
+   "name": "Treasure"
+  }
+ ]
+}

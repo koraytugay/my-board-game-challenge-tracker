@@ -219,5 +219,18 @@
       "#5ecfcf",
       "#1f6f78"
     ]
+  },
+  {
+    "slug": "dungeons-dice-and-danger",
+    "name": "Dungeons, Dice & Danger",
+    "blurb": "Pair the dice, crawl the map, and leave the boss for last.",
+    "box": "games/dungeons-dice-and-danger/box.jpg",
+    "total": 29,
+    "colors": [
+      "#2c4f8c",
+      "#1d2f55",
+      "#527db2",
+      "#e0912f"
+    ]
   }
 ]
