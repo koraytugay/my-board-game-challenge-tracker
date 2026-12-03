@@ -1,0 +1,164 @@
+{
+ "meta": {
+  "name": "Under Falling Skies",
+  "title": "Under Falling Skies",
+  "subtitle": "Defend the city. Finish the research.",
+  "progressTitle": "Earth’s Defence",
+  "unit": "victories",
+  "footer": "Threat levels, scenarios and the campaign from Under Falling Skies (Tomáš Uhlíř, © Czech Games Edition). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "threat",
+   "title": "Threat Levels",
+   "kind": "list",
+   "blurb": "A standalone game in any city: finish your research with this many sky tiles on their threatening side.",
+   "items": [
+    {
+     "id": "win-threat-level-0",
+     "title": "Win at threat level 0 (easy)",
+     "source": "official"
+    },
+    {
+     "id": "win-threat-level-1",
+     "title": "Win at threat level 1 (standard)",
+     "source": "official"
+    },
+    {
+     "id": "win-threat-level-2",
+     "title": "Win at threat level 2",
+     "source": "official"
+    },
+    {
+     "id": "win-threat-level-3",
+     "title": "Win at threat level 3",
+     "source": "official"
+    },
+    {
+     "id": "win-threat-level-4",
+     "title": "Win at threat level 4",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "chapter-1",
+   "title": "Chapter 1",
+   "kind": "list",
+   "blurb": "The first campaign scenarios. Win them in the campaign or in a standalone battle.",
+   "items": [
+    {
+     "id": "scn-battle-for-the-sky",
+     "title": "Win the Battle for the Sky scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-evacuation",
+     "title": "Win the Evacuation scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-reinforcement",
+     "title": "Win the Reinforcement scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-satellites",
+     "title": "Win the Satellites scenario",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "chapter-2",
+   "title": "Chapter 2",
+   "kind": "list",
+   "blurb": "New bases, command rooms and four more scenarios.",
+   "items": [
+    {
+     "id": "scn-command-ship",
+     "title": "Win the Command Ship scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-dangerous-research",
+     "title": "Win the Dangerous Research scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-reactor-leak",
+     "title": "Win the Reactor Leak scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-repairing-the-base",
+     "title": "Win the Repairing the Base scenario",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "chapter-3",
+   "title": "Chapter 3",
+   "kind": "list",
+   "blurb": "Advanced sky tiles and the nastiest scenarios.",
+   "items": [
+    {
+     "id": "scn-contamination",
+     "title": "Win the Contamination scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-kamikaze-ships",
+     "title": "Win the Kamikaze Ships scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-saboteur",
+     "title": "Win the Saboteur scenario",
+     "source": "official"
+    },
+    {
+     "id": "scn-storm",
+     "title": "Win the Storm scenario",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "chapter-4",
+   "title": "The Final Battle",
+   "kind": "list",
+   "blurb": "Chapter 4: defend a city you saved, with the allies you made along the way.",
+   "items": [
+    {
+     "id": "campaign-final-battle",
+     "title": "Win the Final Battle and finish the campaign",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 4,
+   "name": "Alert"
+  },
+  {
+   "at": 7,
+   "name": "Dig In"
+  },
+  {
+   "at": 11,
+   "name": "Scramble"
+  },
+  {
+   "at": 14,
+   "name": "Strike"
+  },
+  {
+   "at": 18,
+   "name": "Saved"
+  }
+ ]
+}

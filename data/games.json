@@ -206,5 +206,18 @@
       "#b38654",
       "#b0562c"
     ]
+  },
+  {
+    "slug": "under-falling-skies",
+    "name": "Under Falling Skies",
+    "blurb": "Roll, dig deeper and finish the research before the mothership lands.",
+    "box": "games/under-falling-skies/box.jpg",
+    "total": 18,
+    "colors": [
+      "#a8213f",
+      "#620724",
+      "#5ecfcf",
+      "#1f6f78"
+    ]
   }
 ]
