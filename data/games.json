@@ -193,5 +193,18 @@
       "#3c7a3f",
       "#8f2c22"
     ]
+  },
+  {
+    "slug": "resist",
+    "name": "Resist!",
+    "blurb": "Slip out of the hills, strike, and know when to stop.",
+    "box": "games/resist/box.jpg",
+    "total": 5,
+    "colors": [
+      "#8a3c50",
+      "#57333c",
+      "#b38654",
+      "#b0562c"
+    ]
   }
 ]

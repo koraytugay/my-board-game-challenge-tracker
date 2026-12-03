@@ -1,0 +1,44 @@
+/* Resist! Palette from the box: crimson leaves, plum shadows, ochre fields, a pale yellow sky and kraft paper.
+   Signature: the rulebook's torn brush-stroke banners, a stitched rifle-sling line on the progress card, and a red rubber stamp. */
+:root {
+  --font-head: 'Patrick Hand SC', cursive; --font-body: 'Zilla Slab', Georgia, serif;
+  --ink: #372123; --ink-soft: #6d5154;
+  --accent: #7a2a42; --on-accent: #fff; --bar-ink: #fff;
+  --panel: #dec396; --panel-border: 3px solid #57333c; --panel-radius: 4px; --panel-shadow: 0 0 22px rgba(55, 33, 35, .45);
+  --row-bg: #f6ead0; --row-border: #c4a273; --done-bg: #fbe9a8; --done-border: #7a2a42; --modal-bg: #ecdab4;
+  --track-bg: #c9a975; --track-fill: #8a3c50; --stop-off: #7d6256; --stop-on: #7a2a42;
+  --bg-color: #fae49d; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+  /* torn brush ends, shared by the title plate and the section labels */
+  --torn: polygon(1% 12%, 4% 0, 30% 5%, 55% 0, 80% 6%, 98% 2%, 100% 20%, 97% 34%, 100% 52%, 98% 70%, 99% 90%, 96% 100%, 72% 94%, 46% 100%, 22% 95%, 2% 98%, 0 80%, 3% 66%, 0 48%, 2% 30%);
+}
+/* Background: an illustrated hillside (red oaks, maquis at the tree line, ochre fields, a village with its bell tower) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #7a2a42; color: #fff; }
+.topbar { --bar-ink: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 4px; background: #372123; color: #fff; }
+
+/* Hero: the box's rough white brush lettering on a plum stroke */
+.hero h1 { display: inline-block; font: 400 clamp(2.8rem, 12vw, 6.8rem)/1.15 'Rubik Dirt', 'Patrick Hand SC', cursive; text-transform: uppercase; color: #fffcf0; background: #57333c; padding: 6px 36px; clip-path: var(--torn); }
+.hero .sub { display: table; margin-inline: auto; padding: 6px 22px; background: #f6ead0; color: #57333c; font: 700 1rem 'Zilla Slab', serif; clip-path: var(--torn); }
+.stop .hex { font-family: var(--font-body); }
+.stop.on .hex { border-color: #fae49d; }
+
+/* Signature: a dashed mountain trail across the top of the progress card */
+.trail-card { padding-top: 46px; }
+.trail-card::before { content: ''; position: absolute; left: 22px; right: 22px; top: 12px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22'%3E%3Cpath d='M0 17L20 5 33 13 52 3 80 17' fill='none' stroke='%237a2a42' stroke-width='3' stroke-linejoin='round' stroke-dasharray='7 4'/%3E%3C/svg%3E") center / 80px 22px round; }
+
+.paper:nth-of-type(1) { --sect: #7a2a42; }
+.paper:nth-of-type(2) { --sect: #3d4a68; }
+.paper:nth-of-type(3) { --sect: #57333c; }
+.paper:nth-of-type(4) { --sect: #8a5a24; }
+.sign { border: 0; border-radius: 0; box-shadow: none; font-size: 1.7rem; letter-spacing: .03em; padding: 10px 34px; clip-path: var(--torn); }
+.sign .cnt { font-size: .9rem; }
+.row .num { font-family: var(--font-body); }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a red rubber star in a rough ring */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23f6ead0' stroke='%238a2b3a' stroke-width='3' stroke-dasharray='19 2 27 3'/%3E%3Cpath d='M24 5L28.7 17.5 42.1 18.1 31.6 26.5 35.2 39.4 24 32 12.8 39.4 16.4 26.5 5.9 18.1 19.3 17.5Z' fill='%238a2b3a'/%3E%3Cpath d='M18 24l4.5 4.5 8-9' fill='none' stroke='%23fffcf0' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 4px; background: #372123; color: #f6ead0; }

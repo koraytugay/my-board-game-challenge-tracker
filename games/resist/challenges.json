@@ -1,0 +1,75 @@
+{
+ "meta": {
+  "name": "Resist!",
+  "title": "Resist!",
+  "subtitle": "The Spanish Maquis against Franco",
+  "progressTitle": "The Resistance",
+  "unit": "victories",
+  "footer": "Results and the draft variant from the Resist! rulebook (Trevor Benjamin, Roger Tankersley & David Thompson, art by Albert Monteys, Salt & Pepper Games). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "results",
+   "title": "End the Resistance",
+   "kind": "list",
+   "blurb": "End the resistance before it fails, then total the points of your defeated Missions.",
+   "items": [
+    {
+     "id": "minor-victory",
+     "title": "Minor Victory (15+ points)",
+     "source": "official"
+    },
+    {
+     "id": "victory",
+     "title": "Victory (19+ points)",
+     "source": "official"
+    },
+    {
+     "id": "major-victory",
+     "title": "Major Victory (22+ points)",
+     "source": "official"
+    },
+    {
+     "id": "epic-victory",
+     "title": "Epic Victory (defeat all 10 Missions)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "draft",
+   "title": "Drafting Your Maquis",
+   "kind": "list",
+   "blurb": "The variant the rulebook strongly recommends: build both Maquis decks by picking from pairs.",
+   "items": [
+    {
+     "id": "draft-victory",
+     "title": "Victory (19+ points) with drafted Maquis",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Sierra"
+  },
+  {
+   "at": 2,
+   "name": "Village"
+  },
+  {
+   "at": 3,
+   "name": "Town"
+  },
+  {
+   "at": 4,
+   "name": "Spain"
+  },
+  {
+   "at": 5,
+   "name": "Libre"
+  }
+ ]
+}
