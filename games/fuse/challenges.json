@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "name": "FUSE",
+  "title": "FUSE",
+  "subtitle": "Save your ship, alone against the clock",
+  "progressTitle": "Bombs Defused",
+  "unit": "achievements",
+  "footer": "Difficulty levels and Advanced Setups from the FUSE rulebook (Kane Klenko, Renegade Game Studios); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "difficulty",
+   "title": "Defuse the Ship",
+   "kind": "list",
+   "blurb": "Solo: 10 minutes on the timer, three dice a turn. The level sets how many Bomb Cards you must clear.",
+   "items": [
+    {
+     "id": "solo-training",
+     "title": "Win on Training (16 Bomb Cards)",
+     "source": "official"
+    },
+    {
+     "id": "solo-standard",
+     "title": "Win on Standard (19 Bomb Cards)",
+     "source": "official"
+    },
+    {
+     "id": "solo-expert",
+     "title": "Win on Expert (21 Bomb Cards)",
+     "source": "official"
+    },
+    {
+     "id": "solo-elite",
+     "title": "Win on Elite (23 Bomb Cards)",
+     "source": "official"
+    },
+    {
+     "id": "solo-insane",
+     "title": "Win on Insane (25 Bomb Cards, and defuse every card in front of you too)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "title": "Advanced Setups",
+   "kind": "list",
+   "blurb": "Rulebook options that push the difficulty and the score.",
+   "items": [
+    {
+     "id": "expert-hard-cards",
+     "title": "Win on Expert with the five 6-point Bomb Cards left in the deck",
+     "source": "official"
+    },
+    {
+     "id": "standard-stacks",
+     "title": "Win on Standard with the Advanced Setup in Stacks",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Bomb Defusal Team Log",
+   "kind": "list",
+   "blurb": "The rulebook's BDT Log score: 10 for a win, 1 per full 10 seconds left, the defused cards' points and 2 per Fuse Card.",
+   "items": [
+    {
+     "id": "score-50",
+     "title": "Score 50+ points",
+     "source": "custom"
+    },
+    {
+     "id": "score-70",
+     "title": "Score 70+ points",
+     "source": "custom"
+    },
+    {
+     "id": "expert-2-minutes",
+     "title": "Win on Expert with 2:00 or more on the timer",
+     "source": "custom"
+    },
+    {
+     "id": "elite-hard-cards",
+     "title": "Win on Elite with the five 6-point Bomb Cards left in the deck",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Training"
+  },
+  {
+   "at": 4,
+   "name": "Standard"
+  },
+  {
+   "at": 6,
+   "name": "Expert"
+  },
+  {
+   "at": 9,
+   "name": "Elite"
+  },
+  {
+   "at": 11,
+   "name": "Insane"
+  }
+ ]
+}

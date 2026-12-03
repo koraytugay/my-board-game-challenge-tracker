@@ -271,5 +271,18 @@
       "#5cc8ee",
       "#f2c230"
     ]
+  },
+  {
+    "slug": "fuse",
+    "name": "FUSE",
+    "blurb": "Ten minutes, three dice, and a ship full of bombs.",
+    "box": "games/fuse/box.jpg",
+    "total": 11,
+    "colors": [
+      "#e2382b",
+      "#1b2346",
+      "#4a4d7a",
+      "#f7a531"
+    ]
   }
 ]

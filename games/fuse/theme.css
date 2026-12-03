@@ -1,0 +1,42 @@
+/* FUSE. Palette from the box: spaceship navy and steel blue, the red-orange title with a yellow rim, the orange LED timer,
+   and the five dice colours (red, yellow, green, blue, black).
+   Signature: a red italic title with a yellow edge, three orange wires arching over the progress card like the box's timer,
+   LED-readout section labels in amber monospace, and a green "defused" light as the done stamp. */
+:root {
+  --font-head: 'Russo One', system-ui, sans-serif; --font-body: 'Exo 2', system-ui, sans-serif;
+  --ink: #e9eef9; --ink-soft: #a4b0d6;
+  --accent: #e2382b; --on-accent: #fff; --bar-ink: #e9eef9;
+  --panel: #1b2346; --panel-border: 3px solid #6f86c6; --panel-radius: 18px; --panel-shadow: 0 0 0 5px #10152c, 0 0 0 8px #3a4a86;
+  --row-bg: #232c56; --row-border: #3a4a86; --done-bg: #2a3d2e; --done-border: #3fd06a; --modal-bg: #1b2346;
+  --track-bg: #10152c; --track-fill: #f7a531; --stop-off: #3a4a86; --stop-on: #f7a531;
+  --bg-color: #141a36; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated ship console (circuit traces, bomb cards with dice slots, stacked dice, sparking wires) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #e2382b; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 8px; background: #10152c; color: #e9eef9; border: 2px solid #6f86c6; }
+
+/* Hero: red italic block letters with a yellow edge, like the box logo */
+.hero h1 { font: 400 clamp(3rem, 13vw, 7rem)/1 'Russo One', sans-serif; font-style: italic; letter-spacing: .06em; color: #e2382b; -webkit-text-stroke: 7px #ffd34d; paint-order: stroke fill; }
+.hero .sub { color: #e9eef9; font: 700 1rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; font-style: italic; }
+
+/* Signature: three orange wires arching over the progress card */
+.trail-card { padding-top: 56px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 8px; width: 330px; max-width: calc(100% - 40px); height: 40px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='40'%3E%3Cg fill='none' stroke='%23f26a21' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M15 38C15 0 105 0 105 38M115 38C115 0 215 0 215 38M225 38C225 0 315 0 315 38'/%3E%3C/g%3E%3Cg fill='%23a4b0d6'%3E%3Crect x='5' y='32' width='20' height='8' rx='2'/%3E%3Crect x='100' y='32' width='20' height='8' rx='2'/%3E%3Crect x='210' y='32' width='20' height='8' rx='2'/%3E%3Crect x='305' y='32' width='20' height='8' rx='2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #e2382b; }
+.paper:nth-of-type(2) { --sect: #2e74d6; }
+.paper:nth-of-type(3) { --sect: #2f9a4f; }
+/* LED readout labels: dark screen, amber digits, the section colour as the bezel */
+.sign { background: #0a0d1c; color: #f7a531; border: 3px solid var(--sect); border-radius: 8px; box-shadow: 0 0 0 3px #0a0d1c; font: 400 1.4rem 'Share Tech Mono', monospace; letter-spacing: .08em; text-transform: uppercase; padding: 8px 22px; }
+.sign .cnt { color: #f7a531; }
+.row .num { font-family: 'Share Tech Mono', monospace; color: #f7a531; font-size: 1.2rem; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a green "defused" light in a steel bezel */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%236f86c6'/%3E%3Ccircle cx='24' cy='24' r='17' fill='%2310152c'/%3E%3Ccircle cx='24' cy='24' r='14' fill='%233fd06a'/%3E%3Cpath d='M17 24l5 5 9-10' fill='none' stroke='%230a2a12' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 12px; background: #10152c; color: #a4b0d6; border: 2px solid #3a4a86; }
