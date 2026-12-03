@@ -11,6 +11,7 @@
   // ?profile=<username>: show that account's progress, read-only.
   const PROFILE = new URLSearchParams(location.search).get("profile");
   const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => null) : null;
+  if (PROFILE) document.getElementById("sessionsLink").search = "?profile=" + encodeURIComponent(PROFILE);
   if (PROFILE) document.querySelector(".intro h1").textContent = OWNER ? `${PROFILE}'s challenges` : `No profile called ${PROFILE}`;
   // Last known done ids per game, drawn at once (display only) until the real data arrives. Not for profiles.
   let cache = null;

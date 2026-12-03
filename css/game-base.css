@@ -53,6 +53,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: -1; background: v
 .trail-card { margin: 14px auto 44px; padding: 24px 34px 72px; }
 .sessions-card { position: relative; margin: 0 auto 52px; padding: 24px 34px 28px; background: var(--panel, #fff); border: var(--panel-border, 3px solid #ccc); border-radius: var(--panel-radius, 10px); box-shadow: var(--panel-shadow, none); }
 .sessions-card .trail-head { margin-bottom: 14px; align-items: center; }
+.sessions-card .all-sessions { margin-left: auto; font-weight: 700; color: inherit; }
 .sessions-card .blurb { margin: 0; grid-column: 1 / -1; }
 .row.session .txt b { font-family: var(--font-head); font-weight: 400; }
 .paper { padding: 32px; margin-bottom: 52px; }

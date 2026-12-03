@@ -33,7 +33,7 @@ window.GamePage = { async init(cfg) {
       </section>
       <main id="groups"></main>
       <section class="sessions-card" aria-label="Play sessions">
-        <div class="trail-head"><h2>Sessions</h2>${PROFILE ? '' : '<button type="button" class="btn" id="logSession">Log a session</button>'}</div>
+        <div class="trail-head"><h2>Sessions</h2><a class="all-sessions" href="../../sessions.html?game=${SLUG}${PROFILE ? '&profile=' + encodeURIComponent(PROFILE) : ''}">Gallery</a>${PROFILE ? '' : '<button type="button" class="btn" id="logSession">Log a session</button>'}</div>
         <div id="sessionList" class="rows"></div>
       </section>
       <footer>${esc(META.footer || '')}</footer>
