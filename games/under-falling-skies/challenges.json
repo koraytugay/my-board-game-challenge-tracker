@@ -4,8 +4,8 @@
   "title": "Under Falling Skies",
   "subtitle": "Defend the city. Finish the research.",
   "progressTitle": "Earth’s Defence",
-  "unit": "victories",
-  "footer": "Threat levels, scenarios and the campaign from Under Falling Skies (Tomáš Uhlíř, © Czech Games Edition). Sign in to track your progress."
+  "unit": "challenges",
+  "footer": "Threat levels, scenarios and the campaign from Under Falling Skies (Tomáš Uhlíř, © Czech Games Edition); the other challenges are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -137,27 +137,211 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "cities",
+   "title": "Cities Defended",
+   "kind": "list",
+   "blurb": "Win a game at threat level 1 or higher in each city.",
+   "items": [
+    {
+     "id": "city-roswell",
+     "title": "Defend Roswell",
+     "source": "custom"
+    },
+    {
+     "id": "city-washington-dc",
+     "title": "Defend Washington, DC",
+     "source": "custom"
+    },
+    {
+     "id": "city-new-york",
+     "title": "Defend New York",
+     "source": "custom"
+    },
+    {
+     "id": "city-montreal",
+     "title": "Defend Montreal",
+     "source": "custom"
+    },
+    {
+     "id": "city-havana",
+     "title": "Defend Havana",
+     "source": "custom"
+    },
+    {
+     "id": "city-mexico-city",
+     "title": "Defend Mexico City",
+     "source": "custom"
+    },
+    {
+     "id": "city-rio-de-janeiro",
+     "title": "Defend Rio de Janeiro",
+     "source": "custom"
+    },
+    {
+     "id": "city-moscow",
+     "title": "Defend Moscow",
+     "source": "custom"
+    },
+    {
+     "id": "city-london",
+     "title": "Defend London",
+     "source": "custom"
+    },
+    {
+     "id": "city-paris",
+     "title": "Defend Paris",
+     "source": "custom"
+    },
+    {
+     "id": "city-cairo",
+     "title": "Defend Cairo",
+     "source": "custom"
+    },
+    {
+     "id": "city-johannesburg",
+     "title": "Defend Johannesburg",
+     "source": "custom"
+    },
+    {
+     "id": "city-beijing",
+     "title": "Defend Beijing",
+     "source": "custom"
+    },
+    {
+     "id": "city-tokyo",
+     "title": "Defend Tokyo",
+     "source": "custom"
+    },
+    {
+     "id": "city-seoul",
+     "title": "Defend Seoul",
+     "source": "custom"
+    },
+    {
+     "id": "city-singapore",
+     "title": "Defend Singapore",
+     "source": "custom"
+    },
+    {
+     "id": "city-sydney",
+     "title": "Defend Sydney",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "characters",
+   "title": "Allies",
+   "kind": "list",
+   "blurb": "Win a game at threat level 1 or higher with each character on your team.",
+   "items": [
+    {
+     "id": "character-clinton-harper",
+     "title": "Win with Clinton Harper",
+     "source": "custom"
+    },
+    {
+     "id": "character-samantha-legrand",
+     "title": "Win with Samantha Legrand",
+     "source": "custom"
+    },
+    {
+     "id": "character-jackson-moss",
+     "title": "Win with Jackson Moss",
+     "source": "custom"
+    },
+    {
+     "id": "character-lucia-ortego",
+     "title": "Win with Lucia Ortego",
+     "source": "custom"
+    },
+    {
+     "id": "character-karima-almasi",
+     "title": "Win with Karima Almasi",
+     "source": "custom"
+    },
+    {
+     "id": "character-shanti-aumann",
+     "title": "Win with Shanti Aumann",
+     "source": "custom"
+    },
+    {
+     "id": "character-pieter-bernstein",
+     "title": "Win with Pieter Bernstein",
+     "source": "custom"
+    },
+    {
+     "id": "character-jaroslav-ruzicka",
+     "title": "Win with Jaroslav Růžička",
+     "source": "custom"
+    },
+    {
+     "id": "character-archie-bell",
+     "title": "Win with Archie Bell",
+     "source": "custom"
+    },
+    {
+     "id": "character-jang-chanwook",
+     "title": "Win with Jang Chanwook",
+     "source": "custom"
+    },
+    {
+     "id": "character-wang-lin",
+     "title": "Win with Wang Lin",
+     "source": "custom"
+    },
+    {
+     "id": "character-izox",
+     "title": "Win with Iz’ox",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Command Feats",
+   "kind": "list",
+   "blurb": "At threat level 1 or higher unless the challenge says otherwise.",
+   "items": [
+    {
+     "id": "win-no-damage",
+     "title": "Win without taking any damage",
+     "source": "custom"
+    },
+    {
+     "id": "win-base-fully-excavated",
+     "title": "Win with the whole base excavated",
+     "source": "custom"
+    },
+    {
+     "id": "win-damaged-city-threat-3",
+     "title": "Win on a city’s damaged side at threat level 3 or higher",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 4,
+   "at": 10,
    "name": "Alert"
   },
   {
-   "at": 7,
+   "at": 20,
    "name": "Dig In"
   },
   {
-   "at": 11,
+   "at": 30,
    "name": "Scramble"
   },
   {
-   "at": 14,
+   "at": 40,
    "name": "Strike"
   },
   {
-   "at": 18,
+   "at": 50,
    "name": "Saved"
   }
  ]
