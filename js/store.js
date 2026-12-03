@@ -6,18 +6,7 @@
   const read = (k, empty) => { try { return JSON.parse(localStorage.getItem(k) || empty); } catch (e) { return JSON.parse(empty); } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { throw new Error("This browser would not let me save."); } };
 
-  // Browser sessions for a game. Achievements marked done before sessions existed (bgc:<slug>, kept as is)
-  // each become a session of their own the first time they are read.
-  function localSessions(slug) {
-    const list = read(sKey(slug), "[]");
-    const listed = new Set(list.flatMap((s) => s.ids));
-    const old = Object.entries(read("bgc:" + slug, "{}")).filter(([id, e]) => e && e.done && !listed.has(id));
-    if (old.length) {
-      old.forEach(([id, e]) => list.push({ id: crypto.randomUUID(), date: e.date || window.BGCStore.today(), note: e.note || "", ids: [id] }));
-      write(sKey(slug), list);
-    }
-    return list;
-  }
+  const localSessions = (slug) => read(sKey(slug), "[]");
 
   window.BGCStore = {
     today() {

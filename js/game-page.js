@@ -144,9 +144,8 @@ window.GamePage = { async init(cfg) {
         (linked.length ? `<div class="m-label">Done in ${linked.length > 1 ? 'sessions' : 'session'}</div><ul class="m-linked">${list}</ul>`
           : PROFILE ? '<p class="m-todo">Not done yet.</p>' : '<p class="m-todo">Not done yet. Log a session to tick it.</p><button type="button" class="btn m-log">Log a session with this</button>'),
       signedIn: !!user, owner: OWNER,
-      // Photos added to the achievement itself before sessions existed are shown too.
-      photoKey: linked.length ? { slug: SLUG, id: item.id } : null,
-      extraPhotoKeys: linked.map(s => ({ slug: SLUG, id: 'session-' + s.id })),
+      photoKey: linked.length ? { slug: SLUG, id: 'session-' + linked[0].id } : null,
+      extraPhotoKeys: linked.slice(1).map(s => ({ slug: SLUG, id: 'session-' + s.id })),
     });
     document.querySelectorAll('.bgc-modal .m-link').forEach(b => b.onclick = () => {
       BGCModal.close(); showSession(sessions.find(s => s.id === b.dataset.sid));
