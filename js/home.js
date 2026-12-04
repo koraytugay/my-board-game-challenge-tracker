@@ -13,9 +13,10 @@
   let user = null;
   // ?profile=<username>: show that account's progress, read-only.
   const PROFILE = new URLSearchParams(location.search).get("profile");
-  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => null) : null;
+  let PROFILE_ERR = false;   // a failed lookup is not the same as no such profile
+  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => { PROFILE_ERR = true; return null; }) : null;
   if (PROFILE) document.getElementById("sessionsLink").search = "?profile=" + encodeURIComponent(PROFILE);
-  if (PROFILE) document.querySelector(".intro h1").textContent = OWNER ? `${PROFILE}'s challenges` : `No profile called ${PROFILE}`;
+  if (PROFILE) document.querySelector(".intro h1").textContent = OWNER ? `${PROFILE}'s challenges` : PROFILE_ERR ? 'Could not load this profile right now. Try again in a moment.' : `No profile called ${PROFILE}`;
   // Last known done ids per game, drawn at once (display only) until the real data arrives. Not for profiles.
   let cache = null;
   if (!PROFILE) try { cache = JSON.parse(localStorage.getItem("bgc-cache:home")); } catch (e) {}
@@ -48,7 +49,13 @@
     user = u;
     if (PROFILE) renderProfile(PROFILE); else renderAccount(u);
     const who = PROFILE ? OWNER : u && u.id;
-    try { progress = who ? await BGC.completions(who) : new Map(); } catch (e) { progress = new Map(); }
+    try { progress = who ? await BGC.completions(who) : new Map(); }
+    catch (e) {   // keep what is on screen and the cache; say so instead of showing 0 everywhere
+      const intro = document.querySelector(".intro");
+      if (intro && !intro.querySelector(".load-error")) intro.insertAdjacentHTML("beforeend", '<p class="load-error">Could not load progress right now; showing what this browser saw last. Reload to try again.</p>');
+      document.documentElement.classList.add("ready");
+      return;
+    }
     cache = null; draw();
     if (PROFILE) return;
     const seen = {};

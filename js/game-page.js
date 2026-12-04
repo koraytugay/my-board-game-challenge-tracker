@@ -10,7 +10,8 @@ window.GamePage = { async init(cfg) {
   let sessionsError = '';
   // ?profile=<username>: show that account's progress, read-only (no logging, no editing).
   const PROFILE = new URLSearchParams(location.search).get('profile');
-  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => null) : null;
+  let PROFILE_ERR = false;   // a failed lookup is not the same as no such profile
+  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => { PROFILE_ERR = true; return null; }) : null;
   const profileQS = PROFILE ? '?profile=' + encodeURIComponent(PROFILE) : '';
 
   const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
@@ -225,7 +226,7 @@ window.GamePage = { async init(cfg) {
     if (PROFILE) renderProfile(PROFILE); else renderAccount(u);
     if (BGCModal.isOpen()) return;   // don't pull the data out from under an open dialog
     try {
-      if (PROFILE && !OWNER) throw new Error(`there is no profile called ${PROFILE}`);
+      if (PROFILE && !OWNER) throw new Error(PROFILE_ERR ? 'the profile could not be loaded right now' : `there is no profile called ${PROFILE}`);
       sessions = PROFILE ? await BGC.sessions(SLUG, OWNER) : await BGCStore.sessions(SLUG, u); sessionsError = '';
       if (CACHE) localStorage.setItem(CACHE, JSON.stringify(sessions));
     } catch (e) { sessions = []; sessionsError = 'Could not load the sessions: ' + e.message; }

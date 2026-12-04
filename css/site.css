@@ -86,3 +86,4 @@ body.home::before { content: ''; position: fixed; inset: 0; z-index: -1; backgro
 .s-pager { display: flex; justify-content: space-between; margin-top: 22px; }
 .s-pager .btn { text-decoration: none; }
 .s-count[hidden], .s-thumbs[hidden] { display: none; }
+.load-error { margin: 10px 0 0; color: #8a2a1e; font-weight: 700; }

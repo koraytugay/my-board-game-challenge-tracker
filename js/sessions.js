@@ -4,7 +4,8 @@
   const main = document.getElementById("main");
   const q = new URLSearchParams(location.search);
   const GAME = q.get("game"), ID = q.get("id"), PROFILE = q.get("profile");
-  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => null) : null;
+  let PROFILE_ERR = false;   // a failed lookup is not the same as no such profile
+  const OWNER = PROFILE ? await BGC.profileId(PROFILE).catch(() => { PROFILE_ERR = true; return null; }) : null;
   const games = (await (await fetch("data/games.json")).json()).sort((a, b) => a.name.localeCompare(b.name));
   const gameBy = new Map(games.map((g) => [g.slug, g]));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -128,7 +129,7 @@
     const key = user ? user.id : "";
     if (key === drawnFor) return;
     drawnFor = key;
-    if (PROFILE && !OWNER) { main.innerHTML = `<section class="intro"><h1>No profile called ${esc(PROFILE)}</h1></section>`; return; }
+    if (PROFILE && !OWNER) { main.innerHTML = `<section class="intro"><h1>${PROFILE_ERR ? 'Could not load this profile right now' : 'No profile called ' + esc(PROFILE)}</h1></section>`; return; }
     try {
       const { who, all } = await load(user);
       await (ID ? drawDetail(all, who) : drawList(all, who));
