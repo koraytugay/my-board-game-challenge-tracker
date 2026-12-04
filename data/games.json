@@ -492,5 +492,18 @@
       "#efe2c4",
       "#6fc8f0"
     ]
+  },
+  {
+    "slug": "mayor-of-chicago",
+    "name": "Mayor of Chicago",
+    "blurb": "Buy votes, hire shady assistants and outpoll a crooked rival.",
+    "box": "games/mayor-of-chicago/box.jpg",
+    "total": 9,
+    "colors": [
+      "#a8342a",
+      "#1c1a1a",
+      "#e9dfc8",
+      "#f2b134"
+    ]
   }
 ]

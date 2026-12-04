@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "name": "Mayor of Chicago",
+  "title": "Mayor of Chicago",
+  "subtitle": "A solo race for City Hall",
+  "progressTitle": "Election Night",
+  "unit": "achievements",
+  "footer": "The opponent levels are from Mayor of Chicago (Xavier Georges, art by Adrien Cantone and Soanja Connac, inPatience); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "opponents",
+   "title": "On the Ballot",
+   "kind": "list",
+   "blurb": "Beat the opponent card: finish with more Votes, or tie with less Corruption.",
+   "items": [
+    {
+     "id": "beat-1star",
+     "title": "Beat a one-star opponent",
+     "source": "official"
+    },
+    {
+     "id": "beat-2star",
+     "title": "Beat a two-star opponent",
+     "source": "official"
+    },
+    {
+     "id": "beat-3star",
+     "title": "Beat a three-star opponent",
+     "source": "official"
+    },
+    {
+     "id": "beat-all-8",
+     "title": "Beat all eight opponents",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "title": "Clean Campaign",
+   "kind": "list",
+   "blurb": "Read them off the final tally.",
+   "items": [
+    {
+     "id": "no-corruption",
+     "title": "Win with no Corruption at the end",
+     "source": "custom"
+    },
+    {
+     "id": "full-grid",
+     "title": "Win with no missing card in the city grid",
+     "source": "custom"
+    },
+    {
+     "id": "ten-assistants",
+     "title": "Win after hiring all 10 assistants",
+     "source": "custom"
+    },
+    {
+     "id": "no-booze",
+     "title": "Win without ever hiring with Booze",
+     "source": "custom"
+    },
+    {
+     "id": "landslide",
+     "title": "Win a three-star race by 5+ Votes",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Ward"
+  },
+  {
+   "at": 4,
+   "name": "Precinct"
+  },
+  {
+   "at": 6,
+   "name": "District"
+  },
+  {
+   "at": 9,
+   "name": "City Hall"
+  }
+ ]
+}

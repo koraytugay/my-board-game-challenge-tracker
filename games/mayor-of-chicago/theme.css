@@ -1,0 +1,40 @@
+/* Mayor of Chicago. Palette from the box: old brick red, pasted-poster cream, soot black, campaign red and a brass gold.
+   Signature: a tall condensed black title (Oswald) on a cream campaign poster pasted to the wall, a row of ballot stars
+   over the progress card, black campaign-sash section labels, and a round "vote" campaign-button done stamp. */
+:root {
+  --font-head: 'Oswald', system-ui, sans-serif; --font-body: 'Crimson Pro', Georgia, serif;
+  --ink: #1c1a1a; --ink-soft: #4e4642;
+  --accent: #a8342a; --on-accent: #fff; --bar-ink: #1c1a1a;
+  --panel: #f3ecdc; --panel-border: 3px solid #1c1a1a; --panel-radius: 2px; --panel-shadow: 0 0 0 6px #e9dfc8, 0 0 0 9px #1c1a1a;
+  --row-bg: #fbf6ea; --row-border: #ddd0b4; --done-bg: #fbefd0; --done-border: #c98f1a; --modal-bg: #f3ecdc;
+  --track-bg: #e6dcc4; --track-fill: #a8342a; --stop-off: #c4b494; --stop-on: #1c1a1a;
+  --bg-color: #744f4c; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated campaign wall (brick, torn posters, a night skyline above, a searchlight) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #a8342a; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 2px; background: #f3ecdc; color: #1c1a1a; border: 3px solid #1c1a1a; }
+
+/* Hero: a pasted campaign poster */
+.hero h1 { display: inline-block; padding: 8px 36px 6px; background: #e9dfc8; border: 3px solid #1c1a1a; font: 700 clamp(2.4rem, 10vw, 5.4rem)/1.05 'Oswald', sans-serif; color: #1c1a1a; letter-spacing: .02em; text-transform: uppercase; }
+.hero .sub { margin-top: 12px; display: table; margin-inline: auto; padding: 4px 18px; background: #a8342a; color: #fff; font: 500 1rem 'Oswald', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+
+/* Signature: five ballot stars */
+.trail-card { padding-top: 60px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 14px; width: 180px; height: 30px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 30'%3E%3Cg fill='%23a8342a' stroke='%231c1a1a' stroke-width='1.5'%3E%3Cpath id='s' d='M18 3l3.5 8 8.7.8-6.6 5.8 2 8.5L18 21.6 10.4 26l2-8.5-6.6-5.8 8.7-.8Z'/%3E%3Cuse href='%23s' x='36'/%3E%3Cuse href='%23s' x='72' fill='%23c98f1a'/%3E%3Cuse href='%23s' x='108'/%3E%3Cuse href='%23s' x='144'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #1c1a1a; }
+.paper:nth-of-type(2) { --sect: #a8342a; }
+/* campaign sashes: the colour band with thin cream pinstripes top and bottom */
+.sign { border: 0; border-radius: 0; box-shadow: inset 0 4px 0 var(--sect), inset 0 6px 0 #e9dfc8, inset 0 -4px 0 var(--sect), inset 0 -6px 0 #e9dfc8; padding: 10px 28px; font: 700 1.35rem 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.row { border-radius: 2px; }
+.row .num { font: 700 1.1rem 'Oswald', sans-serif; color: #a8342a; }
+.row .txt { font-weight: 600; font-size: 1.1rem; }
+
+/* Done stamp: a campaign button with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23e9dfc8' stroke='%231c1a1a' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='15' fill='%23a8342a'/%3E%3Cpath d='M16 24l6 6 10-11' fill='none' stroke='%23fff' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; background: #1c1a1a; color: #e9dfc8; }
