@@ -87,10 +87,13 @@ window.GamePage = { async init(cfg) {
   function openSession(s) {
     let saved = sessions.some(x => x.id === s.id);
     // shortcut: writes are not rolled back on failure, only reported; add rollback if saves start failing in practice.
+    // Saves run one at a time, each sending the session as it is then, so a slow earlier save cannot land last and undo a later tick.
+    let queue = Promise.resolve();
     const save = () => {
       if (!saved) { saved = true; sessions.push(s); }
       drawSessions(); sync();
-      return BGCStore.saveSession(SLUG, s, user).catch(err => toast('Could not save the session: ' + (err.message || err)));
+      queue = queue.then(() => BGCStore.saveSession(SLUG, s, user)).catch(err => toast('Could not save the session: ' + (err.message || err)));
+      return queue;
     };
     if (!saved && s.ids.length) save();   // opened from an achievement with it ticked: keep it even if nothing else changes
     const pick = DATA.groups.map(g => `<fieldset class="s-group"><legend>${esc(g.title)}</legend>${g.items.map(it =>
@@ -106,6 +109,7 @@ window.GamePage = { async init(cfg) {
       onDelete: async () => {
         if (!saved) return true;
         if (!confirm('Delete this session and its photos? Achievements it ticked are no longer done, unless another session ticked them too.')) return false;
+        await queue;   // a save still in flight would otherwise re-create the row after the delete
         try { await BGCStore.removeSession(SLUG, s.id, user); } catch (e) { toast('Could not delete: ' + (e.message || e)); return false; }
         sessions = sessions.filter(x => x.id !== s.id); drawSessions(); sync(); return true;
       },
