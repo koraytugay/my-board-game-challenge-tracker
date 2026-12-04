@@ -1,6 +1,6 @@
 /* Friday. Palette from the box: driftwood browns, sand yellow, lagoon teal, jungle green.
    Signature: a carved-wood title (Rye) on a plank sign, a castaway's tally of days scratched over the progress card,
-   driftwood plank section labels with a nail at each end, and a footprint-in-the-sand done stamp. */
+   driftwood plank section labels with a nail at each end, and a tally-of-days done stamp. */
 :root {
   --font-head: 'Rye', Georgia, serif; --font-body: 'Cabin', system-ui, sans-serif;
   --ink: #3a2a12; --ink-soft: #6b5631;
@@ -36,9 +36,9 @@ body::before { background-image: url('bg.svg'); }
 .row .num { font-family: 'Rye', serif; color: #7b5a2a; }
 .row .txt { font-weight: 600; }
 
-/* Done stamp: a bare footprint pressed into sand, with a check */
+/* Done stamp: five days scratched as a tally on a wooden disc, like the progress card */
 .status {
   transform: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23eddf4a' stroke='%234a3312' stroke-width='3'/%3E%3Cg fill='%234a3312'%3E%3Cellipse cx='24' cy='29' rx='7' ry='10'/%3E%3Ccircle cx='17.5' cy='14' r='2.6'/%3E%3Ccircle cx='22' cy='11.5' r='2.8'/%3E%3Ccircle cx='27' cy='11.5' r='2.4'/%3E%3Ccircle cx='31' cy='13.5' r='2'/%3E%3C/g%3E%3Cpath d='M20 29l3 3 6-7' fill='none' stroke='%23eddf4a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23a5822f' stroke='%234a3312' stroke-width='3'/%3E%3Cg stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M15 13v22M21 13v22M27 13v22M33 13v22' stroke='%23fbf4d6'/%3E%3Cpath d='M10 31l28-14' stroke='%233a2a12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
 }
 footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #4a3312; color: #fbf4d6; }
