@@ -1,6 +1,12 @@
 // All Supabase access lives here, so the rest of the site never touches it directly.
 // Needs js/config.js and the supabase-js CDN script loaded first.
 (function () {
+  // If the CDN script was blocked or failed its integrity check, run signed out: progress stays in this browser.
+  if (!window.supabase) {
+    const off = () => Promise.reject(new Error("Sign-in is unavailable right now: the Supabase script did not load."));
+    window.BGC = new Proxy({}, { get: (_, k) => (k === "user" ? async () => null : k === "onAuthChange" ? () => {} : off) });
+    return;
+  }
   const { supabaseUrl, supabaseKey } = window.BGC_CONFIG;
   const sb = window.supabase.createClient(supabaseUrl, supabaseKey);
 
