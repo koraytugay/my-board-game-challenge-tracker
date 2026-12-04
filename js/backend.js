@@ -89,14 +89,15 @@
         { id: s.id, game_slug: gameSlug, played_on: s.date || window.BGCStore.today(), note: s.note || "", challenge_ids: s.ids });
       if (error) throw error;
     },
+    // Row first, photos after: if the photo removal fails the files are only orphaned, never a session left without its photos.
     async removeSession(gameSlug, id) {
       const photos = await window.BGC.photoList(gameSlug, "session-" + id);
-      if (photos.length) {
-        const { error } = await sb.storage.from("bgc-photos").remove(photos.map((p) => p.path));
-        if (error) throw error;
-      }
       const { error } = await sb.from("bgc_sessions").delete().eq("id", id);
       if (error) throw error;
+      if (photos.length) {
+        const { error: e } = await sb.storage.from("bgc-photos").remove(photos.map((p) => p.path));
+        if (e) console.warn("Session deleted, but its photos were not removed:", e);
+      }
     },
   };
 })();
