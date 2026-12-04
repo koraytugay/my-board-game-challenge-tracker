@@ -1,0 +1,46 @@
+/* Next Station: London. Palette from the box: sky blue line-art city, hot pink lettering with a yellow inner line,
+   sunshine yellow platform, deep navy.
+   Signature: the box's hollow neon "LONDON" (Monoton) in pink, a drawn Tube line with the four station symbols
+   (square, triangle, pentagon, circle) on the progress card, line-colour pill labels with white end stations,
+   and an interchange-station done stamp. */
+:root {
+  --font-head: 'Righteous', system-ui, sans-serif; --font-body: 'Nunito Sans', system-ui, sans-serif;
+  --ink: #28235d; --ink-soft: #5a5a8c;
+  --accent: #e71576; --on-accent: #fff; --bar-ink: #28235d;
+  --panel: #ffffff; --panel-border: 4px solid #28235d; --panel-radius: 16px; --panel-shadow: 0 0 0 6px #feed01;
+  --row-bg: #f4fbff; --row-border: #bfe4f8; --done-bg: #fff8b8; --done-border: #e71576; --modal-bg: #ffffff;
+  --track-bg: #e2f2fb; --track-fill: #e71576; --stop-off: #9fb5d6; --stop-on: #28235d;
+  --bg-color: #82d0f6; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated London (white line-art landmarks on sky blue, a yellow platform, a pink-fronted train) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #e71576; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #fff; color: #28235d; border: 3px solid #28235d; }
+
+/* Hero: hollow neon letters like the box */
+.hero h1 { display: inline-block; padding: 8px 34px 2px; border-radius: 18px; background: #fff; border: 4px solid #28235d; font: 400 clamp(2.6rem, 11vw, 6rem)/1.1 'Monoton', cursive; color: #e71576; }
+.hero .sub { margin-top: 12px; display: table; margin-inline: auto; padding: 4px 18px; border-radius: 999px; background: #28235d; color: #feed01; font: 400 1.05rem 'Righteous', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Signature: a drawn Tube line through the four station symbols */
+.trail-card { padding-top: 60px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 14px; width: 340px; max-width: calc(100% - 40px); height: 34px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='34'%3E%3Cpath d='M20 17H320' stroke='%23e71576' stroke-width='7' stroke-linecap='round'/%3E%3Cg fill='%23fff' stroke='%2328235d' stroke-width='3'%3E%3Crect x='8' y='5' width='24' height='24' rx='3'/%3E%3Cpath d='M100 4L114 29H86Z'/%3E%3Cpath d='M170 4l13 9.5-5 15.5h-16l-5-15.5Z'/%3E%3Ccircle cx='240' cy='17' r='12'/%3E%3Crect x='308' y='5' width='24' height='24' rx='3'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #e71576; }
+.paper:nth-of-type(2) { --sect: #3a7fd5; }
+.paper:nth-of-type(3) { --sect: #8b3fb8; }
+.paper:nth-of-type(4) { --sect: #2e9a5a; }
+/* line-colour pills with a white station at each end */
+.sign { position: relative; border: 3px solid #28235d; border-radius: 999px; box-shadow: none; padding: 8px 44px; font-size: 1.5rem; }
+.sign::before, .sign::after { content: ''; position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid #28235d; }
+.sign::before { left: 12px; } .sign::after { right: 12px; }
+.row { border-radius: 12px; border-width: 2px; }
+.row .num { font-family: var(--font-head); color: #e71576; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: an interchange station (white circle, navy ring) with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M2 24H46M24 2V46' stroke='%23e71576' stroke-width='6'/%3E%3Ccircle cx='24' cy='24' r='16' fill='%23fff' stroke='%2328235d' stroke-width='5'/%3E%3Cpath d='M17 24l5 5 9-10' fill='none' stroke='%2328235d' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 999px; background: #28235d; color: #fff; }

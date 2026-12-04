@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "name": "Next Station: London",
+  "title": "London",
+  "subtitle": "Next Station, solo",
+  "progressTitle": "Mind the Gap",
+  "unit": "achievements",
+  "footer": "The solo table, Shared Objectives and modules from Next Station London (Matthew Dunstan, art by Maxime Morin, Blue Orange); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "The Mayor's Verdict",
+   "kind": "list",
+   "blurb": "Solo: draw all four lines in the order of your pencils, then check the achievement table.",
+   "items": [
+    {
+     "id": "solo-91",
+     "title": "Score 91+ (get back on track)",
+     "source": "official"
+    },
+    {
+     "id": "solo-106",
+     "title": "Score 106+",
+     "source": "official"
+    },
+    {
+     "id": "solo-121",
+     "title": "Score 121+ (nearly there)",
+     "source": "official"
+    },
+    {
+     "id": "solo-136",
+     "title": "Score 136+ (the Mayor will hire you)",
+     "source": "official"
+    },
+    {
+     "id": "solo-151",
+     "title": "Score 151+ (an underground transport expert)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "objectives",
+   "title": "Shared Objectives",
+   "kind": "list",
+   "blurb": "The five Shared Objective cards: complete each one in a game where it is drawn.",
+   "items": [
+    {
+     "id": "obj-tourist-sites",
+     "title": "Connect your network to all 5 tourist sites",
+     "source": "official"
+    },
+    {
+     "id": "obj-central",
+     "title": "Connect your network to all 9 stations of the central district",
+     "source": "official"
+    },
+    {
+     "id": "obj-thames",
+     "title": "Cross the Thames at least 6 times",
+     "source": "official"
+    },
+    {
+     "id": "obj-interchanges",
+     "title": "Build 8+ Interchange stations",
+     "source": "official"
+    },
+    {
+     "id": "obj-all-districts",
+     "title": "Reach at least one station in all 13 districts",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Advanced Modules",
+   "kind": "list",
+   "blurb": "Solo with modules: deduct 10 points per module before checking the table.",
+   "items": [
+    {
+     "id": "modules-objectives-121",
+     "title": "Score 121+ with the Shared Objectives (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-powers-121",
+     "title": "Score 121+ with the Pencil Powers (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-both-121",
+     "title": "Score 121+ with both modules (after the deduction)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Network Feats",
+   "kind": "list",
+   "blurb": "Read them off the finished map.",
+   "items": [
+    {
+     "id": "line-40",
+     "title": "A single line worth 40+ points",
+     "source": "custom"
+    },
+    {
+     "id": "interchanges-25",
+     "title": "25+ points from Interchange stations",
+     "source": "custom"
+    },
+    {
+     "id": "tourist-25",
+     "title": "The full 25 points from tourist sites",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Zone 1"
+  },
+  {
+   "at": 6,
+   "name": "Zone 2"
+  },
+  {
+   "at": 10,
+   "name": "Zone 3"
+  },
+  {
+   "at": 13,
+   "name": "Zone 4"
+  },
+  {
+   "at": 16,
+   "name": "Zone 5"
+  }
+ ]
+}

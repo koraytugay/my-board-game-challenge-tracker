@@ -310,5 +310,18 @@
       "#d7e0ba",
       "#4f8a8b"
     ]
+  },
+  {
+    "slug": "next-station-london",
+    "name": "Next Station: London",
+    "blurb": "Flip, sketch and stretch four Tube lines across the Thames.",
+    "box": "games/next-station-london/box.jpg",
+    "total": 16,
+    "colors": [
+      "#e71576",
+      "#28235d",
+      "#82d0f6",
+      "#feed01"
+    ]
   }
 ]
