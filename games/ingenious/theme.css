@@ -1,0 +1,38 @@
+/* Ingenious. Palette from the box: a black hex board, silver lettering, and the six glowing symbol colours
+   (green, yellow, blue, red, orange, purple). Signature: a wide silver title (Michroma) on black, the six symbol
+   colours in a hex ring over the progress card, dark hexagon-ended section labels, and a hex tile done stamp. */
+:root {
+  --font-head: 'Michroma', system-ui, sans-serif; --font-body: 'Hind', system-ui, sans-serif;
+  --ink: #1c1c22; --ink-soft: #55555e;
+  --accent: #8a3a9a; --on-accent: #fff; --bar-ink: #1c1c22;
+  --panel: #f4f4f6; --panel-border: 3px solid #2a2a30; --panel-radius: 8px; --panel-shadow: 0 0 0 5px #3a3a42;
+  --row-bg: #fff; --row-border: #dcdce2; --done-bg: #eafaee; --done-border: #3ad65a; --modal-bg: #f4f4f6;
+  --track-bg: #e2e2e8; --track-fill: #8a3a9a; --stop-off: #c2c2ca; --stop-on: #1c1c22;
+  --bg-color: #141416; --bg-pos: center top; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated dark hex board with glowing coloured symbols in the side columns */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #d8d8de; color: #141416; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 6px; background: #141416; color: #d8d8de; border: 2px solid #8a8a94; }
+
+.hero h1 { font: 400 clamp(2.2rem, 9vw, 4.8rem)/1.1 'Michroma', sans-serif; color: #d8d8de; letter-spacing: .08em; text-transform: uppercase; }
+.hero .sub { margin-top: 10px; font: 500 1.1rem var(--font-body); color: #d8d8de; }
+
+/* Signature: the six symbol colours in a hex ring */
+.trail-card { padding-top: 76px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 8px; width: 64px; height: 64px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 18V46L32 60L8 46V18Z' fill='%23141416'/%3E%3Ccircle cx='32' cy='14' r='6' fill='%233ad65a'/%3E%3Ccircle cx='48' cy='23' r='6' fill='%23f2d23a'/%3E%3Ccircle cx='48' cy='41' r='6' fill='%2348c8f0'/%3E%3Ccircle cx='32' cy='50' r='6' fill='%23f0443a'/%3E%3Ccircle cx='16' cy='41' r='6' fill='%23f08a2a'/%3E%3Ccircle cx='16' cy='23' r='6' fill='%23d04ad8'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #1c1c22; }
+.paper:nth-of-type(2) { --sect: #5a2a6a; }
+/* labels with pointed hexagon ends, symmetric */
+.sign { border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); padding: 10px 34px; font: 400 1.05rem 'Michroma', sans-serif; letter-spacing: .06em; }
+.row { border-radius: 6px; }
+.row .num { font: 400 1rem 'Michroma', sans-serif; color: #8a3a9a; }
+
+/* Done stamp: a black hex tile with a green check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3L42 13.5V34.5L24 45L6 34.5V13.5Z' fill='%23141416' stroke='%238a8a94' stroke-width='2'/%3E%3Cpath d='M15 24l6 6 12-12' fill='none' stroke='%233ad65a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 8px; background: #2a2a30; color: #d8d8de; }

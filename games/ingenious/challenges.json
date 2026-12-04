@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "name": "Ingenious",
+  "title": "Ingenious",
+  "subtitle": "Solitaire: raise your weakest colour",
+  "progressTitle": "Score Board",
+  "unit": "achievements",
+  "footer": "Ingenious is by Reiner Knizia (KOSMOS). Its solitaire rules give no rating table, so every challenge here is custom and the score tiers are guesses. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "lowest",
+   "title": "Lowest Colour",
+   "kind": "list",
+   "blurb": "Solo uses a double score track (36 per colour) and no bonus turns; your score is your lowest colour.",
+   "items": [
+    {
+     "id": "low-12",
+     "title": "Finish with every colour at 12 or more",
+     "source": "custom"
+    },
+    {
+     "id": "low-18",
+     "title": "Finish with every colour at 18 or more",
+     "source": "custom"
+    },
+    {
+     "id": "low-24",
+     "title": "Finish with every colour at 24 or more",
+     "source": "custom"
+    },
+    {
+     "id": "low-30",
+     "title": "Finish with every colour at 30 or more",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Brilliant Moves",
+   "kind": "list",
+   "blurb": "Watch for these during the game.",
+   "items": [
+    {
+     "id": "first-18",
+     "title": "Push a colour past 18 onto the second track",
+     "source": "custom"
+    },
+    {
+     "id": "one-tile-10",
+     "title": "Score 10 or more points with a single tile",
+     "source": "custom"
+    },
+    {
+     "id": "one-colour-36",
+     "title": "Max out a colour at 36",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Green"
+  },
+  {
+   "at": 3,
+   "name": "Blue"
+  },
+  {
+   "at": 5,
+   "name": "Purple"
+  },
+  {
+   "at": 7,
+   "name": "Ingenious"
+  }
+ ]
+}

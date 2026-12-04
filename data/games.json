@@ -570,5 +570,18 @@
       "#3a8c8c",
       "#5aa6e0"
     ]
+  },
+  {
+    "slug": "ingenious",
+    "name": "Ingenious",
+    "blurb": "Lay two-symbol tiles on a hex board and lift your weakest colour.",
+    "box": "games/ingenious/box.jpg",
+    "total": 7,
+    "colors": [
+      "#141416",
+      "#3ad65a",
+      "#f2d23a",
+      "#d04ad8"
+    ]
   }
 ]
