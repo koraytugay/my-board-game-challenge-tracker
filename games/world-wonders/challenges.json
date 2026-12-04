@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "name": "World Wonders",
+  "title": "World Wonders",
+  "subtitle": "Solo against the rival builder",
+  "progressTitle": "Greatest City of Antiquity",
+  "unit": "achievements",
+  "footer": "Solo modes and the Common Objective variant from the World Wonders rulebook (Zé Mendes, Arcane Wonders / Mundus / Meeple BR); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "The Rival Builder",
+   "kind": "list",
+   "blurb": "Solo: the Solo cards discard items for a pretend opponent, which always plays first. Beat its score at the end.",
+   "items": [
+    {
+     "id": "beat-easy",
+     "title": "Beat the opponent on Easy (the sum of your three resource tracks)",
+     "source": "official"
+    },
+    {
+     "id": "beat-hard",
+     "title": "Beat the opponent on Hard (plus the points on its Monument cards)",
+     "source": "official"
+    },
+    {
+     "id": "hard-common-objectives",
+     "title": "Beat Hard with the advanced Common Objective cards",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Wonders of the Age",
+   "kind": "list",
+   "blurb": "Read them off your finished city.",
+   "items": [
+    {
+     "id": "score-70",
+     "title": "Score 70+ points",
+     "source": "custom"
+    },
+    {
+     "id": "score-90",
+     "title": "Score 90+ points",
+     "source": "custom"
+    },
+    {
+     "id": "hard-4-monuments",
+     "title": "Beat Hard with 4+ Monuments built",
+     "source": "custom"
+    },
+    {
+     "id": "hard-every-district",
+     "title": "Beat Hard with a city district of every building type",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Road"
+  },
+  {
+   "at": 3,
+   "name": "Market"
+  },
+  {
+   "at": 4,
+   "name": "Temple"
+  },
+  {
+   "at": 6,
+   "name": "Monument"
+  },
+  {
+   "at": 7,
+   "name": "Wonder"
+  }
+ ]
+}

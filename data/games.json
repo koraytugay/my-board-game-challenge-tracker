@@ -297,5 +297,18 @@
       "#9bca77",
       "#ffb407"
     ]
+  },
+  {
+    "slug": "world-wonders",
+    "name": "World Wonders",
+    "blurb": "Lay the roads, raise the monuments, outbuild the ages.",
+    "box": "games/world-wonders/box.jpg",
+    "total": 7,
+    "colors": [
+      "#c4532a",
+      "#5a3a24",
+      "#d7e0ba",
+      "#4f8a8b"
+    ]
   }
 ]
