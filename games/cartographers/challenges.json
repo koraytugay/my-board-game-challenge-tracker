@@ -137,11 +137,6 @@
    "blurb": "Solo or with others. Check the score boxes on your map sheet.",
    "items": [
     {
-     "id": "edict-20-in-a-season",
-     "title": "Score 20 or more stars from one scoring card in a single season",
-     "source": "custom"
-    },
-    {
      "id": "score-100",
      "title": "Score 100 or more stars in total",
      "source": "custom"
@@ -173,7 +168,7 @@
    "name": "Fall"
   },
   {
-   "at": 22,
+   "at": 21,
    "name": "Winter"
   }
  ]

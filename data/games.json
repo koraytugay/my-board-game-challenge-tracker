@@ -186,7 +186,7 @@
     "name": "Cartographers",
     "blurb": "Draw the queen's lands before the goblins scribble on them.",
     "box": "games/cartographers/box.jpg",
-    "total": 22,
+    "total": 21,
     "colors": [
       "#c8912a",
       "#1f4a66",
@@ -225,7 +225,7 @@
     "name": "Dungeons, Dice & Danger",
     "blurb": "Pair the dice, crawl the map, and leave the boss for last.",
     "box": "games/dungeons-dice-and-danger/box.jpg",
-    "total": 29,
+    "total": 24,
     "colors": [
       "#2c4f8c",
       "#1d2f55",
@@ -394,7 +394,7 @@
     "name": "Scoundrel",
     "blurb": "Fight, flee and drink your way through a deck of cards.",
     "box": "games/scoundrel/box.jpg",
-    "total": 11,
+    "total": 9,
     "colors": [
       "#8a4a26",
       "#3a1a0e",
@@ -589,7 +589,7 @@
     "name": "Forest Shuffle",
     "blurb": "Grow a forest of trees and the animals on them, against Anna the Automa.",
     "box": "games/forest-shuffle/box.jpg",
-    "total": 36,
+    "total": 6,
     "colors": [
       "#2f4a1e",
       "#a9c46a",

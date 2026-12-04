@@ -28,11 +28,6 @@
    "blurb": "A win scores your life; a loss scores your life minus every monster left.",
    "items": [
     {
-     "id": "loss-10",
-     "title": "Lose with a score of -10 or better (so close)",
-     "source": "custom"
-    },
-    {
      "id": "score-10",
      "title": "Win with a score of 10+",
      "source": "custom"
@@ -79,11 +74,6 @@
      "id": "weapon-five",
      "title": "Stack 5 Monsters on one Weapon",
      "source": "custom"
-    },
-    {
-     "id": "two-of-diamonds",
-     "title": "Win while the 2 of Diamonds is your equipped Weapon at the end",
-     "source": "custom"
     }
    ]
   }
@@ -98,15 +88,15 @@
    "name": "Room 3"
   },
   {
-   "at": 6,
+   "at": 5,
    "name": "Room 6"
   },
   {
-   "at": 8,
+   "at": 7,
    "name": "Room 9"
   },
   {
-   "at": 11,
+   "at": 9,
    "name": "Daylight"
   }
  ]

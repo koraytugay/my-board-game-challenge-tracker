@@ -144,26 +144,6 @@
      "source": "custom"
     },
     {
-     "id": "score-70-annoyed-animals",
-     "title": "Annoyed Animals: score 70+",
-     "source": "custom"
-    },
-    {
-     "id": "score-70-clumsy-cultists",
-     "title": "Clumsy Cultists: score 70+",
-     "source": "custom"
-    },
-    {
-     "id": "score-70-puzzled-pyramid",
-     "title": "Puzzled Pyramid: score 70+",
-     "source": "custom"
-    },
-    {
-     "id": "score-70-defiant-dinosaurs",
-     "title": "Defiant Dinosaurs: score 70+",
-     "source": "custom"
-    },
-    {
      "id": "clear-no-life-lost",
      "title": "Clear a dungeon without losing a Life point",
      "source": "custom"
@@ -177,34 +157,29 @@
      "id": "clear-no-chest",
      "title": "Clear a dungeon without opening a Treasure chest",
      "source": "custom"
-    },
-    {
-     "id": "dinosaurs-100",
-     "title": "Defiant Dinosaurs: score 100+",
-     "source": "custom"
     }
    ]
   }
  ],
  "trail": [
   {
-   "at": 6,
+   "at": 5,
    "name": "Torch"
   },
   {
-   "at": 12,
+   "at": 10,
    "name": "Rubble"
   },
   {
-   "at": 17,
+   "at": 15,
    "name": "Monster"
   },
   {
-   "at": 23,
+   "at": 20,
    "name": "Boss"
   },
   {
-   "at": 29,
+   "at": 24,
    "name": "Treasure"
   }
  ]
