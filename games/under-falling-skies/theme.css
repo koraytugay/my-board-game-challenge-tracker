@@ -17,7 +17,7 @@ body::before { background-image: url('bg.svg'); }
 .back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 3px; background: #21030f; color: #faf6e7; }
 
 /* Hero: the box's stacked condensed title in cream and gold with a dark edge */
-.hero h1 { font-family: var(--font-head); font-weight: 900; line-height: .9; text-transform: uppercase; color: #f8dfae; text-shadow: 0 4px 0 #21030f, 0 0 12px #21030f, 0 0 30px #21030f; }
+.hero h1 { font-family: var(--font-head); font-weight: 900; line-height: .9; text-transform: uppercase; color: #f8dfae; text-shadow: 0 0 4px #21030f, 0 0 12px #21030f, 0 0 30px #21030f; }
 .hero h1 span { display: block; }
 .hero h1 .small { font-size: clamp(1.6rem, 6vw, 3.2rem); letter-spacing: .12em; }
 .hero h1 .big { font-size: clamp(3rem, 12vw, 7rem); }

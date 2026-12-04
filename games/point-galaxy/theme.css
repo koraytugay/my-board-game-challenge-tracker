@@ -4,7 +4,7 @@
   --font-head: 'Fredoka', sans-serif; --font-body: 'Nunito', system-ui, sans-serif;
   --ink: #2a1650; --ink-soft: #6a5a85;
   --accent: #5b2a9e; --on-accent: #fff; --bar-ink: #fff;
-  --panel: rgba(255, 255, 255, .95); --panel-border: 2px solid rgba(255, 255, 255, .9); --panel-radius: 14px; --panel-shadow: 0 8px 28px rgba(30, 8, 70, .3);
+  --panel: rgba(255, 255, 255, .95); --panel-border: 2px solid rgba(255, 255, 255, .9); --panel-radius: 14px; --panel-shadow: 0 0 28px rgba(30, 8, 70, .3);
   --row-bg: #fbf8ff; --row-border: #d9cdee; --done-bg: #f0e6ff; --done-border: #5b2a9e; --modal-bg: #fbf8ff;
   --track-bg: #e4d9f5; --track-fill: linear-gradient(90deg, #2ea3df, #6cbf3f, #f08a3c, #e0509a); --stop-off: #fff; --stop-ink: #6a5a85; --stop-on: #5b2a9e;
   --bg-color: #4b2189; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;

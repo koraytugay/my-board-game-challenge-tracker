@@ -44,14 +44,14 @@ body.home::before { content: ''; position: fixed; inset: 0; z-index: -1; backgro
 .meter i { display: block; height: 100%; background: var(--c1); border-radius: 99px; }
 .ready .meter i { transition: width .4s; }
 .count { margin-top: 6px; font-weight: 700; font-size: .9rem; }
-.game-card.complete::after { content: "★"; position: absolute; top: 8px; right: 12px; font-size: 2rem; color: var(--accent-3); text-shadow: 0 2px 0 #0004; }
+.game-card.complete::after { content: "★"; position: absolute; top: 8px; right: 12px; font-size: 2rem; color: var(--accent-3); text-shadow: 0 0 2px #0004; }
 
 
 /* sessions page (sessions.html) */
 .site-nav { display: flex; align-items: center; gap: 18px; }
 .site-nav > a:not(.brand) { font-weight: 700; color: var(--ink); }
 .s-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
-.s-filter a { padding: 6px 14px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(60, 42, 24, .15); }
+.s-filter a { padding: 6px 14px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: 0 0 8px rgba(60, 42, 24, .15); }
 .s-tile[hidden] { display: none; }
 .s-filter a[aria-current] { background: var(--ink); color: #fff; }
 .s-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
@@ -73,7 +73,7 @@ body.home::before { content: ''; position: fixed; inset: 0; z-index: -1; backgro
 .s-nav:hover { background: rgba(255, 255, 255, .35); }
 .s-nav[hidden] { display: none; }
 .s-prev { left: 10px; } .s-next { right: 10px; }
-.s-count { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 1px 3px #000; }
+.s-count { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; text-shadow: 0 0 3px #000; }
 .s-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; }
 .s-thumbs button { flex: none; padding: 0; border: 3px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: none; }
 .s-thumbs button[aria-current="true"] { border-color: var(--c2); }

@@ -5,7 +5,7 @@
   --font-head: 'Pacifico', cursive; --font-body: 'Work Sans', system-ui, sans-serif;
   --ink: #243b5e; --ink-soft: #5d6677;
   --accent: #c8302e; --on-accent: #fff; --bar-ink: #243b5e;
-  --panel: rgba(252, 246, 230, .97); --panel-border: 4px solid #2f8f8d; --panel-radius: 14px; --panel-shadow: 0 10px 26px rgba(70, 50, 20, .25);
+  --panel: rgba(252, 246, 230, .97); --panel-border: 4px solid #2f8f8d; --panel-radius: 14px; --panel-shadow: 0 0 26px rgba(70, 50, 20, .25);
   --row-bg: #fffaf0; --row-border: #dccfa9; --done-bg: #fbe6d4; --done-border: #c8302e; --modal-bg: #fcf6e6;
   --track-bg: #e6dab8; --track-fill: #c8302e; --stop-off: #c9bb96; --stop-on: #c8302e;
   --bg-color: #f3e8c9; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
@@ -19,7 +19,7 @@ body::before { background-image: url('bg.svg'); }
 /* Hero: red script with a blue outline, like the logo */
 .hero h1 {
   font: 400 clamp(3rem, 11vw, 6.6rem)/1.15 'Pacifico', cursive; color: #c8302e;
-  -webkit-text-stroke: 7px #243b5e; paint-order: stroke fill; text-shadow: 0 5px 0 #243b5e;
+  -webkit-text-stroke: 7px #243b5e; paint-order: stroke fill; text-shadow: 0 0 5px #243b5e;
 }
 .hero .sub { display: inline-block; margin-top: 18px; padding: 7px 24px; background: #fbf3dc; color: #243b5e; border: 2px solid #243b5e; font: 700 .9rem 'Work Sans', sans-serif; letter-spacing: .14em; }
 .trail-head h2 { color: #2f8f8d; font-weight: 400; }

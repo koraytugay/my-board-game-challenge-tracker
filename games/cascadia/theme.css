@@ -13,7 +13,7 @@
   --font-head: 'Josefin Sans', sans-serif; --font-body: 'Lora', Georgia, serif;
   --ink: #2b241c; --ink-soft: #5a4d3b;
   --accent: #1f7a5c; --on-accent: #fff; --bar-ink: #fff;
-  --panel: #f3efe6; --panel-border: 3px solid #2f5d3a; --panel-radius: 14px; --panel-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+  --panel: #f3efe6; --panel-border: 3px solid #2f5d3a; --panel-radius: 14px; --panel-shadow: 0 0 40px rgba(0, 0, 0, .35);
   --row-bg: #fffdf8; --row-border: #ded6c4; --done-bg: #e9f7ef; --done-border: #1f7a5c; --modal-bg: #f3efe6;
   --track-bg: #d7cfbb; --track-fill: linear-gradient(90deg, var(--river) 0 16%, var(--wetland) 16% 32%, var(--forest-h) 32% 48%, var(--mountain) 48% 64%, var(--prairie) 64% 80%, var(--berry) 80% 100%);
   --stop-off: #b8ae96;
@@ -31,19 +31,19 @@ body { font-family: 'Lora', Georgia, serif; }
 .hero h1 {
   font: 300 clamp(2.6rem, 10vw, 6.2rem) 'Josefin Sans', sans-serif; letter-spacing: .22em; padding-left: .22em;
   color: #fff;
-  text-shadow: 0 2px 16px rgba(8, 24, 18, .7), 0 0 4px rgba(8, 24, 18, .5);
+  text-shadow: 0 0 16px rgba(8, 24, 18, .7), 0 0 4px rgba(8, 24, 18, .5);
 }
-.hero .sub { display: inline-block; background: var(--wood); color: #fff; padding: 8px 20px 8px 24px; letter-spacing: .35em; border-radius: 4px 10px 4px 12px; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); transform: rotate(-1.2deg); }
+.hero .sub { display: inline-block; background: var(--wood); color: #fff; padding: 8px 20px 8px 24px; letter-spacing: .35em; border-radius: 4px 10px 4px 12px; box-shadow: 0 0 4px rgba(0, 0, 0, .25); transform: rotate(-1.2deg); }
 .trail-head h2 { font-size: 1.15rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wood); }
 .trail-count { font-weight: 700; }
 .trail-count small { color: var(--wood-light); font-weight: 400; }
-.track { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .2); height: 22px; }
+.track { box-shadow: inset 0 0 5px rgba(0, 0, 0, .2); height: 22px; }
 .stop .hex { width: 40px; height: 44px; border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .stop.on .hex { background: var(--c); }
 
 /* Panels: parchment with an inner rim */
 .trail-card, .paper { outline: 3px solid var(--paper); outline-offset: -9px; }
-.sign { margin: 0 0 12px -8px; background: var(--wood); color: #fdf6e8; font-weight: 700; letter-spacing: .08em; padding: 10px 24px; border-radius: 4px 12px 5px 14px; box-shadow: 0 5px 0 rgba(0, 0, 0, .22); transform: rotate(-1.4deg); }
+.sign { margin: 0 0 12px -8px; background: var(--wood); color: #fdf6e8; font-weight: 700; letter-spacing: .08em; padding: 10px 24px; border-radius: 4px 12px 5px 14px; box-shadow: 0 0 5px rgba(0, 0, 0, .22); transform: rotate(-1.4deg); }
 .sign .cnt { font-weight: 400; opacity: .8; }
 .blurb { font-style: italic; }
 
@@ -57,7 +57,7 @@ body { font-family: 'Lora', Georgia, serif; }
 .score-badge { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--badge); border: 3px double #bfe8d6; font-weight: 700; font-size: 1rem; color: #fff; }
 .cards-strip { display: flex; gap: 6px; }
 .wl { width: 36px; height: 52px; border-radius: 16px 16px 8px 8px; background: var(--wood); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 3px; gap: 1px; color: #fdf6e8; font: 700 .8rem 'Josefin Sans', sans-serif; }
-.tok { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: .95rem; line-height: 1; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .3); flex: none; }
+.tok { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: .95rem; line-height: 1; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35), 0 0 2px rgba(0, 0, 0, .3); flex: none; }
 .tok.bear { background: var(--bear); } .tok.elk { background: var(--elk-t); } .tok.salmon { background: var(--salmon); } .tok.hawk { background: var(--hawk); } .tok.fox { background: var(--fox); } .tok.nature { background: var(--forest); }
 .tok.any { background: conic-gradient(var(--bear), var(--salmon), var(--hawk), var(--fox), var(--bear)); color: #fff; font-weight: 700; font-size: .7rem; }
 .hexi { display: inline-block; width: 26px; height: 29px; flex: none; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
