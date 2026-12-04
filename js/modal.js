@@ -7,9 +7,9 @@
 // Signed-out visitors can use it too (data stays in the browser); they get a note and a sign-in button.
 (function () {
   const dlg = document.createElement("dialog");
-  dlg.className = "bgc-modal";
+  dlg.className = "bgc-modal"; dlg.setAttribute("aria-labelledby", "bgc-m-title");   // screen readers announce the title
   dlg.innerHTML = `
-    <div class="m-head"><div><div class="m-kicker"></div><h2 class="m-title"></h2></div>
+    <div class="m-head"><div><div class="m-kicker"></div><h2 class="m-title" id="bgc-m-title"></h2></div>
       <button type="button" class="m-close" aria-label="Close">×</button></div>
     <div class="m-body">
       <div class="m-detail"></div>
@@ -41,6 +41,7 @@
   function lbShow(i) {
     lbIdx = (i + lbList.length) % lbList.length;
     lb.querySelector(".lb-img").src = lbList[lbIdx].url;
+    lb.querySelector(".lb-img").alt = `Photo ${lbIdx + 1} of ${lbList.length}: ${$(".m-title").textContent}`;
     lb.querySelector(".lb-count").textContent = lbList.length > 1 ? `${lbIdx + 1} / ${lbList.length}` : "";
     lb.querySelectorAll(".lb-nav").forEach((b) => (b.hidden = lbList.length < 2));
   }
@@ -68,9 +69,10 @@
       const grid = $(".m-grid"); grid.innerHTML = "";
       list.forEach((p, idx) => {
         const f = document.createElement("figure");
-        f.innerHTML = '<button type="button" class="m-view" aria-label="View photo"><img alt="Photo" loading="lazy"></button>' +
+        f.innerHTML = '<button type="button" class="m-view"><img alt="" loading="lazy"></button>' +
           (readOnly ? '' : '<button type="button" class="m-rm" aria-label="Remove photo">×</button>');
         f.querySelector("img").src = p.url;
+        f.querySelector(".m-view").setAttribute("aria-label", `View photo ${idx + 1} of ${list.length}: ${$(".m-title").textContent}`);
         f.querySelector(".m-view").onclick = () => openLightbox(list, idx);
         if (!readOnly) f.querySelector(".m-rm").onclick = async () => {
           if (!confirm("Remove this photo?")) return;

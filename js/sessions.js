@@ -110,6 +110,7 @@
     const show = (k) => {
       at = (k + pics.length) % pics.length;
       gal.querySelector(".s-img").src = pics[at].url;
+      gal.querySelector(".s-img").alt = `Photo ${at + 1} of ${pics.length}`;
       gal.querySelector(".s-count").textContent = `${at + 1} / ${pics.length}`;
       gal.querySelectorAll(".s-thumbs button").forEach((b, j) => b.setAttribute("aria-current", j === at));
     };
