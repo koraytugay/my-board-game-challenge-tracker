@@ -4,7 +4,7 @@
    (square, triangle, pentagon, circle) on the progress card, line-colour pill labels with white end stations,
    and an interchange-station done stamp. */
 :root {
-  --font-head: 'Righteous', system-ui, sans-serif; --font-body: 'Nunito Sans', system-ui, sans-serif;
+  --font-head: 'Jost', system-ui, sans-serif; --font-body: 'Public Sans', system-ui, sans-serif;
   --ink: #28235d; --ink-soft: #5a5a8c;
   --accent: #e71576; --on-accent: #fff; --bar-ink: #28235d;
   --panel: #ffffff; --panel-border: 4px solid #28235d; --panel-radius: 16px; --panel-shadow: 0 0 0 6px #feed01;
@@ -19,7 +19,7 @@ body::before { background-image: url('bg.svg'); }
 
 /* Hero: hollow neon letters like the box */
 .hero h1 { display: inline-block; padding: 8px 34px 2px; border-radius: 18px; background: #fff; border: 4px solid #28235d; font: 400 clamp(2.6rem, 11vw, 6rem)/1.1 'Monoton', cursive; color: #e71576; }
-.hero .sub { margin-top: 12px; display: table; margin-inline: auto; padding: 4px 18px; border-radius: 999px; background: #28235d; color: #feed01; font: 400 1.05rem 'Righteous', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.hero .sub { margin-top: 12px; display: table; margin-inline: auto; padding: 4px 18px; border-radius: 999px; background: #28235d; color: #feed01; font: 400 1.05rem 'Jost', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 
 /* Signature: a drawn Tube line through the four station symbols */
 .trail-card { padding-top: 60px; }
