@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "name": "Dimension",
+  "title": "dimension",
+  "subtitle": "Stack against the sand",
+  "progressTitle": "Stacking Up",
+  "unit": "achievements",
+  "footer": "Dimension (Lauge Luchau, Kosmos) has no solo rating table, so every challenge here is custom; the eight-card Harder variant is from the rules. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "scores",
+   "title": "Solo Score",
+   "kind": "list",
+   "blurb": "Six rounds; each sphere on your tray is 1 point, each failed task costs 2, and the bonus tokens score at the end.",
+   "items": [
+    {
+     "id": "score-30",
+     "title": "Score 30+",
+     "source": "custom"
+    },
+    {
+     "id": "score-40",
+     "title": "Score 40+",
+     "source": "custom"
+    },
+    {
+     "id": "score-50",
+     "title": "Score 50+",
+     "source": "custom"
+    },
+    {
+     "id": "score-60",
+     "title": "Score 60+",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "rounds",
+   "title": "Perfect Towers",
+   "kind": "list",
+   "blurb": "Check the tray when the sand runs out.",
+   "items": [
+    {
+     "id": "round-11",
+     "title": "A round with all 11 spheres and all six tasks met",
+     "source": "custom"
+    },
+    {
+     "id": "bonus-3",
+     "title": "Earn 3+ bonus tokens in a game",
+     "source": "custom"
+    },
+    {
+     "id": "bonus-6",
+     "title": "Earn a bonus token in all six rounds (+6)",
+     "source": "custom"
+    },
+    {
+     "id": "no-fail",
+     "title": "A whole game without failing a single task",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "harder",
+   "title": "Harder Variant",
+   "kind": "list",
+   "blurb": "Reveal eight task cards each round instead of six.",
+   "items": [
+    {
+     "id": "harder-30",
+     "title": "Score 30+ with eight task cards",
+     "source": "custom"
+    },
+    {
+     "id": "harder-45",
+     "title": "Score 45+ with eight task cards",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Level 1"
+  },
+  {
+   "at": 5,
+   "name": "Level 2"
+  },
+  {
+   "at": 8,
+   "name": "Level 3"
+  },
+  {
+   "at": 10,
+   "name": "Peak"
+  }
+ ]
+}

@@ -427,5 +427,18 @@
       "#9ad281",
       "#b4b5b7"
     ]
+  },
+  {
+    "slug": "dimension",
+    "name": "Dimension",
+    "blurb": "Stack eleven spheres to six clashing rules before the sand runs out.",
+    "box": "games/dimension/box.jpg",
+    "total": 10,
+    "colors": [
+      "#2a9d8f",
+      "#1f3f6e",
+      "#e9833a",
+      "#0f7a64"
+    ]
   }
 ]
