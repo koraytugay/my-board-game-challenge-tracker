@@ -73,7 +73,7 @@ window.GamePage = { async init(cfg) {
     if (sessionsError) { box.innerHTML = `<p class="blurb">${esc(sessionsError)}</p>`; return; }
     if (!sessions.length) { box.innerHTML = PROFILE ? '<p class="blurb">No sessions yet.</p>' : '<p class="blurb">No sessions yet. Log one to enter the date, notes and photos once for every achievement you got at the table, or for none.</p>'; return; }
     byDate().forEach(s => {
-      const n = s.ids.length, note = (s.note || '').trim();
+      const n = s.ids.filter(id => byId.has(id)).length, note = (s.note || '').trim();   // removed challenges are not counted
       const r = el('div', 'row session', `<span class="txt"><b>${esc(fmtDate(s.date))}</b> · ${n ? n + (n > 1 ? ' achievements' : ' achievement') : 'no achievements'}${note ? ' · ' + esc(note.length > 60 ? note.slice(0, 60) + '…' : note) : ''}</span>`);
       r.tabIndex = 0; r.setAttribute('role', 'button'); r.setAttribute('aria-haspopup', 'dialog');
       r.addEventListener('click', () => showSession(s));

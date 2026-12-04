@@ -44,14 +44,17 @@
       <div class="s-grid">${all.length ? "" : '<p class="s-empty">No sessions yet. Log one from a game page.</p>'}</div>`;
     const grid = main.querySelector(".s-grid");
     all.forEach(async (s) => {
-      const g = gameBy.get(s.slug), n = s.ids.length;
+      const g = gameBy.get(s.slug);
       const a = document.createElement("a");
       a.className = "s-tile"; a.dataset.game = s.slug; a.href = link({ game: s.slug, id: s.id });
       a.style.setProperty("--c1", g.colors[0]); a.style.setProperty("--c2", g.colors[1]);
       a.innerHTML = `<div class="art" style="background-image:url('${g.box}')"><span class="pics" hidden></span></div>
         <div class="body"><h2>${esc(g.name)}</h2><b>${esc(fmtDate(s.date))}</b>
-        <div>${n ? n + (n > 1 ? " achievements" : " achievement") : "No achievements"}</div></div>`;
+        <div class="n"></div></div>`;
       grid.appendChild(a);
+      // Count only ids the game still lists: challenges removed later stay in old sessions but are not shown.
+      titlesFor(s.slug).then((t) => { const n = s.ids.filter((id) => t.has(id)).length;
+        a.querySelector(".n").textContent = n ? n + (n > 1 ? " achievements" : " achievement") : "No achievements"; }).catch(() => {});
       // The first photo replaces the box art once it loads.
       const p = await photos(s, who);
       if (p.length) {
