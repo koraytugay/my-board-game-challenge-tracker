@@ -22,13 +22,15 @@
     return titles.get(slug);
   }
 
-  // shortcut: one query per game (17 small reads); add a single all-games query to backend.js if it gets slow.
+  // Signed in or on a profile: one query for every game. Signed out: this browser's own sessions, game by game.
   async function load(user) {
     const who = PROFILE ? OWNER : user && user.id;
-    const lists = await Promise.all(games.map(async (g) =>
-      (PROFILE ? await BGC.sessions(g.slug, OWNER) : await BGCStore.sessions(g.slug, user)).map((s) => ({ ...s, slug: g.slug }))));
-    return { who, all: lists.flat().sort((a, b) => (b.date || "").localeCompare(a.date || "")) };
+    const all = who ? (await BGC.allSessions(who)).filter((s) => gameBy.has(s.slug))
+      : (await Promise.all(games.map(async (g) => (await BGCStore.sessions(g.slug, null)).map((s) => ({ ...s, slug: g.slug }))))).flat();
+    return { who, all: all.sort((a, b) => (b.date || "").localeCompare(a.date || "")) };
   }
+  // Tile photos load only when the tile scrolls near the screen.
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { seen.unobserve(e.target); e.target._load(); } }), { rootMargin: "300px" });
 
   const photos = (s, who) => who ? BGC.photoList(s.slug, "session-" + s.id, who).catch(() => []) : Promise.resolve([]);
 
@@ -56,12 +58,14 @@
       titlesFor(s.slug).then((t) => { const n = s.ids.filter((id) => t.has(id)).length;
         a.querySelector(".n").textContent = n ? n + (n > 1 ? " achievements" : " achievement") : "No achievements"; }).catch(() => {});
       // The first photo replaces the box art once it loads.
-      const p = await photos(s, who);
-      if (p.length) {
+      a._load = async () => {
+        const p = await photos(s, who);
+        if (!p.length) return;
         const img = new Image(); img.src = p[0].url; await img.decode().catch(() => {});   // swap only once loaded
         a.querySelector(".art").style.backgroundImage = `url('${p[0].url}')`;
         const c = a.querySelector(".pics"); c.hidden = false; c.textContent = p.length + (p.length > 1 ? " photos" : " photo");
-      }
+      };
+      seen.observe(a);
     });
     const filter = (slug) => {
       main.querySelectorAll(".s-filter a").forEach((b) => b.toggleAttribute("aria-current", b.dataset.game === slug));

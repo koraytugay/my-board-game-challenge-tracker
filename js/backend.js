@@ -90,6 +90,14 @@
       if (error) throw error;
       return (data || []).map((r) => ({ id: r.id, date: r.played_on, note: r.note, ids: r.challenge_ids || [] }));
     },
+    // Every session of one user across all games, in one query (the Sessions page).
+    async allSessions(ownerId) {
+      const owner = ownerId || (await window.BGC.user()).id;
+      const { data, error } = await sb.from("bgc_sessions")
+        .select("id, game_slug, played_on, note, challenge_ids").eq("user_id", owner);
+      if (error) throw error;
+      return (data || []).map((r) => ({ id: r.id, slug: r.game_slug, date: r.played_on, note: r.note, ids: r.challenge_ids || [] }));
+    },
     async saveSession(gameSlug, s) {
       const { error } = await sb.from("bgc_sessions").upsert(
         { id: s.id, game_slug: gameSlug, played_on: s.date || window.BGCStore.today(), note: s.note || "", challenge_ids: s.ids });
