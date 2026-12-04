@@ -2,9 +2,12 @@
   const grid = document.getElementById("grid");
   const games = (await (await fetch("data/games.json")).json()).sort((a, b) => a.name.localeCompare(b.name));
   // Count only ids the game page counts, so stored rows for retired ids don't inflate the home page.
+  // One file failing to load leaves only that card uncapped (null), not the whole grid blank.
   const counted = new Map(await Promise.all(games.map(async (g) => {
-    const d = await (await fetch(`games/${g.slug}/challenges.json`)).json();
-    return [g.slug, new Set(d.groups.filter((x) => x.counts !== false).flatMap((x) => x.items.map((i) => i.id)))];
+    try {
+      const d = await (await fetch(`games/${g.slug}/challenges.json`)).json();
+      return [g.slug, new Set(d.groups.filter((x) => x.counts !== false).flatMap((x) => x.items.map((i) => i.id)))];
+    } catch (e) { return [g.slug, null]; }
   })));
   let progress = new Map();
   let user = null;
@@ -21,7 +24,7 @@
     grid.innerHTML = "";
     games.forEach((g) => {
       const ids = cache ? cache[g.slug] || [] : PROFILE || user ? [...(progress.get(g.slug) || [])] : BGCStore.localDoneIds(g.slug);
-      const done = ids.filter((id) => counted.get(g.slug).has(id)).length;
+      const known = counted.get(g.slug), done = known ? ids.filter((id) => known.has(id)).length : Math.min(ids.length, g.total);
       const a = document.createElement("a");
       a.className = "game-card" + (done >= g.total ? " complete" : "");
       a.href = `games/${g.slug}/index.html` + (PROFILE ? "?profile=" + encodeURIComponent(PROFILE) : "");

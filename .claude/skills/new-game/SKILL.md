@@ -13,7 +13,7 @@ First read `PLAN.md` (decisions, design rules, challenge-writing agreement) and 
 If the rulebook or the game name is missing, ask once. If art is missing, look in `~/github/koraytugay/my-board-game-collection/images/` for the box art, otherwise ask. Do not ask other questions you can answer yourself.
 
 ## 1. Slug and files
-Slug is kebab-case (`point-galaxy`). Create `games/<slug>/` with `index.html`, `page.js`, `theme.css`, `challenges.json`, `box.jpg` and `bg.svg`.
+Slug is kebab-case (`point-galaxy`). Create `games/<slug>/` with `index.html`, `page.js`, `theme.css`, `challenges.json`, `box.jpg` and `bg.svg`. Keep `box.jpg` at most 720 px wide (JPEG quality ~82): it only shows on ~360 px home and Sessions cards.
 
 ## 2. Read the rulebook
 - Try `pdftotext -layout file.pdf out.txt`. If it is empty, the PDF is a scan: render with `pdftoppm -r 95 -jpeg file.pdf <scratchpad>/p` and **Read the page images** (all pages: you need the whole game, not just the achievements page).
