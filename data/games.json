@@ -453,5 +453,18 @@
       "#d7e8e8",
       "#b5643a"
     ]
+  },
+  {
+    "slug": "food-chain-island",
+    "name": "Food Chain Island",
+    "blurb": "Let the animals eat each other until only one is left standing.",
+    "box": "games/food-chain-island/box.jpg",
+    "total": 13,
+    "colors": [
+      "#2f6b5a",
+      "#1f4f48",
+      "#cfe3ec",
+      "#e8913a"
+    ]
   }
 ]

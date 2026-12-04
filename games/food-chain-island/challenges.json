@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "name": "Food Chain Island",
+  "title": "Food Chain Island",
+  "subtitle": "A Scott Almes solo game",
+  "progressTitle": "Top of the Chain",
+  "unit": "achievements",
+  "footer": "Titles and additional challenges from Food Chain Island (Scott Almes, Button Shy); one challenge is custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "titles",
+   "title": "Island Titles",
+   "kind": "list",
+   "blurb": "When no animal can eat, count the Land Animals left: three or fewer is a win.",
+   "items": [
+    {
+     "id": "intern",
+     "title": "Three animals left (Island Intern)",
+     "source": "official"
+    },
+    {
+     "id": "matchmaker",
+     "title": "Two animals left (Accidental Matchmaker)",
+     "source": "official"
+    },
+    {
+     "id": "expert",
+     "title": "One animal left (Ecosystem Expert)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "title": "No Help from the Sea",
+   "kind": "list",
+   "blurb": "Additional challenge: win without one or both Sea Animals.",
+   "items": [
+    {
+     "id": "no-shark",
+     "title": "Win without the Shark",
+     "source": "official"
+    },
+    {
+     "id": "no-whale",
+     "title": "Win without the Whale",
+     "source": "official"
+    },
+    {
+     "id": "no-sea",
+     "title": "Win without either Sea Animal",
+     "source": "official"
+    },
+    {
+     "id": "expert-no-sea",
+     "title": "Ecosystem Expert without either Sea Animal",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "layouts",
+   "title": "Strange Shores",
+   "kind": "list",
+   "blurb": "Additional challenge: deal the 16 Land Animals into an alternative layout and win.",
+   "items": [
+    {
+     "id": "layout-staircase",
+     "title": "Win on the offset staircase",
+     "source": "official"
+    },
+    {
+     "id": "layout-cross",
+     "title": "Win on the plus / cross",
+     "source": "official"
+    },
+    {
+     "id": "layout-comb",
+     "title": "Win on the comb of alternating columns",
+     "source": "official"
+    },
+    {
+     "id": "layout-gap",
+     "title": "Win on the hollow rectangle with a gap",
+     "source": "official"
+    },
+    {
+     "id": "layout-wide",
+     "title": "Win on the wide block with a narrow top row",
+     "source": "official"
+    },
+    {
+     "id": "layout-ring",
+     "title": "Win on the hollow ring",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Shore"
+  },
+  {
+   "at": 6,
+   "name": "Jungle"
+  },
+  {
+   "at": 9,
+   "name": "Cliffs"
+  },
+  {
+   "at": 13,
+   "name": "Summit"
+  }
+ ]
+}

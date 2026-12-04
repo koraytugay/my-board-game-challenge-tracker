@@ -1,0 +1,42 @@
+/* Food Chain Island. Palette from the box: leaf-pattern forest green border, pale sea blue, grey island stone,
+   teal-green lettering, tiger orange.
+   Signature: rounded teal letters (Sniglet) on a grey island-shaped plate, the 4x4 animal grid over the progress card
+   with one stack left standing, shoreline-ringed section labels, and a "last one standing" done stamp. */
+:root {
+  --font-head: 'Sniglet', system-ui, sans-serif; --font-body: 'Figtree', system-ui, sans-serif;
+  --ink: #1f3a34; --ink-soft: #4d6660;
+  --accent: #2f6b5a; --on-accent: #fff; --bar-ink: #1f3a34;
+  --panel: #f7fbfc; --panel-border: 3px solid #2f6b5a; --panel-radius: 20px; --panel-shadow: 0 0 0 6px #d9eaf3;
+  --row-bg: #ffffff; --row-border: #d2e2e6; --done-bg: #fdf0e2; --done-border: #e8913a; --modal-bg: #f7fbfc;
+  --track-bg: #e2eef2; --track-fill: #2f6b5a; --stop-off: #a8c0c4; --stop-on: #1f3a34;
+  --bg-color: #d9eaf3; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated island (a leaf-patterned green border, pale sea, a grey island, animals at the edges) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #e8913a; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #f7fbfc; color: #1f3a34; border: 3px solid #2f6b5a; }
+
+/* Hero: teal letters on a grey island stone */
+.hero h1 { display: inline-block; padding: 14px 46px 10px; border-radius: 50% / 46%; background: #b1a7a0; font: 400 clamp(2.4rem, 10vw, 5.2rem)/1.05 'Sniglet', sans-serif; color: #1f6e66; letter-spacing: .03em; text-transform: uppercase; }
+.hero .sub { margin-top: 12px; color: #1f3a34; font: 400 1rem 'Sniglet', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+
+/* Signature: the 4x4 island grid, eaten down to one stack */
+.trail-card { padding-top: 70px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 10px; width: 56px; height: 56px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23a8c0c4' stroke-width='2' stroke-dasharray='3 3'%3E%3Crect x='2' y='2' width='11' height='11' rx='2'/%3E%3Crect x='16' y='2' width='11' height='11' rx='2'/%3E%3Crect x='30' y='2' width='11' height='11' rx='2'/%3E%3Crect x='44' y='2' width='11' height='11' rx='2'/%3E%3Crect x='2' y='16' width='11' height='11' rx='2'/%3E%3Crect x='30' y='16' width='11' height='11' rx='2'/%3E%3Crect x='44' y='16' width='11' height='11' rx='2'/%3E%3Crect x='2' y='30' width='11' height='11' rx='2'/%3E%3Crect x='16' y='30' width='11' height='11' rx='2'/%3E%3Crect x='30' y='30' width='11' height='11' rx='2'/%3E%3Crect x='44' y='30' width='11' height='11' rx='2'/%3E%3Crect x='2' y='44' width='11' height='11' rx='2'/%3E%3Crect x='16' y='44' width='11' height='11' rx='2'/%3E%3Crect x='30' y='44' width='11' height='11' rx='2'/%3E%3Crect x='44' y='44' width='11' height='11' rx='2'/%3E%3C/g%3E%3Crect x='15' y='15' width='13' height='13' rx='2' fill='%23e8913a' stroke='%231f3a34' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #2f6b5a; }
+.paper:nth-of-type(2) { --sect: #2f6f9a; }
+.paper:nth-of-type(3) { --sect: #c26a28; }
+/* labels ringed like a shoreline: a pale gap, then the section colour */
+.sign { border: 0; border-radius: 999px; box-shadow: 0 0 0 4px #f7fbfc, 0 0 0 7px var(--sect); padding: 8px 28px; font: 400 1.35rem 'Sniglet', sans-serif; }
+.row { border-radius: 14px; border-width: 2px; }
+.row .num { font: 400 1.1rem 'Sniglet', sans-serif; color: #e8913a; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: one orange stack left standing on the grey island, with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cellipse cx='24' cy='24' rx='21' ry='19' fill='%23b1a7a0' stroke='%231f3a34' stroke-width='3'/%3E%3Crect x='14' y='13' width='20' height='22' rx='3' fill='%23e8913a' stroke='%231f3a34' stroke-width='2.5'/%3E%3Cpath d='M18 24l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 999px; background: #1f3a34; color: #f7fbfc; }
