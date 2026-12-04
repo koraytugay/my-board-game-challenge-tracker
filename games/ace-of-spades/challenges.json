@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "name": "Ace of Spades",
+  "title": "Ace of Spades",
+  "subtitle": "A solitaire poker duel",
+  "progressTitle": "Road to Lord Overkill",
+  "unit": "achievements",
+  "footer": "The achievements are from Ace of Spades (Benja Amorín, art by David Rubín, Devir); the co-op and social-media ones are left out. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "bronze",
+   "title": "Bronze",
+   "kind": "list",
+   "blurb": "The rulebook's bronze achievements.",
+   "items": [
+    {
+     "id": "lonesome-cowboy",
+     "title": "Lonesome Cowboy: win a solitaire game",
+     "source": "official"
+    },
+    {
+     "id": "initiation-rite",
+     "title": "Initiation Rite: win on Easy",
+     "source": "official"
+    },
+    {
+     "id": "voodoo-magic",
+     "title": "Voodoo Magic: use 3 bonuses in one duel",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "silver",
+   "title": "Silver",
+   "kind": "list",
+   "blurb": "The rulebook's silver achievements.",
+   "items": [
+    {
+     "id": "good-work",
+     "title": "Good Work: win on Normal",
+     "source": "official"
+    },
+    {
+     "id": "that-hurt",
+     "title": "That Hurt: deal over 20 damage in one blow",
+     "source": "official"
+    },
+    {
+     "id": "bad-penny",
+     "title": "Back Like a Bad Penny: renew the deck twice in one battle",
+     "source": "official"
+    },
+    {
+     "id": "last-breath",
+     "title": "Last Breath: leave a Villain at exactly 1 life",
+     "source": "official"
+    },
+    {
+     "id": "blow-brains",
+     "title": "Blow His Brains Out: kill an enemy in one attack",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "title": "Gold",
+   "kind": "list",
+   "blurb": "The rulebook's gold achievements.",
+   "items": [
+    {
+     "id": "tough-guy",
+     "title": "Tough Guy: win on Difficult",
+     "source": "official"
+    },
+    {
+     "id": "dust-to-dust",
+     "title": "Dust to Dust, and You Dusted Him: kill a Villain in one attack",
+     "source": "official"
+    },
+    {
+     "id": "stairway",
+     "title": "Stairway to Hell: a straight flush including the Ace of Spades",
+     "source": "official"
+    },
+    {
+     "id": "angry-mule",
+     "title": "Kicking like an Angry Mule: deal over 30 damage in one blow",
+     "source": "official"
+    },
+    {
+     "id": "wear-an-ace",
+     "title": "Wear an Ace: a natural four Aces, no bonuses or wild cards",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "diamond",
+   "title": "Diamond",
+   "kind": "list",
+   "blurb": "The rulebook's diamond achievements.",
+   "items": [
+    {
+     "id": "ace-of-spades",
+     "title": "Ace of Spades: win on Nightmare",
+     "source": "official"
+    },
+    {
+     "id": "fastest-west",
+     "title": "The Fastest in the West: beat Lord Overkill before the song ends",
+     "source": "official"
+    },
+    {
+     "id": "two-birds",
+     "title": "Two Birds with One Stone: beat Lord Overkill with the Ace of Spades and the Joker in the last hand",
+     "source": "official"
+    },
+    {
+     "id": "few-bullets",
+     "title": "So Many Who Need Shooting and So Few Bullets: clear a whole scene with exact damage",
+     "source": "official"
+    },
+    {
+     "id": "ace-in-hole",
+     "title": "Ace in the Hole: five Aces (four Aces and the Joker)",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Sweet Haven"
+  },
+  {
+   "at": 8,
+   "name": "Saloon"
+  },
+  {
+   "at": 13,
+   "name": "Graveyard"
+  },
+  {
+   "at": 18,
+   "name": "Lord Overkill"
+  }
+ ]
+}

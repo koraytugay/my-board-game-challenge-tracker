@@ -479,5 +479,18 @@
       "#4fb8f0",
       "#ffd23a"
     ]
+  },
+  {
+    "slug": "ace-of-spades",
+    "name": "Ace of Spades",
+    "blurb": "Shoot poker hands at outlaws all the way down to Lord Overkill.",
+    "box": "games/ace-of-spades/box.jpg",
+    "total": 18,
+    "colors": [
+      "#c8321e",
+      "#2a1410",
+      "#efe2c4",
+      "#6fc8f0"
+    ]
   }
 ]
