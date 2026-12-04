@@ -21,12 +21,12 @@
     },
     {
      "id": "solo-5",
-     "title": "Win 5 solo scenarios",
+     "title": "Win a solo scenario by 10 or more points",
      "source": "custom"
     },
     {
      "id": "solo-10",
-     "title": "Win 10 solo scenarios",
+     "title": "Win a solo scenario by 20 or more points",
      "source": "custom"
     }
    ]
