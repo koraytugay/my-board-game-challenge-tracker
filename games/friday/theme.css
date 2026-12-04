@@ -1,0 +1,44 @@
+/* Friday. Palette from the box: driftwood browns, sand yellow, lagoon teal, jungle green.
+   Signature: a carved-wood title (Rye) on a plank sign, a castaway's tally of days scratched over the progress card,
+   driftwood plank section labels with a nail at each end, and a footprint-in-the-sand done stamp. */
+:root {
+  --font-head: 'Rye', Georgia, serif; --font-body: 'Cabin', system-ui, sans-serif;
+  --ink: #3a2a12; --ink-soft: #6b5631;
+  --accent: #35530b; --on-accent: #fff; --bar-ink: #3a2a12;
+  --panel: #fbf4d6; --panel-border: 4px solid #4a3312; --panel-radius: 10px; --panel-shadow: 0 0 0 6px #a3d8d2;
+  --row-bg: #fffbe8; --row-border: #e2d39a; --done-bg: #eef4d8; --done-border: #35530b; --modal-bg: #fbf4d6;
+  --track-bg: #efe3b4; --track-fill: #35530b; --stop-off: #c4b07a; --stop-on: #4a3312;
+  --bg-color: #a3d8d2; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated island (lagoon and sky, a yellow beach, palms, a wrecked ship, pirate eyes in the jungle) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #35530b; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 8px; background: #fbf4d6; color: #3a2a12; border: 3px solid #4a3312; }
+
+/* Hero: a wooden sign with carved letters */
+.hero h1 { display: inline-block; padding: 10px 40px 4px; border-radius: 10px; background: #a5822f; border: 4px solid #4a3312;
+  box-shadow: inset 0 0 0 5px #7b5a2a; font: 400 clamp(2.8rem, 12vw, 6.4rem)/1.1 'Rye', serif; color: #fbf4d6; -webkit-text-stroke: 2px #3a2a12; paint-order: stroke fill; letter-spacing: .04em; }
+.hero .sub { margin-top: 12px; display: table; margin-inline: auto; padding: 3px 16px; border-radius: 999px; background: #eddf4a; color: #3a2a12; border: 3px solid #4a3312; font: 700 1rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+
+/* Signature: a castaway's tally of days scratched above the progress card */
+.trail-card { padding-top: 62px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 200px; height: 40px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40'%3E%3Cg stroke='%234a3312' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M14 6V34M26 6V34M38 6V34M50 6V34M6 30L58 10'/%3E%3Cpath d='M82 6V34M94 6V34M106 6V34M118 6V34M74 30L126 10'/%3E%3Cpath d='M150 6V34M162 6V34M174 6V34'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #35530b; }
+.paper:nth-of-type(2) { --sect: #8a2a1a; }
+.paper:nth-of-type(3) { --sect: #7b5a2a; }
+/* driftwood planks with a nail head at each end */
+.sign { position: relative; border: 3px solid #3a2a12; border-radius: 6px; box-shadow: inset 0 0 0 3px rgba(0,0,0,.14); padding: 8px 40px; font-family: 'Rye', serif; font-weight: 400; font-size: 1.35rem; }
+.sign::before, .sign::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #d8d0b8; border: 2px solid #3a2a12; }
+.sign::before { left: 14px; } .sign::after { right: 14px; }
+.row { border-radius: 8px; border-width: 2px; }
+.row .num { font-family: 'Rye', serif; color: #7b5a2a; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a bare footprint pressed into sand, with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23eddf4a' stroke='%234a3312' stroke-width='3'/%3E%3Cg fill='%234a3312'%3E%3Cellipse cx='24' cy='29' rx='7' ry='10'/%3E%3Ccircle cx='17.5' cy='14' r='2.6'/%3E%3Ccircle cx='22' cy='11.5' r='2.8'/%3E%3Ccircle cx='27' cy='11.5' r='2.4'/%3E%3Ccircle cx='31' cy='13.5' r='2'/%3E%3C/g%3E%3Cpath d='M20 29l3 3 6-7' fill='none' stroke='%23eddf4a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #4a3312; color: #fbf4d6; }

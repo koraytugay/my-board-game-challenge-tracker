@@ -362,5 +362,18 @@
       "#f48895",
       "#e04a5f"
     ]
+  },
+  {
+    "slug": "friday",
+    "name": "Friday",
+    "blurb": "Train Robinson through three hazards and two pirates, one card at a time.",
+    "box": "games/friday/box.jpg",
+    "total": 13,
+    "colors": [
+      "#7b5a2a",
+      "#4a3312",
+      "#eddf4a",
+      "#35530b"
+    ]
   }
 ]

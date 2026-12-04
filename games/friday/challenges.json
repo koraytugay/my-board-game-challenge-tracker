@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "name": "Friday",
+  "title": "Friday",
+  "subtitle": "A solo adventure",
+  "progressTitle": "Days on the Island",
+  "unit": "achievements",
+  "footer": "The four difficulty levels are from Friday (Friedemann Friese, 2F-Spiele / Rio Grande Games); the other challenges are custom, and the score goals are guesses. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "levels",
+   "title": "Rescued",
+   "kind": "list",
+   "blurb": "Win by beating both pirates after the third pass through the hazard stack.",
+   "items": [
+    {
+     "id": "level-1",
+     "title": "Win on Level 1",
+     "source": "official"
+    },
+    {
+     "id": "level-2",
+     "title": "Win on Level 2 (a hidden aging card in your starting deck)",
+     "source": "official"
+    },
+    {
+     "id": "level-3",
+     "title": "Win on Level 3 (with »Very Stupid« in the aging stack)",
+     "source": "official"
+    },
+    {
+     "id": "level-4",
+     "title": "Win on Level 4 (18 life points: the real game)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "pirates",
+   "title": "Pirate Hunter",
+   "kind": "list",
+   "blurb": "Win a game with each special pirate as one of your two final opponents.",
+   "items": [
+    {
+     "id": "pirate-life-cost",
+     "title": "Beat the pirate whose extra cards cost 2 life each",
+     "source": "custom"
+    },
+    {
+     "id": "pirate-half",
+     "title": "Beat the pirate where only half your cards count",
+     "source": "custom"
+    },
+    {
+     "id": "pirate-plus-one",
+     "title": "Beat the pirate that adds +1 to each drawn card",
+     "source": "custom"
+    },
+    {
+     "id": "pirate-all-hazards",
+     "title": "Beat the pirate who fights you with all remaining hazards",
+     "source": "custom"
+    },
+    {
+     "id": "pirate-aging",
+     "title": "Beat the pirate that gets +2 for each aging card in your stack",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Castaway Feats",
+   "kind": "list",
+   "blurb": "Check the final score and the life tokens when the second pirate falls.",
+   "items": [
+    {
+     "id": "score-60-l4",
+     "title": "Score 60+ on Level 4",
+     "source": "custom"
+    },
+    {
+     "id": "score-100",
+     "title": "Score 100+ on any level",
+     "source": "custom"
+    },
+    {
+     "id": "no-hazards-left",
+     "title": "Win with no unbeaten hazard left in the discard pile",
+     "source": "custom"
+    },
+    {
+     "id": "life-10-l4",
+     "title": "Win Level 4 with 10+ life points left",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Green"
+  },
+  {
+   "at": 5,
+   "name": "Yellow"
+  },
+  {
+   "at": 8,
+   "name": "Red"
+  },
+  {
+   "at": 11,
+   "name": "Pirates"
+  },
+  {
+   "at": 13,
+   "name": "Rescued"
+  }
+ ]
+}
