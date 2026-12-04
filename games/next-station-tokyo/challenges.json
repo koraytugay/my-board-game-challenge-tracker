@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "name": "Next Station: Tokyo",
+  "title": "Tokyo",
+  "subtitle": "Next Station, solo",
+  "progressTitle": "Stamp Collection",
+  "unit": "achievements",
+  "footer": "The solo table, Shared Objectives and modules from Next Station Tokyo (Matthew Dunstan, art by Maxime Morin, Blue Orange); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "The Emperor's Verdict",
+   "kind": "list",
+   "blurb": "Solo: draw the four lines in the order of your pencils, then check the achievement table.",
+   "items": [
+    {
+     "id": "solo-71",
+     "title": "Score 71+ (try your luck again)",
+     "source": "official"
+    },
+    {
+     "id": "solo-86",
+     "title": "Score 86+ (the project is taking off)",
+     "source": "official"
+    },
+    {
+     "id": "solo-101",
+     "title": "Score 101+ (a real site supervisor)",
+     "source": "official"
+    },
+    {
+     "id": "solo-116",
+     "title": "Score 116+ (the emperor will hire you)",
+     "source": "official"
+    },
+    {
+     "id": "solo-131",
+     "title": "Score 131+ (you know the subway like the back of your hand)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "objectives",
+   "title": "Shared Objectives",
+   "kind": "list",
+   "blurb": "The five Shared Objective cards: complete each one in a game where it is drawn.",
+   "items": [
+    {
+     "id": "obj-4-stamps",
+     "title": "Collect at least 4 Tourist Stamps",
+     "source": "official"
+    },
+    {
+     "id": "obj-4-line-interchange",
+     "title": "An Interchange station with 4 different lines",
+     "source": "official"
+    },
+    {
+     "id": "obj-green-loop",
+     "title": "Connect to every station of the green loop line",
+     "source": "official"
+    },
+    {
+     "id": "obj-all-districts",
+     "title": "Reach at least one station in all 13 districts",
+     "source": "official"
+    },
+    {
+     "id": "obj-central-8",
+     "title": "Connect to all 8 stations of the central district",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Advanced Modules",
+   "kind": "list",
+   "blurb": "Solo with modules: deduct 10 points per module before checking the table.",
+   "items": [
+    {
+     "id": "modules-objectives-101",
+     "title": "Score 101+ with the Shared Objectives (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-special-101",
+     "title": "Score 101+ with the Special Stations (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-both-101",
+     "title": "Score 101+ with both modules (after the deduction)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Network Feats",
+   "kind": "list",
+   "blurb": "Read them off the finished map.",
+   "items": [
+    {
+     "id": "both-131",
+     "title": "Score 131+ with both modules (after the deduction)",
+     "source": "custom"
+    },
+    {
+     "id": "stamps-all",
+     "title": "Fill the whole Tourist Stamps collection",
+     "source": "custom"
+    },
+    {
+     "id": "three-objectives",
+     "title": "Complete 3 of the 5 Shared Objectives in one game, whether drawn or not",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Ueno"
+  },
+  {
+   "at": 6,
+   "name": "Asakusa"
+  },
+  {
+   "at": 10,
+   "name": "Ginza"
+  },
+  {
+   "at": 13,
+   "name": "Shibuya"
+  },
+  {
+   "at": 16,
+   "name": "Shinjuku"
+  }
+ ]
+}

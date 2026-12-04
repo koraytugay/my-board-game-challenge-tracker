@@ -349,5 +349,18 @@
       "#a983b5",
       "#ffd400"
     ]
+  },
+  {
+    "slug": "next-station-tokyo",
+    "name": "Next Station: Tokyo",
+    "blurb": "Ride the green loop, collect Tourist Stamps and link four subway lines.",
+    "box": "games/next-station-tokyo/box.jpg",
+    "total": 16,
+    "colors": [
+      "#51a85a",
+      "#2b2a5a",
+      "#f48895",
+      "#e04a5f"
+    ]
   }
 ]

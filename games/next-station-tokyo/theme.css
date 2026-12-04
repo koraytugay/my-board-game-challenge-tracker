@@ -1,0 +1,43 @@
+/* Next Station: Tokyo. Palette from the box: cherry pink sky and line art, loop-line green, navy, cream.
+   Signature: a rounded green title (M PLUS Rounded 1c) on a cream station board with a green line bar,
+   the green loop line (a ring of stations) on the progress card, Japanese station-sign section labels
+   (white board, coloured bar beneath), and an ink "eki stamp" done mark like the game's Tourist Stamps. */
+:root {
+  --font-head: 'M PLUS Rounded 1c', system-ui, sans-serif; --font-body: 'Mulish', system-ui, sans-serif;
+  --ink: #2b2a5a; --ink-soft: #5d5c86;
+  --accent: #51a85a; --on-accent: #fff; --bar-ink: #2b2a5a;
+  --panel: #fffdf6; --panel-border: 3px solid #2b2a5a; --panel-radius: 14px; --panel-shadow: 0 0 0 7px #fffdf6, 0 0 0 10px #51a85a;
+  --row-bg: #ffffff; --row-border: #f3cdd3; --done-bg: #fdeef0; --done-border: #e04a5f; --modal-bg: #fffdf6;
+  --track-bg: #e6f2e7; --track-fill: #51a85a; --stop-off: #b9c9bb; --stop-on: #2b2a5a;
+  --bg-color: #f48895; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated Tokyo (pink line-art pagoda, Mount Fuji, Tokyo Tower and temple gate, cherry trees, the green loop train) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #51a85a; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #fffdf6; color: #2b2a5a; border: 3px solid #2b2a5a; }
+
+/* Hero: a cream station board with a green line bar underneath */
+.hero h1 { display: inline-block; padding: 8px 40px 4px; border-radius: 12px; background: #fffdf6; border: 3px solid #2b2a5a; box-shadow: inset 0 -12px 0 #51a85a; font: 800 clamp(2.6rem, 11vw, 6rem)/1.15 'M PLUS Rounded 1c', sans-serif; color: #51a85a; letter-spacing: .06em; }
+.hero .sub { margin-top: 12px; color: #fff; font: 800 1rem 'M PLUS Rounded 1c', sans-serif; letter-spacing: .16em; text-transform: uppercase; display: table; margin-inline: auto; padding: 3px 16px; border-radius: 999px; background: #2b2a5a; }
+
+/* Signature: the green loop line, a ring of eight stations */
+.trail-card { padding-top: 74px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 10px; width: 60px; height: 60px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect x='8' y='8' width='44' height='44' rx='14' fill='none' stroke='%2351a85a' stroke-width='5'/%3E%3Cg fill='%23fff' stroke='%232b2a5a' stroke-width='2.5'%3E%3Ccircle cx='22' cy='8' r='4.5'/%3E%3Ccircle cx='38' cy='8' r='4.5'/%3E%3Ccircle cx='52' cy='22' r='4.5'/%3E%3Ccircle cx='52' cy='38' r='4.5'/%3E%3Ccircle cx='38' cy='52' r='4.5'/%3E%3Ccircle cx='22' cy='52' r='4.5'/%3E%3Ccircle cx='8' cy='38' r='4.5'/%3E%3Ccircle cx='8' cy='22' r='4.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #51a85a; }
+.paper:nth-of-type(2) { --sect: #e04a5f; }
+.paper:nth-of-type(3) { --sect: #8a4fb0; }
+.paper:nth-of-type(4) { --sect: #2f7fb8; }
+/* station signs: white board, navy outline, a thick line-colour bar along the bottom */
+.sign { background: #fff; color: #2b2a5a; border: 3px solid #2b2a5a; border-radius: 8px; box-shadow: inset 0 -10px 0 var(--sect); padding: 8px 26px 16px; font-weight: 800; font-size: 1.35rem; }
+.row { border-radius: 10px; border-width: 2px; }
+.row .num { font-family: var(--font-head); font-weight: 800; color: #e04a5f; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a red ink station stamp (double ring, a little pagoda roof, a check) */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23d23a52'%3E%3Ccircle cx='24' cy='24' r='21' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='16.5' stroke-width='1.5'/%3E%3Cpath d='M14 17Q24 11 34 17M17 17V20M31 17V20' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16 27l6 6 10-11' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 999px; background: #2b2a5a; color: #fffdf6; }
