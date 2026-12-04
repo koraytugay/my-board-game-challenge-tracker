@@ -401,5 +401,18 @@
       "#c88a4a",
       "#e0a860"
     ]
+  },
+  {
+    "slug": "a-carnivore-did-it",
+    "name": "A Carnivore Did It!",
+    "blurb": "Sort the truth-tellers from the liars and name the culprit before the clock runs out.",
+    "box": "games/a-carnivore-did-it/box.jpg",
+    "total": 13,
+    "colors": [
+      "#d64734",
+      "#2a1f22",
+      "#c4d69a",
+      "#e0ad97"
+    ]
   }
 ]

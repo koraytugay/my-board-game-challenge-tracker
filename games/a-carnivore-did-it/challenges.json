@@ -1,0 +1,123 @@
+{
+ "meta": {
+  "name": "A Carnivore Did It!",
+  "title": "A Carnivore Did It!",
+  "subtitle": "A game of logical deduction",
+  "progressTitle": "Case File",
+  "unit": "achievements",
+  "footer": "Campaigns and Detective Ranks from A Carnivore Did It! (Urtis Šulinskas and Daumilas Ardickas, Horrible Guild); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "campaigns",
+   "title": "Campaigns",
+   "kind": "list",
+   "blurb": "Eight cases in a row, one per Dossier, no skipping ahead; a failed case costs a Badge.",
+   "items": [
+    {
+     "id": "campaign-normal",
+     "title": "Finish a Normal campaign (Dossiers 01-08)",
+     "source": "official"
+    },
+    {
+     "id": "campaign-advanced",
+     "title": "Finish an Advanced campaign (Dossiers 05-12)",
+     "source": "official"
+    },
+    {
+     "id": "campaign-hard",
+     "title": "Finish a Hard campaign (Dossiers 13-20)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "ranks",
+   "title": "Detective Ranks",
+   "kind": "list",
+   "blurb": "Campaign score: total stars, minus 1 for each Badge spent.",
+   "items": [
+    {
+     "id": "rank-cadet",
+     "title": "Score 7+ in a campaign (Cadet)",
+     "source": "official"
+    },
+    {
+     "id": "rank-rookie",
+     "title": "Score 10+ (Rookie)",
+     "source": "official"
+    },
+    {
+     "id": "rank-officer",
+     "title": "Score 13+ (Officer)",
+     "source": "official"
+    },
+    {
+     "id": "rank-detective",
+     "title": "Score 16+ (Detective)",
+     "source": "official"
+    },
+    {
+     "id": "rank-profiler",
+     "title": "Score 19+ (Profiler)",
+     "source": "official"
+    },
+    {
+     "id": "rank-inspector",
+     "title": "Score 22+ (Inspector)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "casework",
+   "title": "Casework",
+   "kind": "list",
+   "blurb": "Beat the clock: three stars means solving inside the first Time Limit.",
+   "items": [
+    {
+     "id": "no-badges",
+     "title": "Finish a campaign without spending a Badge",
+     "source": "custom"
+    },
+    {
+     "id": "inspector-hard",
+     "title": "Reach Inspector on a Hard campaign",
+     "source": "custom"
+    },
+    {
+     "id": "perfect-24",
+     "title": "A perfect campaign: 24 stars, all eight cases at 3 stars",
+     "source": "custom"
+    },
+    {
+     "id": "three-stars-20",
+     "title": "Solve a Dossier 20 case for 3 stars",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Cadet"
+  },
+  {
+   "at": 5,
+   "name": "Officer"
+  },
+  {
+   "at": 7,
+   "name": "Detective"
+  },
+  {
+   "at": 10,
+   "name": "Profiler"
+  },
+  {
+   "at": 13,
+   "name": "Inspector"
+  }
+ ]
+}
