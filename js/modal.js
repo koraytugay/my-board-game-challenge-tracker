@@ -117,8 +117,9 @@
   $(".m-note").onblur = () => { if (cur) flush(); };
   $(".m-delete").onclick = async () => {
     if (!cur || !cur.onDelete) return;
-    const fn = cur.onDelete; dirty = false; clearTimeout(timer);
+    const fn = cur.onDelete, pending = dirty; dirty = false; clearTimeout(timer); timer = null;
     if (await fn()) { cur = null; dlg.close(); }
+    else if (pending && cur) { dirty = true; flush(); }   // delete cancelled or failed: keep the edit typed just before
   };
   $(".m-close").onclick = () => dlg.close();
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
