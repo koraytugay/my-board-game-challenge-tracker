@@ -505,5 +505,18 @@
       "#e9dfc8",
       "#f2b134"
     ]
+  },
+  {
+    "slug": "sprawlopolis",
+    "name": "Sprawlopolis",
+    "blurb": "Lay eighteen cards into a city and chase three random scoring goals.",
+    "box": "games/sprawlopolis/box.jpg",
+    "total": 9,
+    "colors": [
+      "#e0965a",
+      "#8cc06a",
+      "#7ab8e0",
+      "#5a5a5e"
+    ]
   }
 ]

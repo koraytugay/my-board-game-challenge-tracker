@@ -1,0 +1,91 @@
+{
+ "meta": {
+  "name": "Sprawlopolis",
+  "title": "Sprawlopolis",
+  "subtitle": "Fifteen cards, one city",
+  "progressTitle": "City Planning",
+  "unit": "achievements",
+  "footer": "The win and the difficulty rules are from Sprawlopolis (Steven Aramini, Danny Devine, Paul Kluka; Button Shy); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "city",
+   "title": "City Limits",
+   "kind": "list",
+   "blurb": "Win by reaching the target score: the sum of the three scoring cards' numbers.",
+   "items": [
+    {
+     "id": "win",
+     "title": "Win a game",
+     "source": "official"
+    },
+    {
+     "id": "win-easier",
+     "title": "Win with the easier rule (no road penalty)",
+     "source": "official"
+    },
+    {
+     "id": "win-harder",
+     "title": "Win with the harder rule (score only one zone type's largest group)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "skyline",
+   "title": "Skyline",
+   "kind": "list",
+   "blurb": "Read them off the final score.",
+   "items": [
+    {
+     "id": "beat-by-5",
+     "title": "Beat the target score by 5 or more",
+     "source": "custom"
+    },
+    {
+     "id": "beat-by-10",
+     "title": "Beat the target score by 10 or more",
+     "source": "custom"
+    },
+    {
+     "id": "few-roads",
+     "title": "Win with 3 or fewer roads",
+     "source": "custom"
+    },
+    {
+     "id": "all-positive",
+     "title": "Win with every scoring card giving 1+ points",
+     "source": "custom"
+    },
+    {
+     "id": "target-30",
+     "title": "Win against a target score of 30 or more",
+     "source": "custom"
+    },
+    {
+     "id": "win-5",
+     "title": "Win 5 games",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Zoning"
+  },
+  {
+   "at": 3,
+   "name": "Suburbs"
+  },
+  {
+   "at": 6,
+   "name": "Downtown"
+  },
+  {
+   "at": 9,
+   "name": "Metropolis"
+  }
+ ]
+}

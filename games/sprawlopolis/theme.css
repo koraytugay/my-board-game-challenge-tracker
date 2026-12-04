@@ -1,0 +1,40 @@
+/* Sprawlopolis. Palette from the box: the four zones (residential orange, park green, commercial blue, industrial grey)
+   and asphalt. Signature: a tall condensed title (Big Shoulders Display) with the second half in commercial blue, a
+   four-zone city card with a road across it over the progress card, zone-coloured section labels with a dashed lane
+   line inside, and a four-zone block done stamp. */
+:root {
+  --font-head: 'Big Shoulders Display', system-ui, sans-serif; --font-body: 'Kanit', system-ui, sans-serif;
+  --ink: #3c3a36; --ink-soft: #6a665e;
+  --accent: #4f8db8; --on-accent: #fff; --bar-ink: #3c3a36;
+  --panel: #f6f4ee; --panel-border: 4px solid #6e6b64; --panel-radius: 6px; --panel-shadow: 0 0 0 6px #f6f4ee;
+  --row-bg: #fff; --row-border: #dcd8ce; --done-bg: #edf7e4; --done-border: #7fb860; --modal-bg: #f6f4ee;
+  --track-bg: #e2ded4; --track-fill: #6e6b64; --stop-off: #c4bfb2; --stop-on: #3c3a36;
+  --bg-color: #b7b4ad; --bg-pos: center top; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated city from above (zone blocks, asphalt roads with lane lines, trees, cars) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #3c3a36; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 6px; background: #fff; color: #3c3a36; border: 3px solid #6e6b64; }
+
+/* Hero: grey and blue, like the box logo, on a white street sign */
+.hero h1 { display: inline-block; padding: 6px 34px; border-radius: 8px; background: #fff; border: 4px solid #6e6b64; font: 900 clamp(2.8rem, 11vw, 6rem)/1 'Big Shoulders Display', sans-serif; color: #6e6b64; letter-spacing: .06em; text-transform: uppercase; }
+.hero .sub { margin-top: 10px; display: table; margin-inline: auto; padding: 4px 18px; border-radius: 6px; background: #4f8db8; color: #fff; font: 500 1rem var(--font-body); letter-spacing: .08em; }
+
+/* Signature: one city card, four zone blocks with a road through the middle */
+.trail-card { padding-top: 78px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 92px; height: 60px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 60'%3E%3Crect x='2' y='2' width='44' height='28' fill='%23e3a46a'/%3E%3Crect x='46' y='2' width='44' height='28' fill='%23a9d88a'/%3E%3Crect x='2' y='30' width='44' height='28' fill='%238fb8d6'/%3E%3Crect x='46' y='30' width='44' height='28' fill='%23b7b4ad'/%3E%3Crect x='2' y='25' width='88' height='10' fill='%236e6b64'/%3E%3Cpath d='M8 30h76' stroke='%23fff' stroke-width='2' stroke-dasharray='6 5'/%3E%3Crect x='2' y='2' width='88' height='56' rx='4' fill='none' stroke='%233c3a36' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #6e6b64; }
+.paper:nth-of-type(2) { --sect: #4f8db8; }
+/* labels: the section colour with a dashed lane line inset all round */
+.sign { border: 0; border-radius: 6px; box-shadow: none; outline: 2px dashed rgba(255,255,255,.85); outline-offset: -6px; padding: 10px 26px; font: 900 1.5rem 'Big Shoulders Display', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.row { border-radius: 4px; }
+.row .num { font: 900 1.3rem 'Big Shoulders Display', sans-serif; color: #4f8db8; }
+
+/* Done stamp: a four-zone block with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='4' width='20' height='20' fill='%23e3a46a'/%3E%3Crect x='24' y='4' width='20' height='20' fill='%23a9d88a'/%3E%3Crect x='4' y='24' width='20' height='20' fill='%238fb8d6'/%3E%3Crect x='24' y='24' width='20' height='20' fill='%23b7b4ad'/%3E%3Crect x='4' y='4' width='40' height='40' rx='3' fill='none' stroke='%233c3a36' stroke-width='3'/%3E%3Cpath d='M14 24l7 7 13-14' fill='none' stroke='%233c3a36' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 24l7 7 13-14' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 6px; background: #3c3a36; color: #fff; }
