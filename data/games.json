@@ -557,5 +557,18 @@
       "#2a2630",
       "#9a8fa0"
     ]
+  },
+  {
+    "slug": "phanerozoic",
+    "name": "Phanerozoic",
+    "blurb": "Mutate shared species and steer evolution towards your secret goals.",
+    "box": "games/phanerozoic/box.jpg",
+    "total": 8,
+    "colors": [
+      "#3f8a5a",
+      "#ece8e0",
+      "#3a8c8c",
+      "#5aa6e0"
+    ]
   }
 ]

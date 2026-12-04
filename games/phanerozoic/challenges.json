@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "name": "Phanerozoic",
+  "title": "Phanerozoic",
+  "subtitle": "Evolve life, one mutation at a time",
+  "progressTitle": "Tree of Life",
+  "unit": "achievements",
+  "footer": "The solo goals are from Phanerozoic (Pepijn van Loon, art by Louise Goalby, Broken Mill); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "automa",
+   "title": "Natural Selection",
+   "kind": "list",
+   "blurb": "Solo: outscore the Automa, which scores two face-up goal cards, over 8 rounds.",
+   "items": [
+    {
+     "id": "beat-automa",
+     "title": "Beat the Automa",
+     "source": "official"
+    },
+    {
+     "id": "hidden-goal",
+     "title": "Beat the Automa with one of its goals kept face-down",
+     "source": "official"
+    },
+    {
+     "id": "three-goals",
+     "title": "Beat the Automa with a third Automa goal",
+     "source": "official"
+    },
+    {
+     "id": "both",
+     "title": "Beat the Automa with both harder options at once",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "evolution",
+   "title": "Evolution",
+   "kind": "list",
+   "blurb": "Read them off the table at the end of the game.",
+   "items": [
+    {
+     "id": "t-rex",
+     "title": "Evolve the T-rex",
+     "source": "custom"
+    },
+    {
+     "id": "pop-8",
+     "title": "End with a species at population 8",
+     "source": "custom"
+    },
+    {
+     "id": "no-extinct",
+     "title": "End with no extinct species",
+     "source": "custom"
+    },
+    {
+     "id": "by-10",
+     "title": "Beat the Automa by 10 or more points",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Algae"
+  },
+  {
+   "at": 3,
+   "name": "Trilobite"
+  },
+  {
+   "at": 6,
+   "name": "Moss"
+  },
+  {
+   "at": 8,
+   "name": "T-rex"
+  }
+ ]
+}
