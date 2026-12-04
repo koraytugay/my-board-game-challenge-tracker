@@ -15,7 +15,7 @@
       <div class="m-detail"></div>
       <div class="m-extra">
         <label>Date played<input type="date" class="m-date"></label>
-        <label>Notes<textarea class="m-note" rows="4" placeholder="How did it go? Anything to remember…"></textarea></label>
+        <label>Notes<textarea class="m-note" rows="4" maxlength="5000" placeholder="How did it go? Anything to remember…"></textarea></label>
       </div>
       <div class="m-photos" hidden>
         <div class="m-label">Photos</div>
