@@ -1,0 +1,234 @@
+{
+ "meta": {
+  "name": "Forest Shuffle",
+  "title": "Forest Shuffle",
+  "subtitle": "Exploration: twelve solo challenges",
+  "progressTitle": "Into the Woods",
+  "unit": "challenges",
+  "footer": "The solo challenges are from Forest Shuffle: Exploration (Kosch, Automa by Anna Triebert, Lookout Games); the goals and minimum scores are on each challenge card. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "bronze",
+   "title": "Bronze",
+   "kind": "list",
+   "blurb": "Meet the challenge card's goal and its bronze minimum score in a solo game against Anna, the Automa.",
+   "items": [
+    {
+     "id": "bronze-bat-forest",
+     "title": "Bat Forest",
+     "source": "official"
+    },
+    {
+     "id": "bronze-ornithologist",
+     "title": "Ornithologist",
+     "source": "official"
+    },
+    {
+     "id": "bronze-reforestation",
+     "title": "Reforestation",
+     "source": "official"
+    },
+    {
+     "id": "bronze-butterfly-collector",
+     "title": "Butterfly Collector",
+     "source": "official"
+    },
+    {
+     "id": "bronze-amphibians",
+     "title": "Amphibians",
+     "source": "official"
+    },
+    {
+     "id": "bronze-pawed-animals",
+     "title": "Pawed Animals",
+     "source": "official"
+    },
+    {
+     "id": "bronze-bargain-hunters",
+     "title": "Bargain Hunters",
+     "source": "official"
+    },
+    {
+     "id": "bronze-fistful-of-insects",
+     "title": "A Fistful of Insects",
+     "source": "official"
+    },
+    {
+     "id": "bronze-hunters-and-prey",
+     "title": "Hunters and Prey",
+     "source": "official"
+    },
+    {
+     "id": "bronze-fox-and-hare",
+     "title": "Where Fox and Hare Say Good Night",
+     "source": "official"
+    },
+    {
+     "id": "bronze-stampede",
+     "title": "Stampede",
+     "source": "official"
+    },
+    {
+     "id": "bronze-shuffled-forest",
+     "title": "Shuffled Forest",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "silver",
+   "title": "Silver",
+   "kind": "list",
+   "blurb": "Meet the challenge card's goal and its silver minimum score in a solo game against Anna, the Automa.",
+   "items": [
+    {
+     "id": "silver-bat-forest",
+     "title": "Bat Forest",
+     "source": "official"
+    },
+    {
+     "id": "silver-ornithologist",
+     "title": "Ornithologist",
+     "source": "official"
+    },
+    {
+     "id": "silver-reforestation",
+     "title": "Reforestation",
+     "source": "official"
+    },
+    {
+     "id": "silver-butterfly-collector",
+     "title": "Butterfly Collector",
+     "source": "official"
+    },
+    {
+     "id": "silver-amphibians",
+     "title": "Amphibians",
+     "source": "official"
+    },
+    {
+     "id": "silver-pawed-animals",
+     "title": "Pawed Animals",
+     "source": "official"
+    },
+    {
+     "id": "silver-bargain-hunters",
+     "title": "Bargain Hunters",
+     "source": "official"
+    },
+    {
+     "id": "silver-fistful-of-insects",
+     "title": "A Fistful of Insects",
+     "source": "official"
+    },
+    {
+     "id": "silver-hunters-and-prey",
+     "title": "Hunters and Prey",
+     "source": "official"
+    },
+    {
+     "id": "silver-fox-and-hare",
+     "title": "Where Fox and Hare Say Good Night",
+     "source": "official"
+    },
+    {
+     "id": "silver-stampede",
+     "title": "Stampede",
+     "source": "official"
+    },
+    {
+     "id": "silver-shuffled-forest",
+     "title": "Shuffled Forest",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "title": "Gold",
+   "kind": "list",
+   "blurb": "Meet the challenge card's goal and its gold minimum score in a solo game against Anna, the Automa.",
+   "items": [
+    {
+     "id": "gold-bat-forest",
+     "title": "Bat Forest",
+     "source": "official"
+    },
+    {
+     "id": "gold-ornithologist",
+     "title": "Ornithologist",
+     "source": "official"
+    },
+    {
+     "id": "gold-reforestation",
+     "title": "Reforestation",
+     "source": "official"
+    },
+    {
+     "id": "gold-butterfly-collector",
+     "title": "Butterfly Collector",
+     "source": "official"
+    },
+    {
+     "id": "gold-amphibians",
+     "title": "Amphibians",
+     "source": "official"
+    },
+    {
+     "id": "gold-pawed-animals",
+     "title": "Pawed Animals",
+     "source": "official"
+    },
+    {
+     "id": "gold-bargain-hunters",
+     "title": "Bargain Hunters",
+     "source": "official"
+    },
+    {
+     "id": "gold-fistful-of-insects",
+     "title": "A Fistful of Insects",
+     "source": "official"
+    },
+    {
+     "id": "gold-hunters-and-prey",
+     "title": "Hunters and Prey",
+     "source": "official"
+    },
+    {
+     "id": "gold-fox-and-hare",
+     "title": "Where Fox and Hare Say Good Night",
+     "source": "official"
+    },
+    {
+     "id": "gold-stampede",
+     "title": "Stampede",
+     "source": "official"
+    },
+    {
+     "id": "gold-shuffled-forest",
+     "title": "Shuffled Forest",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 6,
+   "name": "Sapling"
+  },
+  {
+   "at": 12,
+   "name": "Bronze"
+  },
+  {
+   "at": 24,
+   "name": "Silver"
+  },
+  {
+   "at": 36,
+   "name": "Gold"
+  }
+ ]
+}

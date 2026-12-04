@@ -583,5 +583,18 @@
       "#f2d23a",
       "#d04ad8"
     ]
+  },
+  {
+    "slug": "forest-shuffle",
+    "name": "Forest Shuffle",
+    "blurb": "Grow a forest of trees and the animals on them, against Anna the Automa.",
+    "box": "games/forest-shuffle/box.jpg",
+    "total": 36,
+    "colors": [
+      "#2f4a1e",
+      "#a9c46a",
+      "#d8742a",
+      "#e6eccb"
+    ]
   }
 ]
