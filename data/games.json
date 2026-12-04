@@ -323,5 +323,18 @@
       "#82d0f6",
       "#feed01"
     ]
+  },
+  {
+    "slug": "next-station-paris",
+    "name": "Next Station: Paris",
+    "blurb": "Thread four Métro lines over the rooftops and under the boulevards.",
+    "box": "games/next-station-paris/box.jpg",
+    "total": 15,
+    "colors": [
+      "#3fa9e0",
+      "#233a7a",
+      "#faf3a3",
+      "#e4333f"
+    ]
   }
 ]

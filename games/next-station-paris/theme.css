@@ -1,0 +1,43 @@
+/* Next Station: Paris. Palette from the box: lemon sky, sky-blue line art and lettering, Métro navy, mint platform,
+   the balloon's red, white and blue.
+   Signature: a thin Art Deco title (Poiret One), a Guimard-style Métro arch over the progress card,
+   blue enamel station-plate section labels with a white inner rule, and a hot-air balloon done stamp. */
+:root {
+  --font-head: 'Josefin Sans', system-ui, sans-serif; --font-body: 'Josefin Sans', system-ui, sans-serif;
+  --ink: #233a7a; --ink-soft: #55689c;
+  --accent: #25aced; --on-accent: #fff; --bar-ink: #233a7a;
+  --panel: #fffef4; --panel-border: 3px solid #25aced; --panel-radius: 8px; --panel-shadow: 0 0 0 6px #fffef4, 0 0 0 9px #233a7a;
+  --row-bg: #ffffff; --row-border: #c9e8f6; --done-bg: #eaf7f1; --done-border: #85c9b1; --modal-bg: #fffef4;
+  --track-bg: #e4f3fb; --track-fill: #25aced; --stop-off: #a9c3d8; --stop-on: #233a7a;
+  --bg-color: #f1efa0; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated Paris (sky-blue line-art Eiffel Tower, Sacré-Cœur and Arc on a lemon sky, a mint platform, a blue train) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #233a7a; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 6px; background: #fffef4; color: #233a7a; border: 2px solid #233a7a; }
+
+/* Hero: thin Art Deco letters in sky blue on a white band */
+.hero h1 { display: inline-block; padding: 6px 40px; background: #fffef4; border-top: 4px solid #25aced; border-bottom: 4px solid #25aced; font: 400 clamp(3rem, 13vw, 7rem)/1.05 'Poiret One', cursive; letter-spacing: .1em; margin-right: -.1em; color: #25aced; }
+.hero .sub { margin-top: 12px; color: #233a7a; font: 700 1rem var(--font-body); letter-spacing: .25em; text-transform: uppercase; }
+
+/* Signature: a Guimard-style Métro arch over the progress card */
+.trail-card { padding-top: 66px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 10px; width: 240px; height: 46px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='46'%3E%3Cg fill='none' stroke='%2358b56a' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M20 46V30C20 6 70 4 120 4S220 6 220 30V46'/%3E%3Cpath d='M20 30C10 26 8 16 16 12M220 30C230 26 232 16 224 12'/%3E%3C/g%3E%3Crect x='76' y='12' width='88' height='20' rx='3' fill='%23233a7a'/%3E%3Crect x='80' y='15' width='80' height='14' rx='2' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3Ccircle cx='120' cy='22' r='4' fill='%23e4333f'/%3E%3Ccircle cx='14' cy='10' r='6' fill='%23e4333f'/%3E%3Ccircle cx='226' cy='10' r='6' fill='%23e4333f'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #233a7a; }
+.paper:nth-of-type(2) { --sect: #1d7fb8; }
+.paper:nth-of-type(3) { --sect: #2f8a6a; }
+.paper:nth-of-type(4) { --sect: #b8303a; }
+/* enamel station plates: colour field, white inner rule */
+.sign { border: 0; border-radius: 6px; box-shadow: inset 0 0 0 4px var(--sect), inset 0 0 0 6px #fff; padding: 10px 28px; font-weight: 700; font-size: 1.35rem; letter-spacing: .08em; text-transform: uppercase; }
+.row { border-radius: 6px; }
+.row .num { font-weight: 700; color: #25aced; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: the box's red, white and blue hot-air balloon with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3CclipPath id='b'%3E%3Ccircle cx='24' cy='19' r='16'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23b)'%3E%3Crect x='8' y='3' width='11' height='32' fill='%23233a7a'/%3E%3Crect x='19' y='3' width='10' height='32' fill='%23fff'/%3E%3Crect x='29' y='3' width='11' height='32' fill='%23e4333f'/%3E%3C/g%3E%3Ccircle cx='24' cy='19' r='16' fill='none' stroke='%23233a7a' stroke-width='2.5'/%3E%3Cpath d='M14 31l6 8h8l6-8' fill='none' stroke='%23233a7a' stroke-width='2'/%3E%3Crect x='19' y='39' width='10' height='7' rx='1.5' fill='%23e8b04a' stroke='%23233a7a' stroke-width='2'/%3E%3Cpath d='M17 19l5 5 9-10' fill='none' stroke='%23233a7a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 6px; background: #233a7a; color: #fffef4; }

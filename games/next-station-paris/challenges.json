@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "name": "Next Station: Paris",
+  "title": "Paris",
+  "subtitle": "Next Station, solo",
+  "progressTitle": "Ligne par Ligne",
+  "unit": "achievements",
+  "footer": "The solo table, Shared Objectives and add-ons from Next Station Paris (Matthew Dunstan, art by Maxime Morin, Blue Orange); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "The Mayor of Paris",
+   "kind": "list",
+   "blurb": "Solo: draw the four lines in the order of your pencils, then check the achievement table.",
+   "items": [
+    {
+     "id": "solo-101",
+     "title": "Score 101+ (get back on track)",
+     "source": "official"
+    },
+    {
+     "id": "solo-121",
+     "title": "Score 121+",
+     "source": "official"
+    },
+    {
+     "id": "solo-141",
+     "title": "Score 141+ (a well-led project)",
+     "source": "official"
+    },
+    {
+     "id": "solo-161",
+     "title": "Score 161+ (running like a charm)",
+     "source": "official"
+    },
+    {
+     "id": "solo-181",
+     "title": "Score 181+ (we'll call you Fulgence)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "objectives",
+   "title": "Shared Objectives",
+   "kind": "list",
+   "blurb": "The five Shared Objective cards: complete each one in a game where it is drawn.",
+   "items": [
+    {
+     "id": "obj-3-big-interchanges",
+     "title": "3+ interchange stations with 3+ lines each",
+     "source": "official"
+    },
+    {
+     "id": "obj-line-7-districts",
+     "title": "One line crossing at least 7 districts",
+     "source": "official"
+    },
+    {
+     "id": "obj-6-monuments",
+     "title": "A network through at least 6 monuments",
+     "source": "official"
+    },
+    {
+     "id": "obj-2-overhead",
+     "title": "2+ overhead crossings used twice",
+     "source": "official"
+    },
+    {
+     "id": "obj-full-district",
+     "title": "Every station of one of the 8 districts",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Advanced Mode",
+   "kind": "list",
+   "blurb": "Solo with add-ons: deduct 10 points per add-on before checking the table.",
+   "items": [
+    {
+     "id": "modules-objectives-141",
+     "title": "Score 141+ with the Shared Objectives (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-gates-141",
+     "title": "Score 141+ with the City Gates (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-both-141",
+     "title": "Score 141+ with both add-ons (after the deduction)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Grand Projects",
+   "kind": "list",
+   "blurb": "Read them off the finished map.",
+   "items": [
+    {
+     "id": "both-181",
+     "title": "Score 181+ with both add-ons (after the deduction)",
+     "source": "custom"
+    },
+    {
+     "id": "three-objectives",
+     "title": "Complete 3 of the 5 Shared Objectives in one game, whether drawn or not",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Montmartre"
+  },
+  {
+   "at": 6,
+   "name": "Opéra"
+  },
+  {
+   "at": 9,
+   "name": "Louvre"
+  },
+  {
+   "at": 12,
+   "name": "Bastille"
+  },
+  {
+   "at": 15,
+   "name": "Étoile"
+  }
+ ]
+}
