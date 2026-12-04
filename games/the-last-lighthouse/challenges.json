@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "name": "The Last Lighthouse",
+  "title": "The Last Lighthouse",
+  "subtitle": "Keep the light burning till dawn",
+  "progressTitle": "The Long Night",
+  "unit": "achievements",
+  "footer": "The difficulty levels are from The Last Lighthouse (Scott Almes); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "nights",
+   "title": "Through the Night",
+   "kind": "list",
+   "blurb": "Keep the lighthouse lit until the deck runs out. The level sets how many of the 4 starting sea cards are nightmares.",
+   "items": [
+    {
+     "id": "easy",
+     "title": "Win on Easy (1 nightmare, 3 traps)",
+     "source": "official"
+    },
+    {
+     "id": "normal",
+     "title": "Win on Normal (2 nightmares, 2 traps)",
+     "source": "official"
+    },
+    {
+     "id": "hard",
+     "title": "Win on Hard (3 nightmares, 1 trap)",
+     "source": "official"
+    },
+    {
+     "id": "nightmare",
+     "title": "Win on Nightmare (4 nightmares, no traps)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "keeper",
+   "title": "Keeper's Log",
+   "kind": "list",
+   "blurb": "Small feats to check at the end of a game.",
+   "items": [
+    {
+     "id": "full-light",
+     "title": "Win on Normal or harder with the lighthouse still at 6",
+     "source": "custom"
+    },
+    {
+     "id": "hard-4-plus",
+     "title": "Win on Hard or Nightmare with the lighthouse at 4 or more",
+     "source": "custom"
+    },
+    {
+     "id": "nightmare-twice",
+     "title": "Win on Nightmare twice",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Dusk"
+  },
+  {
+   "at": 3,
+   "name": "Midnight"
+  },
+  {
+   "at": 5,
+   "name": "Small Hours"
+  },
+  {
+   "at": 7,
+   "name": "Dawn"
+  }
+ ]
+}
