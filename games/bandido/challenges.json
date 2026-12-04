@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "name": "Bandido",
+  "title": "Bandido",
+  "subtitle": "Block every tunnel",
+  "progressTitle": "Manhunt",
+  "unit": "achievements",
+  "footer": "The two Super Card sides are from Bandido (Martin Nedergaard Andersen, Helvetiq); the other challenges are custom. It is co-op, so solo is the same game. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "caught",
+   "title": "Caught",
+   "kind": "list",
+   "blurb": "Close every tunnel before the draw pile runs out.",
+   "items": [
+    {
+     "id": "win-easy",
+     "title": "Win on the easy side (5 exits)",
+     "source": "official"
+    },
+    {
+     "id": "win-normal",
+     "title": "Win on the normal side (6 exits)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "clean-catch",
+   "title": "Clean Catch",
+   "kind": "list",
+   "blurb": "Small feats to check at the end of a game.",
+   "items": [
+    {
+     "id": "cards-left",
+     "title": "Win on the normal side with 10+ cards left in the draw pile",
+     "source": "custom"
+    },
+    {
+     "id": "no-swap",
+     "title": "Win without ever swapping your hand",
+     "source": "custom"
+    },
+    {
+     "id": "streak",
+     "title": "Win on the normal side 3 games in a row",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Sheriff"
+  },
+  {
+   "at": 2,
+   "name": "Deputy"
+  },
+  {
+   "at": 4,
+   "name": "Posse"
+  },
+  {
+   "at": 5,
+   "name": "Jail"
+  }
+ ]
+}

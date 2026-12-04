@@ -518,5 +518,31 @@
       "#7ab8e0",
       "#5a5a5e"
     ]
+  },
+  {
+    "slug": "bandido",
+    "name": "Bandido",
+    "blurb": "Lay tunnel cards to box in the escaping prisoner.",
+    "box": "games/bandido/box.jpg",
+    "total": 5,
+    "colors": [
+      "#e8a23a",
+      "#2a1e1c",
+      "#f2e4c4",
+      "#8a4a2a"
+    ]
+  },
+  {
+    "slug": "bandida",
+    "name": "Bandida",
+    "blurb": "Dig tunnels to catch the bandit, or to help her and Bandido run.",
+    "box": "games/bandida/box.jpg",
+    "total": 8,
+    "colors": [
+      "#2fb5a8",
+      "#2a1e22",
+      "#c8583a",
+      "#f4eadc"
+    ]
   }
 ]

@@ -1,0 +1,86 @@
+{
+ "meta": {
+  "name": "Bandida",
+  "title": "Bandida",
+  "subtitle": "Catch her, or help her run",
+  "progressTitle": "Wanted",
+  "unit": "achievements",
+  "footer": "The modes and Super Card sides are from Bandida (Martin Nedergaard Andersen, Helvetiq); The Lovers' Escape needs Bandido's Super Card. The other challenges are custom. It is co-op, so solo is the same game. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "modes",
+   "title": "Three Escapes",
+   "kind": "list",
+   "blurb": "Win each mode; the 6-exit side is the harder one.",
+   "items": [
+    {
+     "id": "catch",
+     "title": "Win Catch Bandida!",
+     "source": "official"
+    },
+    {
+     "id": "catch-6",
+     "title": "Win Catch Bandida! on the 6-exit side",
+     "source": "official"
+    },
+    {
+     "id": "escape",
+     "title": "Win Help Bandida Escape!",
+     "source": "official"
+    },
+    {
+     "id": "escape-6",
+     "title": "Win Help Bandida Escape! on the 6-exit side",
+     "source": "official"
+    },
+    {
+     "id": "lovers",
+     "title": "Win The Lovers' Escape",
+     "source": "official"
+    },
+    {
+     "id": "lovers-6",
+     "title": "Win The Lovers' Escape on the 6-exit side",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "getaway",
+   "title": "Getaway",
+   "kind": "list",
+   "blurb": "Small feats to check at the end of a game.",
+   "items": [
+    {
+     "id": "lovers-both-hard",
+     "title": "Win The Lovers' Escape with both Super Cards on their harder side",
+     "source": "custom"
+    },
+    {
+     "id": "cards-left",
+     "title": "Win any mode with 10+ cards left in the draw pile",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Lookout"
+  },
+  {
+   "at": 4,
+   "name": "Tunnel"
+  },
+  {
+   "at": 6,
+   "name": "Ladder"
+  },
+  {
+   "at": 8,
+   "name": "Freedom"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+/* Bandida. Palette from the box: teal sky, pink dusk haze, red mesas, night plum earth, cream, black-and-white stripes.
+   Signature: a heavy display title (Ultra) in cream on the teal sky, her wide-brimmed hat over the progress card,
+   section labels in plum with a cream ring, and a moon done stamp. Kept apart from Bandido's wanted strip and padlock. */
+:root {
+  --font-head: 'Ultra', Georgia, serif; --font-body: 'Red Hat Text', system-ui, sans-serif;
+  --ink: #241e22; --ink-soft: #5a4650;
+  --accent: #c8583a; --on-accent: #fff; --bar-ink: #241e22;
+  --panel: #f4eadc; --panel-border: 3px solid #241e22; --panel-radius: 14px; --panel-shadow: 0 0 0 6px #2fb5a8;
+  --row-bg: #fffaf2; --row-border: #e4d6c2; --done-bg: #e2f4f1; --done-border: #2fb5a8; --modal-bg: #f4eadc;
+  --track-bg: #e8dccb; --track-fill: #2fb5a8; --stop-off: #c9b8a4; --stop-on: #241e22;
+  --bg-color: #241e22; --bg-pos: center top; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated teal dusk with a moon and red mesas, plum earth strata and a tunnel to a ladder below */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #241e22; color: #f4eadc; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #f4eadc; color: #241e22; border: 3px solid #241e22; }
+
+.hero h1 { font: 400 clamp(2.8rem, 11vw, 6rem)/1.05 'Ultra', serif; color: #f4eadc; -webkit-text-stroke: 3px #241e22; paint-order: stroke fill; letter-spacing: .04em; text-transform: uppercase; }
+.hero .sub { margin-top: 8px; display: table; margin-inline: auto; padding: 4px 20px; border-radius: 999px; background: #241e22; color: #f4eadc; font: 700 1rem var(--font-body); letter-spacing: .1em; }
+
+/* Signature: Bandida's wide-brimmed hat */
+.trail-card { padding-top: 70px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 10px; width: 130px; height: 54px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 54'%3E%3Cellipse cx='65' cy='40' rx='60' ry='11' fill='%23f4eadc' stroke='%23241e22' stroke-width='3'/%3E%3Cpath d='M40 40V22Q40 6 65 6T90 22V40Z' fill='%23f4eadc' stroke='%23241e22' stroke-width='3'/%3E%3Crect x='40' y='28' width='50' height='7' fill='%23241e22'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #241e22; }
+.paper:nth-of-type(2) { --sect: #c8583a; }
+.sign { border: 3px solid #f4eadc; border-radius: 999px; box-shadow: 0 0 0 3px #241e22; padding: 8px 28px; font: 400 1.3rem 'Ultra', serif; letter-spacing: .04em; }
+.row { border-radius: 10px; }
+.row .num { font: 400 1.2rem 'Ultra', serif; color: #2fb5a8; }
+
+/* Done stamp: a full moon with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' fill='%23f4eadc' stroke='%23241e22' stroke-width='3'/%3E%3Ccircle cx='15' cy='16' r='3' fill='%23e4d6c2'/%3E%3Ccircle cx='33' cy='33' r='4' fill='%23e4d6c2'/%3E%3Cpath d='M15 24l6 6 12-12' fill='none' stroke='%232fb5a8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 14px; background: #241e22; color: #f4eadc; }

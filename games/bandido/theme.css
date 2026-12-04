@@ -1,0 +1,38 @@
+/* Bandido. Palette from the box: sunset amber, desert brown, cream, cactus green, the striped prisoner in near-black.
+   Signature: a slab-serif title (Alfa Slab One) on a cream "wanted" strip, a tunnel card (a cross of underground
+   passages) over the progress card, prison-stripe section labels, and a padlock done stamp. */
+:root {
+  --font-head: 'Alfa Slab One', Georgia, serif; --font-body: 'Archivo', system-ui, sans-serif;
+  --ink: #2a1e1c; --ink-soft: #5e4a40;
+  --accent: #b8622a; --on-accent: #fff; --bar-ink: #2a1e1c;
+  --panel: #f7ecd4; --panel-border: 3px solid #2a1e1c; --panel-radius: 4px; --panel-shadow: 0 0 0 6px #f7ecd4, 0 0 0 9px #2a1e1c;
+  --row-bg: #fffaf0; --row-border: #e6d4b0; --done-bg: #eef5e4; --done-border: #5a9a48; --modal-bg: #f7ecd4;
+  --track-bg: #ecdcbc; --track-fill: #b8622a; --stop-off: #cdb48a; --stop-on: #2a1e1c;
+  --bg-color: #2a1e1c; --bg-pos: center top; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated desert at sunset above, earth strata and dug tunnels below */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #2a1e1c; color: #f7ecd4; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 4px; background: #f7ecd4; color: #2a1e1c; border: 3px solid #2a1e1c; }
+
+.hero h1 { display: inline-block; padding: 4px 34px; background: #f7ecd4; border-top: 4px solid #2a1e1c; border-bottom: 4px solid #2a1e1c; font: 400 clamp(2.6rem, 10vw, 5.4rem)/1.1 'Alfa Slab One', serif; color: #2a1e1c; letter-spacing: .06em; text-transform: uppercase; }
+.hero .sub { margin-top: 10px; display: table; margin-inline: auto; padding: 4px 18px; background: #2a1e1c; color: #f2c46a; font: 700 1rem var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+
+/* Signature: a tunnel card, a cross of passages dug through brown earth */
+.trail-card { padding-top: 78px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 92px; height: 60px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 60'%3E%3Crect x='2' y='2' width='88' height='56' rx='5' fill='%238a4a2a' stroke='%232a1e1c' stroke-width='3'/%3E%3Cpath d='M2 30H90M46 2V58' stroke='%232a1e1c' stroke-width='14'/%3E%3Cpath d='M10 16q12-5 24 0M58 16q12-5 24 0M10 46q12-5 24 0M58 46q12-5 24 0' fill='none' stroke='%23c8783a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #2a1e1c; }
+.paper:nth-of-type(2) { --sect: #b8622a; }
+/* prison stripes: the label band edged in alternating stripes top and bottom */
+.sign { border: 0; border-radius: 0; box-shadow: inset 0 5px 0 #f7ecd4, inset 0 -5px 0 #f7ecd4; outline: 3px solid #2a1e1c; padding: 12px 28px; font: 400 1.4rem 'Alfa Slab One', serif; letter-spacing: .06em; text-transform: uppercase; }
+.row { border-radius: 4px; }
+.row .num { font: 400 1.2rem 'Alfa Slab One', serif; color: #b8622a; }
+
+/* Done stamp: a closed padlock */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M15 22v-6a9 9 0 0 1 18 0v6' fill='none' stroke='%232a1e1c' stroke-width='5'/%3E%3Crect x='8' y='21' width='32' height='23' rx='4' fill='%23e8a23a' stroke='%232a1e1c' stroke-width='3'/%3E%3Cpath d='M16 32l5 5 10-10' fill='none' stroke='%232a1e1c' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; background: #2a1e1c; color: #f7ecd4; }
