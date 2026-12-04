@@ -414,5 +414,18 @@
       "#c4d69a",
       "#e0ad97"
     ]
+  },
+  {
+    "slug": "cavern-shuffle",
+    "name": "Cavern Shuffle: Maze of the Minotaur",
+    "blurb": "Sort four adventurers into a party strong enough to face the Minotaur.",
+    "box": "games/cavern-shuffle/box.jpg",
+    "total": 7,
+    "colors": [
+      "#5aa847",
+      "#282422",
+      "#9ad281",
+      "#b4b5b7"
+    ]
   }
 ]

@@ -1,0 +1,46 @@
+/* Cavern Shuffle: Maze of the Minotaur. Palette from the box: pale and mid stone greys, moss green, near-black outlines.
+   Signature: white chunky letters outlined in black (Titan One) on a riveted moss-green plaque like the box,
+   the four class badges (axe, shield, arrow, dagger) over the progress card, green riveted plaque section labels,
+   and a keyhole done stamp. */
+:root {
+  --font-head: 'Titan One', system-ui, sans-serif; --font-body: 'Chivo', system-ui, sans-serif;
+  --ink: #282422; --ink-soft: #5a5652;
+  --accent: #5aa847; --on-accent: #fff; --bar-ink: #282422;
+  --panel: #f6f6f4; --panel-border: 4px solid #282422; --panel-radius: 18px; --panel-shadow: 0 0 0 6px #d7d6d5, 0 0 0 9px #282422;
+  --row-bg: #ffffff; --row-border: #d0cfcd; --done-bg: #e9f5e2; --done-border: #5aa847; --modal-bg: #f6f6f4;
+  --track-bg: #e3e3e1; --track-fill: #5aa847; --stop-off: #b4b5b7; --stop-on: #282422;
+  --bg-color: #d9d8d7; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated maze wall (outlined grey bricks with moss, a keyhole door, torches, two class badges) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #5aa847; color: #fff; border: 3px solid #282422; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 999px; background: #fff; color: #282422; border: 3px solid #282422; }
+
+/* Hero: a riveted moss plaque with outlined white letters */
+.hero h1 { position: relative; display: inline-block; padding: 12px 44px 8px; border-radius: 14px; background: #9ad281; border: 4px solid #282422; box-shadow: inset 0 0 0 4px #9ad281, inset 0 0 0 7px #5aa847;
+  font: 400 clamp(2.4rem, 10vw, 5.4rem)/1.05 'Titan One', sans-serif; color: #fff; -webkit-text-stroke: 3px #282422; paint-order: stroke fill; letter-spacing: .03em; }
+.hero h1::before, .hero h1::after { content: ''; position: absolute; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: #e2a27a; border: 2px solid #282422; }
+.hero h1::before { left: 12px; } .hero h1::after { right: 12px; }
+.hero .sub { margin-top: 12px; display: table; margin-inline: auto; padding: 4px 18px; border-radius: 999px; background: #fff; color: #282422; border: 3px solid #282422; font: 700 1rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
+
+/* Signature: the four class badges in their round frames */
+.trail-card { padding-top: 70px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 200px; height: 44px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='44'%3E%3Cg fill='%23f6f6f4' stroke='%23282422' stroke-width='3'%3E%3Ccircle cx='22' cy='22' r='19'/%3E%3Ccircle cx='74' cy='22' r='19'/%3E%3Ccircle cx='126' cy='22' r='19'/%3E%3Ccircle cx='178' cy='22' r='19'/%3E%3C/g%3E%3Cg fill='%23282422'%3E%3Cpath d='M21 10h2v24h-2zM14 12q-6 6 0 12h7v-12zM30 12q6 6 0 12h-7v-12z'/%3E%3Cpath d='M74 11l10 4v7q0 8-10 12-10-4-10-12v-7z'/%3E%3Cpath d='M126 33l-9-20 9 5 9-5z'/%3E%3Cpath d='M168 32l2 2 3-3 2 2 2-2-2-2 12-14-1-3-3 1-14 12-2-2-2 2 2 2z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #5aa847; }
+.paper:nth-of-type(2) { --sect: #6b6e72; }
+/* riveted plaques */
+.sign { position: relative; border: 3px solid #282422; border-radius: 10px; box-shadow: none; padding: 8px 38px; color: #fff; font: 400 1.4rem 'Titan One', sans-serif; -webkit-text-stroke: 1.5px #282422; paint-order: stroke fill; letter-spacing: .02em; }
+.sign::before, .sign::after { content: ''; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #e2a27a; border: 2px solid #282422; }
+.sign::before { left: 12px; } .sign::after { right: 12px; }
+.row { border-radius: 10px; border-width: 2px; }
+.row .num { font-family: 'Titan One', sans-serif; color: #5aa847; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: the box's keyhole plate with a green check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M8 44V16Q8 4 24 4T40 16V44Z' fill='%23d7d6d5' stroke='%23282422' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 14a5 5 0 0 1 2.5 9.3L28 32h-8l1.5-8.7A5 5 0 0 1 24 14Z' fill='%23282422'/%3E%3Ccircle cx='34' cy='36' r='9' fill='%239ad281' stroke='%23282422' stroke-width='3'/%3E%3Cpath d='M30 36l3 3 5-6' fill='none' stroke='%23282422' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 999px; background: #282422; color: #f6f6f4; }

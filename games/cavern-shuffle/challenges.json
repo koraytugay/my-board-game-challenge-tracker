@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "name": "Cavern Shuffle: Maze of the Minotaur",
+  "title": "Cavern Shuffle",
+  "subtitle": "Maze of the Minotaur",
+  "progressTitle": "Deeper In",
+  "unit": "achievements",
+  "footer": "The win ranks are from the Cavern Shuffle: Maze of the Minotaur scoresheet; the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "ranks",
+   "title": "Beat the Minotaur",
+   "kind": "list",
+   "blurb": "Raise your Party Level to the Minotaur's 30; the scoresheet ranks the win by the items you kept.",
+   "items": [
+    {
+     "id": "novice",
+     "title": "Win, even using all your items (Novice)",
+     "source": "official"
+    },
+    {
+     "id": "seasoned",
+     "title": "Win using only some of your items (Seasoned)",
+     "source": "official"
+    },
+    {
+     "id": "legend",
+     "title": "Win while still holding all the items (Legend)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Maze Feats",
+   "kind": "list",
+   "blurb": "Checked when the Minotaur falls.",
+   "items": [
+    {
+     "id": "no-short-rest",
+     "title": "Win without using the Short Rest",
+     "source": "custom"
+    },
+    {
+     "id": "party-40",
+     "title": "Win with all four Adventurers at level 10 (Party Level 40)",
+     "source": "custom"
+    },
+    {
+     "id": "all-obstacles",
+     "title": "Win after completing all four Obstacles",
+     "source": "custom"
+    },
+    {
+     "id": "three-legends",
+     "title": "Reach Legend in three different games",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 1,
+   "name": "Entrance"
+  },
+  {
+   "at": 3,
+   "name": "Passage"
+  },
+  {
+   "at": 5,
+   "name": "Lair"
+  },
+  {
+   "at": 7,
+   "name": "Minotaur"
+  }
+ ]
+}
