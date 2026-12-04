@@ -440,5 +440,18 @@
       "#e9833a",
       "#0f7a64"
     ]
+  },
+  {
+    "slug": "fateflip-washed-ashore",
+    "name": "FateFlip: Washed Ashore",
+    "blurb": "Flip the story deck, keep Energy, Food and Safety afloat, and chase all 13 endings.",
+    "box": "games/fateflip-washed-ashore/box.jpg",
+    "total": 8,
+    "colors": [
+      "#357f75",
+      "#1f3438",
+      "#d7e8e8",
+      "#b5643a"
+    ]
   }
 ]

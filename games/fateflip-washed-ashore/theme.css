@@ -1,0 +1,41 @@
+/* FateFlip: Washed Ashore. Palette from the watercolour box: sea-glass teal, misty white, sand, slate, a rust accent.
+   Signature: an engraved small-caps title (IM Fell English SC) in teal like the box lettering, a compass rose over the
+   progress card, rope-edged section labels (dashed inner cord), and a compass done stamp. */
+:root {
+  --font-head: 'IM Fell English SC', Georgia, serif; --font-body: 'Lato', system-ui, sans-serif;
+  --ink: #1f3438; --ink-soft: #4f6468;
+  --accent: #357f75; --on-accent: #fff; --bar-ink: #1f3438;
+  --panel: #fbf8f0; --panel-border: 2px solid #1f3438; --panel-radius: 6px; --panel-shadow: 0 0 0 6px #fbf8f0, 0 0 0 8px #357f75;
+  --row-bg: #ffffff; --row-border: #d6e2df; --done-bg: #e6f1ee; --done-border: #357f75; --modal-bg: #fbf8f0;
+  --track-bg: #e3ecea; --track-fill: #357f75; --stop-off: #aac0bc; --stop-on: #1f3438;
+  --bg-color: #e9f1ef; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated watercolour shore (flat translucent washes: a volcano, a broken ship, surf, the sun) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #357f75; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 4px; background: #fbf8f0; color: #1f3438; border: 2px solid #1f3438; }
+
+/* Hero: engraved teal small caps between two thin rules, like a chart title */
+.hero h1 { display: inline-block; padding: 6px 30px; border-top: 2px solid #357f75; border-bottom: 2px solid #357f75; font: 400 clamp(2.6rem, 11vw, 6rem)/1.1 'IM Fell English SC', serif; color: #357f75; letter-spacing: .04em; }
+.hero .sub { margin-top: 10px; color: #1f3438; font: 400 1.2rem 'IM Fell English SC', serif; letter-spacing: .08em; }
+
+/* Signature: a compass rose */
+.trail-card { padding-top: 74px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 8px; width: 60px; height: 60px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%23357f75' stroke-width='2'/%3E%3Cpath d='M30 2L35 25 58 30 35 35 30 58 25 35 2 30 25 25Z' fill='%23357f75'/%3E%3Cpath d='M30 2L35 25 30 30ZM58 30L35 35 30 30ZM30 58L25 35 30 30ZM2 30L25 25 30 30Z' fill='%231f3438'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%23fbf8f0'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #357f75; }
+.paper:nth-of-type(2) { --sect: #1f3438; }
+.paper:nth-of-type(3) { --sect: #b5643a; }
+/* rope-edged labels: a dashed cord inside the colour field */
+.sign { border: 0; border-radius: 4px; box-shadow: none; outline: 2px dashed rgba(255,255,255,.7); outline-offset: -6px; padding: 10px 28px; font: 400 1.5rem 'IM Fell English SC', serif; letter-spacing: .04em; }
+.row { border-radius: 4px; }
+.row .num { font-family: 'IM Fell English SC', serif; color: #357f75; font-size: 1.15rem; }
+.row .txt { font-weight: 700; }
+
+/* Done stamp: a compass with a check at its heart */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23fbf8f0' stroke='%23357f75' stroke-width='3'/%3E%3Cpath d='M24 4l3 9h-6zM24 44l-3-9h6zM4 24l9-3v6zM44 24l-9 3v-6z' fill='%231f3438'/%3E%3Cpath d='M16 24l6 6 10-11' fill='none' stroke='%23357f75' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 4px; background: #1f3438; color: #fbf8f0; }

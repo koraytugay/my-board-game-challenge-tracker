@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "name": "FateFlip: Washed Ashore",
+  "title": "Washed Ashore",
+  "subtitle": "FateFlip, a solo story",
+  "progressTitle": "Fate's Course",
+  "unit": "achievements",
+  "footer": "Chapters and endings are from FateFlip: Washed Ashore (Johannes Krenner); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "chapters",
+   "title": "The Story",
+   "kind": "list",
+   "blurb": "Up to three chapters; keep Energy, Food and Safety alive and flip toward one of 13 endings.",
+   "items": [
+    {
+     "id": "chapter-2",
+     "title": "Reach Chapter 2",
+     "source": "official"
+    },
+    {
+     "id": "chapter-3",
+     "title": "Reach Chapter 3",
+     "source": "official"
+    },
+    {
+     "id": "chapter-3-ending",
+     "title": "Reach an ending in Chapter 3",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "endings",
+   "title": "Endings Found",
+   "kind": "list",
+   "blurb": "Thirteen endings in all; note each new one you reach.",
+   "items": [
+    {
+     "id": "endings-3",
+     "title": "Find 3 different endings",
+     "source": "custom"
+    },
+    {
+     "id": "endings-6",
+     "title": "Find 6 different endings",
+     "source": "custom"
+    },
+    {
+     "id": "endings-10",
+     "title": "Find 10 different endings",
+     "source": "custom"
+    },
+    {
+     "id": "endings-13",
+     "title": "Find all 13 endings",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "survival",
+   "title": "Survivor",
+   "kind": "list",
+   "blurb": "Check your items as you play.",
+   "items": [
+    {
+     "id": "shelter-knife",
+     "title": "Hold both the KNIFE and the SHELTER in Chapter 1",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Shore"
+  },
+  {
+   "at": 4,
+   "name": "Jungle"
+  },
+  {
+   "at": 5,
+   "name": "Village"
+  },
+  {
+   "at": 8,
+   "name": "Open Sea"
+  }
+ ]
+}
