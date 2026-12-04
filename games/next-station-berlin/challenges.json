@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "name": "Next Station: Berlin",
+  "title": "Berlin",
+  "subtitle": "Next Station, solo",
+  "progressTitle": "Nächste Station",
+  "unit": "achievements",
+  "footer": "The solo table, Shared Objectives and add-ons from Next Station Berlin (Matthew Dunstan, art by Maxime Morin, Blue Orange); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "Berlin Certificate",
+   "kind": "list",
+   "blurb": "Solo: draw the four lines in the order of your pencils, then check the achievement table.",
+   "items": [
+    {
+     "id": "solo-71",
+     "title": "Score 71+ (get back on track)",
+     "source": "official"
+    },
+    {
+     "id": "solo-91",
+     "title": "Score 91+",
+     "source": "official"
+    },
+    {
+     "id": "solo-111",
+     "title": "Score 111+ (a well-led project)",
+     "source": "official"
+    },
+    {
+     "id": "solo-131",
+     "title": "Score 131+ (running like a charm)",
+     "source": "official"
+    },
+    {
+     "id": "solo-151",
+     "title": "Score 151+ (Berlin erects a statue)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "objectives",
+   "title": "Shared Objectives",
+   "kind": "list",
+   "blurb": "The five Shared Objective cards: complete each one in a game where it is drawn.",
+   "items": [
+    {
+     "id": "obj-2-full-districts",
+     "title": "Every station of at least 2 main districts",
+     "source": "official"
+    },
+    {
+     "id": "obj-3-national-one-line",
+     "title": "3+ National Train Stations on one line",
+     "source": "official"
+    },
+    {
+     "id": "obj-national-6-districts",
+     "title": "A National Train Station in 6+ districts",
+     "source": "official"
+    },
+    {
+     "id": "obj-secondary-interchanges",
+     "title": "Interchange stations in 2+ secondary districts",
+     "source": "official"
+    },
+    {
+     "id": "obj-all-12-districts",
+     "title": "A network through all 12 districts",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "modules",
+   "title": "Advanced Mode",
+   "kind": "list",
+   "blurb": "Solo with add-ons: deduct 10 for Shared Objectives, 25 for Accelerated Construction, 35 for both.",
+   "items": [
+    {
+     "id": "modules-objectives-111",
+     "title": "Score 111+ with the Shared Objectives (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-accelerated-111",
+     "title": "Score 111+ with Accelerated Construction (after the deduction)",
+     "source": "official"
+    },
+    {
+     "id": "modules-both-111",
+     "title": "Score 111+ with both add-ons (after the deduction)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "feats",
+   "title": "Grand Projects",
+   "kind": "list",
+   "blurb": "Read them off the finished map.",
+   "items": [
+    {
+     "id": "both-151",
+     "title": "Score 151+ with both add-ons (after the deduction)",
+     "source": "custom"
+    },
+    {
+     "id": "three-objectives",
+     "title": "Complete 3 of the 5 Shared Objectives in one game, whether drawn or not",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 3,
+   "name": "Spandau"
+  },
+  {
+   "at": 6,
+   "name": "Mitte"
+  },
+  {
+   "at": 9,
+   "name": "Kreuzberg"
+  },
+  {
+   "at": 12,
+   "name": "Alexanderplatz"
+  },
+  {
+   "at": 15,
+   "name": "Fernsehturm"
+  }
+ ]
+}

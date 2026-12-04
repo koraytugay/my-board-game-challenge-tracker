@@ -336,5 +336,18 @@
       "#faf3a3",
       "#e4333f"
     ]
+  },
+  {
+    "slug": "next-station-berlin",
+    "name": "Next Station: Berlin",
+    "blurb": "Link four U-Bahn lines through twelve districts and the national stations.",
+    "box": "games/next-station-berlin/box.jpg",
+    "total": 15,
+    "colors": [
+      "#7e3987",
+      "#4a1f52",
+      "#a983b5",
+      "#ffd400"
+    ]
   }
 ]
