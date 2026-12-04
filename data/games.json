@@ -388,5 +388,18 @@
       "#e17d3d",
       "#f03d44"
     ]
+  },
+  {
+    "slug": "scoundrel",
+    "name": "Scoundrel",
+    "blurb": "Fight, flee and drink your way through a deck of cards.",
+    "box": "games/scoundrel/box.jpg",
+    "total": 11,
+    "colors": [
+      "#8a4a26",
+      "#3a1a0e",
+      "#c88a4a",
+      "#e0a860"
+    ]
   }
 ]

@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "name": "Scoundrel",
+  "title": "Scoundrel",
+  "subtitle": "A single-player rogue-like card game",
+  "progressTitle": "Rooms Cleared",
+  "unit": "achievements",
+  "footer": "Scoundrel (Zach Gage and Kurt Bieg) is played with a standard deck; escaping the Dungeon is the official goal and the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "escape",
+   "title": "Through the Dungeon",
+   "kind": "list",
+   "blurb": "Win by facing every card in the Dungeon before your 20 health runs out.",
+   "items": [
+    {
+     "id": "escape",
+     "title": "Make your way through the entire Dungeon",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "scores",
+   "title": "Final Score",
+   "kind": "list",
+   "blurb": "A win scores your life; a loss scores your life minus every monster left.",
+   "items": [
+    {
+     "id": "loss-10",
+     "title": "Lose with a score of -10 or better (so close)",
+     "source": "custom"
+    },
+    {
+     "id": "score-10",
+     "title": "Win with a score of 10+",
+     "source": "custom"
+    },
+    {
+     "id": "score-20",
+     "title": "Win with full health (20)",
+     "source": "custom"
+    },
+    {
+     "id": "score-21",
+     "title": "Score 21+: end on 20 health with a potion as the last card",
+     "source": "custom"
+    },
+    {
+     "id": "score-30",
+     "title": "Score 30: end on 20 health with the 10 of Hearts last",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "deeds",
+   "title": "Rogue Deeds",
+   "kind": "list",
+   "blurb": "Wins with a twist; keep track as you play.",
+   "items": [
+    {
+     "id": "no-avoid",
+     "title": "Win without avoiding a single Room",
+     "source": "custom"
+    },
+    {
+     "id": "no-barehanded",
+     "title": "Win without fighting a single Monster barehanded",
+     "source": "custom"
+    },
+    {
+     "id": "aces-one-weapon",
+     "title": "Slay both black Aces with the same Weapon",
+     "source": "custom"
+    },
+    {
+     "id": "weapon-five",
+     "title": "Stack 5 Monsters on one Weapon",
+     "source": "custom"
+    },
+    {
+     "id": "two-of-diamonds",
+     "title": "Win while the 2 of Diamonds is your equipped Weapon at the end",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Room 1"
+  },
+  {
+   "at": 4,
+   "name": "Room 3"
+  },
+  {
+   "at": 6,
+   "name": "Room 6"
+  },
+  {
+   "at": 8,
+   "name": "Room 9"
+  },
+  {
+   "at": 11,
+   "name": "Daylight"
+  }
+ ]
+}
