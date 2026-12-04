@@ -43,7 +43,6 @@ body { font-family: 'Lora', Georgia, serif; }
 
 /* Panels: parchment with an inner rim */
 .trail-card, .paper { outline: 3px solid var(--paper); outline-offset: -9px; }
-.paper { background-image: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .5), transparent 40%); }
 .sign { margin: 0 0 12px -8px; background: var(--wood); color: #fdf6e8; font-weight: 700; letter-spacing: .08em; padding: 10px 24px; border-radius: 4px 12px 5px 14px; box-shadow: 0 5px 0 rgba(0, 0, 0, .22); transform: rotate(-1.4deg); }
 .sign .cnt { font-weight: 400; opacity: .8; }
 .blurb { font-style: italic; }
@@ -52,7 +51,7 @@ body { font-family: 'Lora', Georgia, serif; }
 .card { border-color: var(--paper-edge); background: #fffdf8; border-radius: 12px; }
 .card-head { --card-head-bg: var(--wood); --card-head-ink: #fdf6e8; display: flex; align-items: center; gap: 10px; padding: 10px 14px; font-weight: 700; letter-spacing: 0; }
 .card.done .card-head { background: var(--forest); }
-.card.done { background: linear-gradient(180deg, #f3fbf6, #e7f6ee); }
+.card.done { background: #edf8f1; }
 .card-body { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .card-body .obj { padding-right: 62px; }
 .score-badge { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--badge); border: 3px double #bfe8d6; font-weight: 700; font-size: 1rem; color: #fff; }

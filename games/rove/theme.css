@@ -12,7 +12,8 @@
   --panel: #f1ebf0; --panel-border: 0 solid transparent; --panel-radius: 16px; --panel-shadow: 0 16px 40px rgba(62, 46, 71, .35);
   --row-bg: #fff; --row-border: #dcd0da; --done-bg: #fbeef2; --done-border: #9c4f69; --modal-bg: #f1ebf0;
   --track-bg: #dcd0da; --track-fill: linear-gradient(90deg, var(--peach), var(--dune), var(--rose)); --stop-off: #cbbdc8; --stop-on: var(--rose);
-  --bg-color: linear-gradient(180deg, #a5677d 0%, #c58f9b 45%, #e3b9b9 75%) fixed;
+  /* flat sky bands with hard edges (no fading), from the cover's mauve to its pale horizon */
+  --bg-color: linear-gradient(180deg, #a5677d 0 30%, #b37888 30% 48%, #c58f9b 48% 64%, #d6a6aa 64% 76%, #e3b9b9 76%) fixed;
 }
 .wrap { width: min(1000px, 100% - 32px); }
 .m-title { letter-spacing: .04em; font-weight: 400; }
@@ -47,7 +48,7 @@
 /* Difficulty cards (styled like Movement Cards) */
 .grid { gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
 .card { border: 3px solid var(--panel-edge); border-radius: 14px; background: #fff; }
-.card.done { background: linear-gradient(180deg, #fff, #fbeef2); }
+.card.done { background: #fbeef2; }
 .card-art { position: relative; height: 120px; background: radial-gradient(circle at 30% 120%, var(--plum) 0 38%, transparent 38.5%), linear-gradient(180deg, var(--sky-top), var(--peach) 85%); padding: 12px 14px; }
 .tier { position: absolute; left: 14px; bottom: 10px; font: 400 1.7rem 'Righteous', sans-serif; color: #fff; letter-spacing: .04em; text-shadow: 0 2px 6px rgba(62, 46, 71, .5); }
 .pattern { position: absolute; right: 12px; top: 12px; display: grid; grid-template-columns: repeat(3, 18px); gap: 3px; background: var(--plum-deep); padding: 5px; border-radius: 6px; }
