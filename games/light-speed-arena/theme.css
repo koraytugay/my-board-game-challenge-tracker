@@ -1,0 +1,43 @@
+/* Light Speed: Arena. Palette from the box: deep space purple, hot magenta, sky-blue searchlights, trophy yellow,
+   and the three laser colours (green 1, yellow 2, red 3 damage).
+   Signature: blocky magenta letters outlined in navy (Bungee) like the box logo, three laser beams of rising damage
+   over the progress card, initiative tags (a yellow round chip at the left of each label), and an explosion done stamp. */
+:root {
+  --font-head: 'Bungee', system-ui, sans-serif; --font-body: 'Rajdhani', system-ui, sans-serif;
+  --ink: #1d1036; --ink-soft: #4a3c6a;
+  --accent: #e0287a; --on-accent: #fff; --bar-ink: #1d1036;
+  --panel: #f8f5ff; --panel-border: 3px solid #1d1036; --panel-radius: 14px; --panel-shadow: 0 0 0 5px #e0287a;
+  --row-bg: #ffffff; --row-border: #ddd3f0; --done-bg: #fff4cc; --done-border: #ffb81c; --modal-bg: #f8f5ff;
+  --track-bg: #e8e1f5; --track-fill: #e0287a; --stop-off: #b7a8d4; --stop-on: #1d1036;
+  --bg-color: #2a1250; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated arena (purple space, flat searchlight beams, stars, a space station, ships trading lasers) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #ffd23a; color: #1d1036; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 8px; background: #f8f5ff; color: #1d1036; border: 3px solid #1d1036; }
+
+/* Hero: magenta block letters with a navy outline, the subtitle on a sky-blue bar */
+.hero h1 { font: 400 clamp(2.4rem, 10vw, 5.4rem)/1.05 'Bungee', sans-serif; color: #e0287a; -webkit-text-stroke: 4px #1d1036; paint-order: stroke fill; }
+.hero .sub { margin-top: 10px; display: table; margin-inline: auto; padding: 4px 18px; border-radius: 8px; background: #4fb8f0; color: #1d1036; border: 3px solid #1d1036; font: 700 1.15rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+
+/* Signature: green, yellow and red laser beams, 1, 2 and 3 damage */
+.trail-card { padding-top: 62px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 280px; max-width: calc(100% - 40px); height: 38px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='38'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M10 7H270' stroke='%2346d36a' stroke-width='4'/%3E%3Cpath d='M10 19H270' stroke='%23ffd23a' stroke-width='6'/%3E%3Cpath d='M10 31H270' stroke='%23ff3b3b' stroke-width='8'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #e0287a; }
+.paper:nth-of-type(2) { --sect: #5a3ea0; }
+.paper:nth-of-type(3) { --sect: #2f7fc0; }
+/* initiative tags: a yellow initiative chip at the left */
+.sign { position: relative; border: 3px solid #1d1036; border-radius: 10px; box-shadow: none; padding: 8px 24px 8px 52px; font: 400 1.25rem 'Bungee', sans-serif; }
+.sign::before { content: ''; position: absolute; left: 10px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #ffd23a; border: 3px solid #1d1036; }
+.row { border-radius: 10px; border-width: 2px; }
+.row .num { font: 400 1rem 'Bungee', sans-serif; color: #e0287a; }
+.row .txt { font-weight: 700; font-size: 1.08rem; }
+
+/* Done stamp: a green explosion burst with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 2l5 9 10-4-2 10 10 3-8 7 6 9-11 1 0 10-9-6-9 6 0-10-11-1 6-9-8-7 10-3-2-10 10 4Z' fill='%2346d36a' stroke='%231d1036' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M16 25l6 6 10-11' fill='none' stroke='%231d1036' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 10px; background: #1d1036; color: #f8f5ff; border: 2px solid #e0287a; }

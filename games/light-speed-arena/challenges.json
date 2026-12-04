@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "name": "Light Speed: Arena",
+  "title": "Light Speed Arena",
+  "subtitle": "Ten seconds a ship",
+  "progressTitle": "Arena Trophy",
+  "unit": "achievements",
+  "footer": "Light Speed: Arena (James Ernest, Tom Jolly, Leonardo Alese and Emanuele Santellani, Tablescope) runs its solo scenarios in the app, so every challenge here is custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "Solo Scenarios",
+   "kind": "list",
+   "blurb": "Play Solo in the companion app: set up the enemy fleet, then battle it.",
+   "items": [
+    {
+     "id": "solo-1",
+     "title": "Win a solo scenario",
+     "source": "custom"
+    },
+    {
+     "id": "solo-5",
+     "title": "Win 5 solo scenarios",
+     "source": "custom"
+    },
+    {
+     "id": "solo-10",
+     "title": "Win 10 solo scenarios",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "factions",
+   "title": "Unleashed",
+   "kind": "list",
+   "blurb": "Win a solo scenario with each faction's base flipped to its Unleashed side.",
+   "items": [
+    {
+     "id": "amboom",
+     "title": "Win with AMBOOM unleashed",
+     "source": "custom"
+    },
+    {
+     "id": "solspear",
+     "title": "Win with SOLSPEAR unleashed",
+     "source": "custom"
+    },
+    {
+     "id": "agronauts",
+     "title": "Win with the AGRONAUTS unleashed",
+     "source": "custom"
+    },
+    {
+     "id": "retroblast",
+     "title": "Win with RETROBLAST unleashed",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "battle",
+   "title": "Battle Feats",
+   "kind": "list",
+   "blurb": "Read them off the app's battle report.",
+   "items": [
+    {
+     "id": "base-safe",
+     "title": "Win while Protecting Your Base (+4)",
+     "source": "custom"
+    },
+    {
+     "id": "three-explode",
+     "title": "Make 3 enemy ships explode in one battle",
+     "source": "custom"
+    },
+    {
+     "id": "nova-snipe",
+     "title": "Score the NOVA SNIPE long-range bonus",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Initiative 1"
+  },
+  {
+   "at": 4,
+   "name": "Initiative 4"
+  },
+  {
+   "at": 7,
+   "name": "Initiative 7"
+  },
+  {
+   "at": 10,
+   "name": "Trophy"
+  }
+ ]
+}

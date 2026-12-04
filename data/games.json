@@ -466,5 +466,18 @@
       "#cfe3ec",
       "#e8913a"
     ]
+  },
+  {
+    "slug": "light-speed-arena",
+    "name": "Light Speed: Arena",
+    "blurb": "Slap ships down in ten seconds flat and let the app fire the lasers.",
+    "box": "games/light-speed-arena/box.jpg",
+    "total": 10,
+    "colors": [
+      "#e0287a",
+      "#2a1250",
+      "#4fb8f0",
+      "#ffd23a"
+    ]
   }
 ]
