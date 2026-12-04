@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "name": "Questline",
+  "title": "Questline",
+  "subtitle": "A solo storyteller",
+  "progressTitle": "Your Legend",
+  "unit": "achievements",
+  "footer": "The solo rank chart is from Questline (Marc-André Lavoie and Martin Lavoie, Thunderworks Games); the other challenges are custom. Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "solo",
+   "title": "Solo Reputation",
+   "kind": "list",
+   "blurb": "Solo: build the questline from your discard area, then check the rank chart.",
+   "items": [
+    {
+     "id": "solo-28",
+     "title": "Score 28+ (Campfire Myth)",
+     "source": "official"
+    },
+    {
+     "id": "solo-36",
+     "title": "Score 36+ (Rumor Recounter)",
+     "source": "official"
+    },
+    {
+     "id": "solo-40",
+     "title": "Score 40+ (Local Historian)",
+     "source": "official"
+    },
+    {
+     "id": "solo-44",
+     "title": "Score 44+ (Bardsong Favorite)",
+     "source": "official"
+    },
+    {
+     "id": "solo-48",
+     "title": "Score 48+ (Legendary Storyteller of Ulos)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "tales",
+   "title": "Tales Worth Telling",
+   "kind": "list",
+   "blurb": "Read them off the finished questline.",
+   "items": [
+    {
+     "id": "no-filler",
+     "title": "Finish with no face-down filler card in your questline",
+     "source": "custom"
+    },
+    {
+     "id": "no-reset",
+     "title": "Finish a solo game without ever using Reset",
+     "source": "custom"
+    },
+    {
+     "id": "all-terrains",
+     "title": "A questline with all four terrains: dungeon, forest, mountain and village",
+     "source": "custom"
+    },
+    {
+     "id": "all-skills",
+     "title": "A questline with all three skills: agility, might and magic",
+     "source": "custom"
+    },
+    {
+     "id": "epilogue-4",
+     "title": "Claim an epilogue worth 4 or more",
+     "source": "custom"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Campfire Myth"
+  },
+  {
+   "at": 4,
+   "name": "Rumor"
+  },
+  {
+   "at": 6,
+   "name": "Historian"
+  },
+  {
+   "at": 8,
+   "name": "Bardsong"
+  },
+  {
+   "at": 10,
+   "name": "Legend of Ulos"
+  }
+ ]
+}

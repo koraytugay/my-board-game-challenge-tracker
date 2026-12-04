@@ -1,0 +1,44 @@
+/* Questline. Palette from the box: autumn forest greens and ochres, sunset orange, the gold arrow-tailed title,
+   the warrior's red, dark leather.
+   Signature: a gilded storybook title (Almendra) whose underline ends in the box's arrowhead, a row of seven
+   linked cards (a questline) over the progress card, parchment card-tab section labels, and a reputation-star stamp. */
+:root {
+  --font-head: 'Almendra', Georgia, serif; --font-body: 'Fira Sans', system-ui, sans-serif;
+  --ink: #3a2a1e; --ink-soft: #6a5844;
+  --accent: #b8862b; --on-accent: #fff; --bar-ink: #3a2a1e;
+  --panel: #f8f0dc; --panel-border: 3px solid #3a2a1e; --panel-radius: 10px; --panel-shadow: 0 0 0 4px #f8f0dc, 0 0 0 7px #b8862b;
+  --row-bg: #fffaee; --row-border: #e3d2ac; --done-bg: #fbeed2; --done-border: #b8862b; --modal-bg: #f8f0dc;
+  --track-bg: #ecdfbf; --track-fill: #b8862b; --stop-off: #c9b68e; --stop-on: #3a2a1e;
+  --bg-color: #717d65; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated road (an autumn forest path at sunset, a signpost, banners, a distant castle) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #b8862b; color: #fff; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 8px; background: #f8f0dc; color: #3a2a1e; border: 2px solid #3a2a1e; }
+
+/* Hero: gold letters with a dark outline, an underline that ends in an arrowhead */
+.hero h1 { position: relative; display: inline-block; padding: 0 30px 14px; font: 700 clamp(2.8rem, 12vw, 6.4rem)/1.1 'Almendra', serif; color: #e0b04a; -webkit-text-stroke: 3px #3a2a1e; paint-order: stroke fill; }
+.hero h1::after { content: ''; position: absolute; left: 30px; right: 0; bottom: 0; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11H400' stroke='%233a2a1e' stroke-width='9'/%3E%3Cpath d='M0 11H400' stroke='%23e0b04a' stroke-width='4'/%3E%3C/svg%3E") left / calc(100% - 24px) 100% no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 22'%3E%3Cpath d='M2 2L26 11 2 20 8 11Z' fill='%23e0b04a' stroke='%233a2a1e' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") right / 28px 22px no-repeat; }
+.hero .sub { margin-top: 10px; display: table; margin-inline: auto; padding: 3px 16px; border-radius: 6px; background: #f8f0dc; color: #3a2a1e; border: 2px solid #3a2a1e; font: 700 1.05rem 'Almendra', serif; letter-spacing: .06em; }
+
+/* Signature: seven cards linked into a questline */
+.trail-card { padding-top: 66px; }
+.trail-card::before { content: ''; position: absolute; left: 50%; top: 12px; width: 300px; max-width: calc(100% - 40px); height: 44px; transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='44'%3E%3Cpath d='M20 22H286' stroke='%23b8862b' stroke-width='4'/%3E%3Cpath d='M282 15L294 22 282 29Z' fill='%23b8862b'/%3E%3Cg fill='%23fffaee' stroke='%233a2a1e' stroke-width='2.5'%3E%3Crect x='6' y='6' width='24' height='32' rx='3'/%3E%3Crect x='44' y='6' width='24' height='32' rx='3'/%3E%3Crect x='82' y='6' width='24' height='32' rx='3'/%3E%3Crect x='120' y='6' width='24' height='32' rx='3'/%3E%3Crect x='158' y='6' width='24' height='32' rx='3'/%3E%3Crect x='196' y='6' width='24' height='32' rx='3'/%3E%3Crect x='234' y='6' width='24' height='32' rx='3' fill='%23e0b04a'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+
+.paper:nth-of-type(1) { --sect: #3a2a1e; }
+.paper:nth-of-type(2) { --sect: #8a3a2a; }
+/* card tabs: a dark field with a thin gold inner frame */
+.sign { border: 0; border-radius: 8px; box-shadow: inset 0 0 0 3px var(--sect), inset 0 0 0 5px #e0b04a; padding: 8px 26px; font-family: 'Almendra', serif; font-weight: 700; font-size: 1.45rem; }
+.row { border-radius: 8px; }
+.row .num { font-family: 'Almendra', serif; font-weight: 700; color: #b8862b; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: a gold reputation star with a check */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l6.2 13.1 14.3 1.7-10.6 9.8 2.8 14.1L24 34.6 11.3 41.7l2.8-14.1L3.5 17.8l14.3-1.7Z' fill='%23e0b04a' stroke='%233a2a1e' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M17 24l5 5 9-10' fill='none' stroke='%233a2a1e' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 8px; background: #3a2a1e; color: #f8f0dc; }

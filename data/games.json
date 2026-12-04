@@ -375,5 +375,18 @@
       "#eddf4a",
       "#35530b"
     ]
+  },
+  {
+    "slug": "questline",
+    "name": "Questline",
+    "blurb": "Chain seven adventures into a legend worth singing about.",
+    "box": "games/questline/box.jpg",
+    "total": 10,
+    "colors": [
+      "#b8862b",
+      "#3a2a1e",
+      "#e17d3d",
+      "#f03d44"
+    ]
   }
 ]
