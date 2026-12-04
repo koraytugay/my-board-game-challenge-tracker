@@ -1,41 +1,31 @@
 import os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lib.py')).read())
-# Box palette: sunset sky, misty sage hills, autumn ochre and orange trees, dark pines, a dirt road, gold and red banners
-SKY,SUN,HAZE,HILL,DHILL,PINE,DPINE,OCHRE,ORA,RED,ROAD,DROAD,INK,GOLD,CREAM='#e9c891','#f6dca6','#b9b98f','#8a937a','#717d65','#3f5240','#2c3b2e','#c99a3a','#e17d3d','#b8322e','#c9a874','#a8875a','#3a2a1e','#e0b04a','#f8f0dc'
-v=S(SKY); random.seed(470190)
-v.C(800,640,150,SUN)
-# a distant castle on the far hill, behind the title area but small and pale
-v.P('M0 640C300 560 520 600 800 560S1300 590 1600 620V1200H0Z',HAZE)
-CAS='#a5a585'
-v.R(750,560,100,70,CAS); v.R(734,536,30,94,CAS); v.R(836,536,30,94,CAS); v.R(785,520,30,50,CAS)
-for x in (734,752,836,854): v.R(x,526,12,12,CAS)
-for x in (785,803): v.R(x,510,12,12,CAS)
-v.P('M0 760C260 680 560 720 800 690S1360 700 1600 740V1200H0Z',HILL)
-# the road winding up from the bottom to the castle hill
-v.P('M560 1200C640 1060 700 940 760 860S800 740 800 700C800 740 820 760 860 860S960 1060 1040 1200Z',ROAD)
-v.P('M800 720C790 800 780 880 760 960','none',f"stroke='{DROAD}' stroke-width='4' stroke-dasharray='10 14'")
-# autumn trees and pines in the side columns
-def tree(x,y,r,c):
-    v.R(x-8,y-r,16,r,'#5a4430'); v.C(x,y-r*1.3,r*.85,c); v.C(x-r*.5,y-r*1.0,r*.55,c); v.C(x+r*.5,y-r*1.05,r*.6,c)
-def pine(x,y,h):
-    v.R(x-7,y-30,14,30,'#4a3626')
-    for k in range(4): w=h*.32-k*h*.06; yy=y-30-k*h*.2; v.P(f'M{x-w:.0f} {yy:.0f}L{x} {yy-h*.32:.0f} {x+w:.0f} {yy:.0f}Z',PINE if k%2 else DPINE)
-for x,h in [(40,420),(1560,440),(330,300),(1270,320)]: pine(x,900,h)
-for x,y,r,c in [(160,980,110,ORA),(1440,990,120,OCHRE),(420,1010,80,OCHRE),(1180,1020,84,ORA),(60,1120,90,OCHRE),(1560,1130,96,RED)]: tree(x,y,r,c)
-v.P('M0 1000C200 960 420 1000 560 1040V1200H0Z',DHILL); v.P('M1600 1000C1400 960 1180 1000 1040 1040V1200H1600Z',DHILL)
-# a signpost by the road, left column
-def signpost(x,y):
-    v.R(x-8,y-260,16,260,'#6a4a30',f"stroke='{INK}' stroke-width='4'")
-    v.P(f'M{x} {y-240}H{x+150}L{x+176} {y-216} {x+150} {y-192}H{x}Z',CREAM,f"stroke='{INK}' stroke-width='4' stroke-linejoin='round'")
-    v.P(f'M{x} {y-180}H{x-140}L{x-166} {y-156} {x-140} {y-132}H{x}Z',GOLD,f"stroke='{INK}' stroke-width='4' stroke-linejoin='round'")
-signpost(230,1180)
-# hanging banners in the right column
-def banner(x,y,c):
-    v.R(x-50,y,100,8,INK); v.P(f'M{x-42} {y+8}V{y+170}L{x} {y+140} {x+42} {y+170}V{y+8}Z',c,f"stroke='{INK}' stroke-width='4' stroke-linejoin='round'")
-    v.P(f'M{x} {y+50}l10 22 24 2 -18 16 6 24 -22 -12 -22 12 6 -24 -18 -16 24 -2Z',GOLD)
-banner(1400,330,RED); banner(1520,380,'#3f5a7a')
-# leaves drifting
-for i in range(24):
-    x=random.choice([random.randrange(20,400),random.randrange(1200,1580)]); y=random.randrange(200,860)
-    v.a(f"<ellipse cx='{x}' cy='{y}' rx='10' ry='5' fill='{random.choice([ORA,OCHRE,RED])}' transform='rotate({random.randrange(0,180)} {x} {y})'/>")
+# Dark restyle: midnight indigo sky in flat bands, a haloed moon, fog, black pines, a ruined tower, one lit lantern
+NIGHT,NIGHT2,NIGHT3,MOON,HALO,FOG,PINE,PINE2,STONE,GOLD,GLOW,EMBER,INK='#14161f','#1a1c2c','#222538','#e8e2c8','#2e3250','#5a6a7a','#0a0b10','#10121a','#2a2c3a','#e3b24e','#f2d27a','#a8383a','#0e0f18'
+v=S(NIGHT); random.seed(470190)
+v.R(0,360,1600,300,NIGHT2); v.R(0,660,1600,540,NIGHT3)
+for i in range(120):
+    x,y=random.randrange(1600),random.randrange(560); v.C(x,y,random.choice([1.5,2,2,3]),MOON,f"opacity='{random.choice(['.3','.5','.8'])}'")
+# the moon in the right column, with flat halo rings
+for r,o in [(170,'.25'),(130,'.4')]: v.C(1400,230,r,HALO,f"opacity='{o}'")
+v.C(1400,230,86,MOON); v.C(1376,206,14,'#d6cfb2'); v.C(1424,256,10,'#d6cfb2'); v.C(1420,200,7,'#d6cfb2')
+# a ruined watchtower on a far ridge in the left column
+v.P('M0 700Q200 620 420 680T900 720T1600 700V1200H0Z',NIGHT2)
+v.P('M150 650V430L160 410 175 430 190 400 205 425 220 410 230 430V650Z',STONE); v.R(182,500,16,28,GLOW,"opacity='.9'")
+# fog bands, flat and translucent
+for y,o in [(620,'.18'),(760,'.14'),(900,'.12')]: v.P(f'M0 {y}Q400 {y-40} 800 {y}T1600 {y}V{y+70}Q1200 {y+40} 800 {y+70}T0 {y+70}Z',FOG,f"opacity='{o}'")
+# black pine forests in both side columns
+def pine(x,y,h,c):
+    w=h*.38; v.P(f'M{x} {y-h}L{x+w*.5} {y-h*.6}H{x+w*.25}L{x+w*.75} {y-h*.3}H{x+w*.4}L{x+w} {y}H{x-w}L{x-w*.4} {y-h*.3}H{x-w*.75}L{x-w*.25} {y-h*.6}H{x-w*.5}Z',c)
+for x,h in [(60,520),(170,420),(260,360)]: pine(x,1200,h,PINE2)
+for x,h in [(1340,380),(1440,460),(1550,540)]: pine(x,1200,h,PINE2)
+for x,h in [(20,440),(120,330),(1500,420),(1590,320)]: pine(x,1200,h,PINE)
+# a lantern on a post in the right column, the only warm light
+v.R(1296,860,10,340,INK); v.R(1270,860,60,8,INK)
+v.C(1300,920,60,GLOW,"opacity='.14'"); v.C(1300,920,34,GLOW,"opacity='.22'")
+v.P('M1284 896H1316L1320 944H1280Z',GOLD,f"stroke='{INK}' stroke-width='4'"); v.P('M1280 896L1300 878 1320 896Z',INK)
+# watching eyes in the left woods
+for x,y in [(110,980),(210,1050)]: v.C(x-9,y,4,EMBER); v.C(x+9,y,4,EMBER)
+# fireflies
+for x,y in [(240,820),(300,900),(1380,760),(1460,840),(1240,1040)]: v.C(x,y,4,GLOW,"opacity='.9'")
 v.save('questline')
