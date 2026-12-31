@@ -5,7 +5,7 @@
   "subtitle": "Get out before time runs out",
   "progressTitle": "Way Out of Tokyo",
   "unit": "challenges",
-  "footer": "Objectives and Escape Plans from BioZero: Tokyo (designed by Zion Wu, art by Kay Lo, Giza Games). Sign in to track your progress."
+  "footer": "Objectives and Escape Plans from BioZero: Tokyo (designed by Zion Wu, art by Kay Lo, Giza Games); the Survivor stories are custom. Sign in to track your progress."
  },
  "groups": [
   {
@@ -83,27 +83,165 @@
      "source": "official"
     }
    ]
+  },
+  {
+   "id": "story-akane",
+   "title": "Akane's Story",
+   "kind": "list",
+   "blurb": "Rerolls her dice, but every reroll makes Noise. Play each chapter as Akane Suzuki with the map, Objective and Escape Plan shown, and escape.",
+   "items": [
+    {
+     "id": "story-akane-first-night",
+     "title": "First Night: Shibuya, Gather Supply, Find a Vehicle",
+     "source": "custom"
+    },
+    {
+     "id": "story-akane-the-search",
+     "title": "The Search: Ginza, Find the Missing One, Rooftop Helicopter",
+     "source": "custom"
+    },
+    {
+     "id": "story-akane-burn-it-down",
+     "title": "Burn It Down: Akihabara, Destroy the B-0, Underground Tunnel",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "story-naomi",
+   "title": "Naomi's Story",
+   "kind": "list",
+   "blurb": "Covers more ground than anyone and carries the most. Play each chapter as Naomi Suzuki with the map, Objective and Escape Plan shown, and escape.",
+   "items": [
+    {
+     "id": "story-naomi-room-for-more",
+     "title": "Room for More: Ginza, Rescue Civilians, Find a Vehicle",
+     "source": "custom"
+    },
+    {
+     "id": "story-naomi-through-the-dark",
+     "title": "Through the Dark: Shibuya, Find the Missing One, Underground Tunnel",
+     "source": "custom"
+    },
+    {
+     "id": "story-naomi-signal-to-the-rails",
+     "title": "Signal to the Rails: Harajuku, Activate the Signal Beacon, Activate the Train",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "story-takuya",
+   "title": "Takuya's Story",
+   "kind": "list",
+   "blurb": "The toughest Survivor, and the best shot. Play each chapter as Takuya Sato with the map, Objective and Escape Plan shown, and escape.",
+   "items": [
+    {
+     "id": "story-takuya-rooftop-watch",
+     "title": "Rooftop Watch: Akihabara, Gather Supply, Rooftop Helicopter",
+     "source": "custom"
+    },
+    {
+     "id": "story-takuya-cover-fire",
+     "title": "Cover Fire: Shibuya, Rescue Civilians, Underground Tunnel",
+     "source": "custom"
+    },
+    {
+     "id": "story-takuya-last-seen",
+     "title": "Last Seen: Ikebukuro, Find the Missing One, Emergency Evacuation",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "story-hiroshi",
+   "title": "Hiroshi's Story",
+   "kind": "list",
+   "blurb": "Gets close and hits hard with a melee weapon. Play each chapter as Hiroshi Tanaka with the map, Objective and Escape Plan shown, and escape.",
+   "items": [
+    {
+     "id": "story-hiroshi-going-under",
+     "title": "Going Under: Ikebukuro, Gather Supply, Underground Tunnel",
+     "source": "custom"
+    },
+    {
+     "id": "story-hiroshi-light-the-sky",
+     "title": "Light the Sky: Akihabara, Activate the Signal Beacon, Rooftop Helicopter",
+     "source": "custom"
+    },
+    {
+     "id": "story-hiroshi-kill-zero",
+     "title": "Kill Zero: Harajuku, Rescue Civilians, Final Extraction",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "story-yui",
+   "title": "Yui's Story",
+   "kind": "list",
+   "blurb": "Finds what others miss when she searches. Play each chapter as Yui Nakamura with the map, Objective and Escape Plan shown, and escape.",
+   "items": [
+    {
+     "id": "story-yui-lost-and-found",
+     "title": "Lost and Found: Harajuku, Find the Missing One, Find a Vehicle",
+     "source": "custom"
+    },
+    {
+     "id": "story-yui-signal-below",
+     "title": "Signal Below: Ikebukuro, Activate the Signal Beacon, Underground Tunnel",
+     "source": "custom"
+    },
+    {
+     "id": "story-yui-hold-on",
+     "title": "Hold On: Ginza, A Life to Save, Rooftop Helicopter",
+     "source": "custom"
+    }
+   ]
+  },
+  {
+   "id": "story-rei",
+   "title": "Rei's Story",
+   "kind": "list",
+   "blurb": "Dangerous with any weapon, at the price of Noise. Play each chapter as Rei Watanabe with the map, Objective and Escape Plan shown, and escape.",
+   "items": [
+    {
+     "id": "story-rei-dead-air",
+     "title": "Dead Air: Akihabara, Activate the Signal Beacon, Find a Vehicle",
+     "source": "custom"
+    },
+    {
+     "id": "story-rei-airlift",
+     "title": "Airlift: Harajuku, Rescue Civilians, Rooftop Helicopter",
+     "source": "custom"
+    },
+    {
+     "id": "story-rei-last-breath",
+     "title": "Last Breath: Shibuya, A Life to Save, Underground Tunnel",
+     "source": "custom"
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 2,
+   "at": 6,
    "name": "Shibuya"
   },
   {
-   "at": 5,
+   "at": 12,
    "name": "Ginza"
   },
   {
-   "at": 7,
+   "at": 18,
    "name": "Ikebukuro"
   },
   {
-   "at": 10,
+   "at": 24,
    "name": "Harajuku"
   },
   {
-   "at": 12,
+   "at": 30,
    "name": "Escaped"
   }
  ]

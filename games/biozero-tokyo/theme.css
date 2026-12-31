@@ -26,11 +26,15 @@ body::before { background-image: url('bg.svg'); }
 .trail-head h2, .trail-count { font-size: 1.9rem; }
 
 /* Location plates: a black slab under a red cap */
-.paper:nth-of-type(1), .paper:nth-of-type(2), .paper:nth-of-type(3) { --sect: #171213; }
+.paper { --sect: #171213; }
 .sign { border-top: 8px solid #b3202a; border-radius: 6px; padding: 6px 28px 8px; font-size: 1.7rem; letter-spacing: .08em; text-transform: uppercase; }
 .row { border-radius: 6px; }
 .row .num { font: 900 1.35rem var(--font-head); color: #b3202a; }
 .row .txt { font-weight: 600; }
+/* story chapters: the name, then map, Objective and Escape Plan */
+.chapter { display: block; margin-bottom: 3px; font: 400 1.35rem/1.15 var(--font-head); letter-spacing: .03em; }
+.row .txt small { display: block; font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
+.row .txt small:nth-of-type(1) { color: #b3202a; }
 
 /* Done stamp: the map's red spawn pin, cleared */
 .status {
