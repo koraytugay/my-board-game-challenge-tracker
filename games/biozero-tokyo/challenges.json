@@ -120,7 +120,7 @@
     },
     {
      "id": "story-naomi-through-the-dark",
-     "title": "Through the Dark: Shibuya, Find the Missing One, Underground Tunnel",
+     "title": "Through the Dark: Shibuya, Gather Supply, Emergency Evacuation",
      "source": "custom"
     },
     {
@@ -143,7 +143,7 @@
     },
     {
      "id": "story-takuya-cover-fire",
-     "title": "Cover Fire: Shibuya, Rescue Civilians, Underground Tunnel",
+     "title": "Cover Fire: Shibuya, Destroy the B-0, Find a Vehicle",
      "source": "custom"
     },
     {
@@ -189,7 +189,7 @@
     },
     {
      "id": "story-yui-signal-below",
-     "title": "Signal Below: Ikebukuro, Activate the Signal Beacon, Underground Tunnel",
+     "title": "Below the Streets: Ikebukuro, Gather Supply, Activate the Train",
      "source": "custom"
     },
     {
@@ -212,7 +212,7 @@
     },
     {
      "id": "story-rei-airlift",
-     "title": "Airlift: Harajuku, Rescue Civilians, Rooftop Helicopter",
+     "title": "Airlift: Harajuku, Gather Supply, Final Extraction",
      "source": "custom"
     },
     {
