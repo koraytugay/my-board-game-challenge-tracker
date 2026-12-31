@@ -1,0 +1,40 @@
+/* BioZero: Tokyo. Palette from the cover: ink black, blood red, bone white and the maps' dusty brown.
+   Signature: tall cut-out capitals with a red brushed "Tokyo" across them, the map's twelve-hour clock track over
+   the progress card, black location plates with a red cap as section labels, and a red spawn pin as the done stamp. */
+:root {
+  --font-head: 'Londrina Solid', 'Arial Narrow', sans-serif; --font-body: 'Barlow', system-ui, sans-serif;
+  --ink: #171213; --ink-soft: #66544c;
+  --accent: #b3202a; --on-accent: #fff; --bar-ink: #fff;
+  --panel: #e9dfd2; --panel-border: 4px solid #171213; --panel-radius: 6px; --panel-shadow: 0 0 0 3px #b3202a, 0 0 26px rgba(0, 0, 0, .5);
+  --row-bg: #fbf6ee; --row-border: #c9b5a3; --done-bg: #f4d9d3; --done-border: #b3202a; --modal-bg: #e9dfd2;
+  --track-bg: #c9b5a3; --track-fill: #b3202a; --stop-off: #7d6a60; --stop-on: #171213;
+  --bg-color: #8f1a20; --bg-pos: center bottom; --bg-blur: 0px; --bg-wash: transparent;
+}
+/* Background: an illustrated Tokyo crossing at night (clock tower, wrecked car, barricades, the infected) */
+body::before { background-image: url('bg.svg'); }
+.topbar .btn:not(.ghost) { background: #efe6da; color: #171213; }
+.back, .topbar #account > span, .topbar .btn.ghost { padding: 6px 14px; border-radius: 6px; background: #171213; color: #fff; }
+
+/* Hero: bone capitals, with the second word brushed over their feet */
+.hero h1 { display: inline-block; padding: 0 20px; font: 900 clamp(4.4rem, 17vw, 9.5rem)/.9 var(--font-head); text-transform: uppercase; letter-spacing: .02em; color: #f6efe4; text-shadow: 0 0 12px #171213, 0 0 3px #171213; }
+.hero h1 span { display: block; margin-top: -.42em; font: 400 .46em/1.5 'Rock Salt', cursive; letter-spacing: 0; color: #f0333f; text-shadow: 0 0 5px #171213, 0 0 5px #171213, 0 0 9px #171213, 0 0 2px #171213; }
+.hero .sub { display: table; margin: 6px auto 0; padding: 6px 20px; border-radius: 6px; background: #171213; color: #efe6da; font: 400 1.15rem var(--font-head); letter-spacing: .14em; }
+
+/* Signature: the twelve-hour clock track */
+.trail-card { padding-top: 72px; }
+.trail-card::before { content: ''; position: absolute; left: 20px; right: 20px; top: 14px; height: 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='532' height='44' viewBox='0 0 532 44'%3E%3Cpath d='M24 22H508' stroke='%23171213' stroke-width='4'/%3E%3Ccircle cx='24' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='24' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E1%3C/text%3E%3Ccircle cx='68' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='68' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E2%3C/text%3E%3Ccircle cx='112' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='112' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E3%3C/text%3E%3Ccircle cx='156' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='156' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E4%3C/text%3E%3Ccircle cx='200' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='200' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E5%3C/text%3E%3Ccircle cx='244' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='244' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E6%3C/text%3E%3Ccircle cx='288' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='288' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E7%3C/text%3E%3Ccircle cx='332' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='332' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E8%3C/text%3E%3Ccircle cx='376' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='376' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E9%3C/text%3E%3Ccircle cx='420' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='420' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E10%3C/text%3E%3Ccircle cx='464' cy='22' r='16' fill='%23fffaf2' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='464' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23171213'%3E11%3C/text%3E%3Ccircle cx='508' cy='22' r='16' fill='%23b3202a' stroke='%23171213' stroke-width='3'/%3E%3Ctext x='508' y='28' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='16' fill='%23fff'%3E12%3C/text%3E%3C/svg%3E") center / contain no-repeat; }
+.trail-head h2, .trail-count { font-size: 1.9rem; }
+
+/* Location plates: a black slab under a red cap */
+.paper:nth-of-type(1), .paper:nth-of-type(2), .paper:nth-of-type(3) { --sect: #171213; }
+.sign { border-top: 8px solid #b3202a; border-radius: 6px; padding: 6px 28px 8px; font-size: 1.7rem; letter-spacing: .08em; text-transform: uppercase; }
+.row { border-radius: 6px; }
+.row .num { font: 900 1.35rem var(--font-head); color: #b3202a; }
+.row .txt { font-weight: 600; }
+
+/* Done stamp: the map's red spawn pin, cleared */
+.status {
+  transform: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 46C16 35 8 28 8 18a16 16 0 0 1 32 0c0 10-8 17-16 28Z' fill='%23b3202a' stroke='%23171213' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M16 18l6 6 11-12' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+footer { margin-bottom: 32px; padding: 12px 24px; border-radius: 6px; background: #171213; color: #efe6da; }

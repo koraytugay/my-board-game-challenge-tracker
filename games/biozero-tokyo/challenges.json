@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "name": "BioZero: Tokyo",
+  "title": "BioZero: Tokyo",
+  "subtitle": "Get out before time runs out",
+  "progressTitle": "Way Out of Tokyo",
+  "unit": "challenges",
+  "footer": "Objectives and Escape Plans from BioZero: Tokyo (designed by Zion Wu, art by Kay Lo, Giza Games). Sign in to track your progress."
+ },
+ "groups": [
+  {
+   "id": "objectives",
+   "title": "Objectives",
+   "kind": "list",
+   "blurb": "Escape Tokyo with each Objective. Pair it with any Escape Plan, map and Survivor.",
+   "items": [
+    {
+     "id": "obj-gather-supply",
+     "title": "Escape after Gather Supply (Normal)",
+     "source": "official"
+    },
+    {
+     "id": "obj-rescue-civilians",
+     "title": "Escape after Rescue Civilians (Hard)",
+     "source": "official"
+    },
+    {
+     "id": "obj-find-the-missing-one",
+     "title": "Escape after Find the Missing One (Hard)",
+     "source": "official"
+    },
+    {
+     "id": "obj-activate-the-signal-beacon",
+     "title": "Escape after Activate the Signal Beacon (Hard)",
+     "source": "official"
+    },
+    {
+     "id": "obj-destroy-the-b-0",
+     "title": "Escape after Destroy the B-0 (Extreme)",
+     "source": "official"
+    },
+    {
+     "id": "obj-a-life-to-save",
+     "title": "Escape after A Life to Save (Extreme)",
+     "source": "official"
+    }
+   ]
+  },
+  {
+   "id": "escape-plans",
+   "title": "Escape Plans",
+   "kind": "list",
+   "blurb": "Complete your Objective, then leave the city with each Escape Plan. One win can tick an Objective and an Escape Plan.",
+   "items": [
+    {
+     "id": "esc-find-a-vehicle",
+     "title": "Escape with Find a Vehicle (Normal)",
+     "source": "official"
+    },
+    {
+     "id": "esc-underground-tunnel",
+     "title": "Escape with Underground Tunnel (Hard)",
+     "source": "official"
+    },
+    {
+     "id": "esc-rooftop-helicopter",
+     "title": "Escape with Rooftop Helicopter (Hard)",
+     "source": "official"
+    },
+    {
+     "id": "esc-activate-the-train",
+     "title": "Escape with Activate the Train (Extreme)",
+     "source": "official"
+    },
+    {
+     "id": "esc-final-extraction",
+     "title": "Escape with Final Extraction (Extreme)",
+     "source": "official"
+    },
+    {
+     "id": "esc-emergency-evacuation",
+     "title": "Escape with Emergency Evacuation (Extreme)",
+     "source": "official"
+    }
+   ]
+  }
+ ],
+ "trail": [
+  {
+   "at": 2,
+   "name": "Shibuya"
+  },
+  {
+   "at": 5,
+   "name": "Ginza"
+  },
+  {
+   "at": 7,
+   "name": "Ikebukuro"
+  },
+  {
+   "at": 10,
+   "name": "Harajuku"
+  },
+  {
+   "at": 12,
+   "name": "Escaped"
+  }
+ ]
+}

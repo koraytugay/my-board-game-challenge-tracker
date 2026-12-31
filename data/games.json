@@ -596,5 +596,18 @@
       "#d8742a",
       "#e6eccb"
     ]
+  },
+  {
+    "slug": "biozero-tokyo",
+    "name": "BioZero: Tokyo",
+    "blurb": "Loot a zombie city hour by hour and get out before the clock runs down.",
+    "box": "games/biozero-tokyo/box.jpg",
+    "total": 12,
+    "colors": [
+      "#171213",
+      "#b3202a",
+      "#8a6a58",
+      "#d3202b"
+    ]
   }
 ]
