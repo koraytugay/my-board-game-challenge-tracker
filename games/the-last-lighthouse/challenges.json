@@ -44,17 +44,22 @@
    "items": [
     {
      "id": "full-light",
-     "title": "Win on Normal or harder with the lighthouse still at 6",
+     "title": "Win on Normal, Hard or Nightmare and finish with all 6 health",
      "source": "custom"
     },
     {
      "id": "hard-4-plus",
-     "title": "Win on Hard or Nightmare with the lighthouse at 4 or more",
+     "title": "Win on Hard or Nightmare and finish with 4 or more health",
      "source": "custom"
     },
     {
      "id": "nightmare-twice",
-     "title": "Win on Nightmare with the lighthouse still at 6",
+     "title": "Win on Nightmare and finish with all 6 health",
+     "source": "custom"
+    },
+    {
+     "id": "clear-sea",
+     "title": "Win on Normal, Hard or Nightmare with no nightmares left in the sea",
      "source": "custom"
     }
    ]
@@ -74,7 +79,7 @@
    "name": "Small Hours"
   },
   {
-   "at": 7,
+   "at": 8,
    "name": "Dawn"
   }
  ]
