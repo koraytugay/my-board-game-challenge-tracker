@@ -63,23 +63,225 @@
      "source": "custom"
     }
    ]
+  },
+  {
+   "id": "four-nights",
+   "title": "Four Nights",
+   "kind": "scenario",
+   "blurb": "Win each night, all at Nightmare level. Set up the cards as shown, in this order, and ignore their effects during setup. The other 8 cards, shuffled, are the deck.",
+   "items": [
+    {
+     "id": "night-nursery",
+     "title": "Night 1: The Nursery",
+     "source": "custom",
+     "blurb": "The toys are awake, and so is the television.",
+     "hand": [
+      "Ribcage",
+      "Tree",
+      "Reaper",
+      "Clocks"
+     ],
+     "nightmares": [
+      "Doll",
+      "Puppet",
+      "Porch",
+      "Television"
+     ]
+    },
+    {
+     "id": "night-crawlers",
+     "title": "Night 2: The Crawlers",
+     "source": "custom",
+     "blurb": "Something with too many legs is climbing the rocks.",
+     "hand": [
+      "Whale",
+      "Rabbit",
+      "Spiral",
+      "Raven"
+     ],
+     "nightmares": [
+      "Spider",
+      "Moth",
+      "Snake",
+      "Eye"
+     ]
+    },
+    {
+     "id": "night-graveyard",
+     "title": "Night 3: The Graveyard",
+     "source": "custom",
+     "blurb": "The dead have come to see who keeps the light.",
+     "hand": [
+      "Doll",
+      "Puppet",
+      "Porch",
+      "Television"
+     ],
+     "nightmares": [
+      "Ribcage",
+      "Tree",
+      "Reaper",
+      "Clocks"
+     ]
+    },
+    {
+     "id": "night-beasts",
+     "title": "Night 4: The Beasts",
+     "source": "custom",
+     "blurb": "Teeth, claws and feathers, all hungry for the lamp.",
+     "hand": [
+      "Spider",
+      "Moth",
+      "Snake",
+      "Eye"
+     ],
+     "nightmares": [
+      "Whale",
+      "Rabbit",
+      "Spiral",
+      "Raven"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "single-nights",
+   "title": "Single Nights",
+   "kind": "scenario",
+   "blurb": "Win each one. All are at Nightmare level, except Made to Be Broken, which is Hard. Set up the cards as shown, in this order, and ignore their effects during setup. The other 8 cards, shuffled, are the deck.",
+   "items": [
+    {
+     "id": "night-all-eyes",
+     "title": "All Eyes on the Light",
+     "source": "custom",
+     "blurb": "All four nightmares already reach the lighthouse.",
+     "hand": [
+      "Eye",
+      "Snake",
+      "Raven",
+      "Clocks"
+     ],
+     "nightmares": [
+      "Porch",
+      "Moth",
+      "Whale",
+      "Rabbit"
+     ]
+    },
+    {
+     "id": "night-thick-skulls",
+     "title": "Thick Skulls",
+     "source": "custom",
+     "blurb": "Every nightmare in the sea has 3 health.",
+     "hand": [
+      "Eye",
+      "Rabbit",
+      "Spider",
+      "Spiral"
+     ],
+     "nightmares": [
+      "Television",
+      "Ribcage",
+      "Doll",
+      "Clocks"
+     ]
+    },
+    {
+     "id": "night-made-to-be-broken",
+     "title": "Made to Be Broken",
+     "source": "custom",
+     "blurb": "The effects of your traps only work when the nightmares destroy them.",
+     "hand": [
+      "Whale",
+      "Ribcage",
+      "Reaper",
+      "Moth"
+     ],
+     "nightmares": [
+      "Spider",
+      "Rabbit",
+      "Snake"
+     ],
+     "traps": [
+      "Doll"
+     ]
+    },
+    {
+     "id": "night-careful-kill",
+     "title": "Careful What You Kill",
+     "source": "custom",
+     "blurb": "Defeating any of these nightmares can cost you something.",
+     "hand": [
+      "Eye",
+      "Clocks",
+      "Spider",
+      "Snake"
+     ],
+     "nightmares": [
+      "Doll",
+      "Moth",
+      "Rabbit",
+      "Puppet"
+     ]
+    },
+    {
+     "id": "night-one-way",
+     "title": "One-Way Traps",
+     "source": "custom",
+     "blurb": "None of the traps in your hand can reach to the left.",
+     "hand": [
+      "Tree",
+      "Clocks",
+      "Puppet",
+      "Porch"
+     ],
+     "nightmares": [
+      "Whale",
+      "Eye",
+      "Moth",
+      "Doll"
+     ]
+    },
+    {
+     "id": "night-worst",
+     "title": "The Worst Night",
+     "source": "custom",
+     "blurb": "The toughest start of them all.",
+     "hand": [
+      "Doll",
+      "Puppet",
+      "Porch",
+      "Television"
+     ],
+     "nightmares": [
+      "Whale",
+      "Rabbit",
+      "Spiral",
+      "Raven"
+     ]
+    }
+   ]
   }
  ],
  "trail": [
   {
-   "at": 1,
+   "at": 3,
    "name": "Dusk"
   },
   {
-   "at": 3,
+   "at": 7,
+   "name": "Nightfall"
+  },
+  {
+   "at": 11,
    "name": "Midnight"
   },
   {
-   "at": 5,
+   "at": 15,
    "name": "Small Hours"
   },
   {
-   "at": 8,
+   "at": 18,
    "name": "Dawn"
   }
  ]
